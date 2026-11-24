@@ -4,6 +4,8 @@ import Image from "next/image";
 import { motion } from "framer-motion";
 import { Award, CalendarCheck, Phone, ShieldCheck, Sparkles, Star } from "lucide-react";
 import { ToothIcon } from "./tooth-icon";
+import { Mascot } from "./mascot";
+import { JalaliClockCard } from "./jalali-clock";
 
 const fadeUp = {
   initial: { opacity: 0, y: 30 },
@@ -97,6 +99,11 @@ export function Hero() {
             </a>
           </motion.div>
 
+          {/* ساعت و تقویم زندهٔ شمسی */}
+          <motion.div {...fadeUp} transition={{ duration: 0.7, delay: 0.35 }} className="mt-5 flex justify-center lg:justify-start">
+            <JalaliClockCard />
+          </motion.div>
+
           {/* Social proof */}
           <motion.div
             {...fadeUp}
@@ -174,6 +181,11 @@ export function Hero() {
                 <p className="text-xs font-medium text-muted-foreground">تجربه تخصصی</p>
               </div>
             </div>
+          </div>
+
+          {/* ماسکوت کارتونی «دندونی» */}
+          <div className="pointer-events-none absolute -bottom-8 start-2 z-10 md:-start-12" aria-hidden="true">
+            <Mascot className="h-28 w-28 drop-shadow-lg md:h-36 md:w-36" />
           </div>
         </motion.div>
       </div>

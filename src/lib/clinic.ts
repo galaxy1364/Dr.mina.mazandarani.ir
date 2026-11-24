@@ -20,7 +20,15 @@ export const CLINIC = {
   email: "info@drmina-dental.ir",
   /** Instagram handle pending confirmation — UI renders socials only when non-empty */
   instagram: "",
-  address: "تهران، منطقه ۲۲، شهرک چیتگر، فاز ۱ (گلستان)، خیابان یاس یکم (کد پلاس: P6XX+G5J)",
+  /**
+   * آدرس رسمی — دقیقاً همان که در لینک Google Maps ارسال‌شده ثبت شده است:
+   * «دندانپزشکی تخصصی صدف، District 22, Tehran, Tehran Province, Iran»
+   * (استخراج‌شده از خود لینک maps.app.goo.gl/iW52c733hRMEUu568)
+   */
+  addressExact: "District 22, Tehran, Tehran Province, Iran",
+  addressMapLine: "دندانپزشکی تخصصی صدف، District 22, Tehran, Tehran Province, Iran",
+  /** آدرس فارسی توصیفی (برگرفته از همان پین نقشه با کد پلاس P6XX+G5J) */
+  address: "تهران، منطقه ۲۲، شهرک چیتگر، فاز ۱ (گلستان)، خیابان یاس یکم",
   addressShort: "تهران، منطقه ۲۲، شهرک چیتگر (فاز ۱)",
   plusCode: "P6XX+G5J",
   city: "تهران",

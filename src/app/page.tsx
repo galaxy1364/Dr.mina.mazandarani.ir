@@ -14,6 +14,7 @@ import { Footer } from "@/components/clinic/footer";
 import { FloatingActions } from "@/components/clinic/floating-actions";
 import { AdminPanel } from "@/components/clinic/admin-panel";
 import { ScrollProgress } from "@/components/clinic/scroll-progress";
+import { PwaInstall } from "@/components/clinic/pwa-install";
 
 export default function Home() {
   return (
@@ -36,6 +37,7 @@ export default function Home() {
       <Footer />
       <FloatingActions />
       <AdminPanel />
+      <PwaInstall />
     </div>
   );
 }

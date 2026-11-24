@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 import {
+  BellRing,
   CalendarDays,
   CheckCircle2,
   ClipboardList,
@@ -9,6 +10,7 @@ import {
   Loader2,
   Lock,
   LogOut,
+  Megaphone,
   RefreshCw,
   Trash2,
   X,
@@ -85,6 +87,13 @@ export function AdminPanel() {
   const [filter, setFilter] = useState<(typeof FILTERS)[number]["key"]>("all");
   const [loading, setLoading] = useState(false);
   const [busyId, setBusyId] = useState<string | null>(null);
+
+  // ارسال اعلان گروهی
+  const [tab, setTab] = useState<"appointments" | "broadcast">("appointments");
+  const [bcTitle, setBcTitle] = useState("");
+  const [bcBody, setBcBody] = useState("");
+  const [bcUrl, setBcUrl] = useState("");
+  const [bcSending, setBcSending] = useState(false);
 
   // Open when navigating to #admin (also handles back/forward)
   useEffect(() => {
@@ -213,6 +222,37 @@ export function AdminPanel() {
 
   if (!open) return null;
 
+  async function handleBroadcast(e: React.FormEvent) {
+    e.preventDefault();
+    if (bcSending) return;
+    if (bcTitle.trim().length < 2 || bcBody.trim().length < 2) {
+      toast.error("عنوان و متن اعلان را کامل کنید.");
+      return;
+    }
+    setBcSending(true);
+    try {
+      const key = sessionStorage.getItem("adminKey") ?? "";
+      const res = await fetch("/api/push/broadcast", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "x-admin-key": key },
+        body: JSON.stringify({ title: bcTitle.trim(), body: bcBody.trim(), url: bcUrl.trim() || undefined }),
+      });
+      const data = await res.json();
+      if (!res.ok || !data.ok) {
+        toast.error(data.error ?? "ارسال اعلان ناموفق بود.");
+        return;
+      }
+      toast.success(data.message);
+      setBcTitle("");
+      setBcBody("");
+      setBcUrl("");
+    } catch {
+      toast.error("ارتباط با سرور برقرار نشد.");
+    } finally {
+      setBcSending(false);
+    }
+  }
+
   const visible =
     filter === "all" ? rows : rows.filter((r) => r.status === filter);
 
@@ -336,6 +376,80 @@ export function AdminPanel() {
               </div>
             )}
 
+            {/* Tabs: نوبت‌ها / ارسال اعلان */}
+            <div className="flex gap-2 px-5 pt-4 md:px-7">
+              <button
+                type="button"
+                onClick={() => setTab("appointments")}
+                className={`flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-extrabold transition-all ${
+                  tab === "appointments" ? "bg-teal-950 text-white shadow-md" : "bg-teal-50 text-teal-700 hover:bg-teal-100"
+                }`}
+              >
+                <ClipboardList className="h-3.5 w-3.5" />
+                نوبت‌ها
+              </button>
+              <button
+                type="button"
+                onClick={() => setTab("broadcast")}
+                className={`flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-extrabold transition-all ${
+                  tab === "broadcast" ? "bg-teal-950 text-white shadow-md" : "bg-teal-50 text-teal-700 hover:bg-teal-100"
+                }`}
+              >
+                <Megaphone className="h-3.5 w-3.5" />
+                ارسال اعلان به نصب‌کننده‌ها
+              </button>
+            </div>
+
+            {tab === "broadcast" ? (
+              <form onSubmit={handleBroadcast} className="mx-auto w-full max-w-lg px-5 py-6 md:px-7">
+                <div className="rounded-3xl border border-teal-100 bg-teal-50/40 p-5">
+                  <p className="flex items-center gap-2 text-sm font-extrabold text-foreground">
+                    <BellRing className="h-4 w-4 text-primary" />
+                    اعلان فوری برای همهٔ کاربرانی که اپ را نصب کرده‌اند
+                  </p>
+                  <p className="mt-1.5 text-xs leading-5 text-muted-foreground">
+                    اعلان روی گوشی فرد نمایش داده می‌شود و با لمس آن، لینک مورد نظر (مثلاً بنر تخفیف یا صفحهٔ رزرو) باز می‌شود.
+                  </p>
+                  <label htmlFor="bc-title" className="mt-4 mb-1.5 block text-xs font-bold text-foreground">عنوان اعلان</label>
+                  <input
+                    id="bc-title"
+                    value={bcTitle}
+                    onChange={(e) => setBcTitle(e.target.value)}
+                    placeholder="مثلاً: تا پایان هفته ۱۵٪ تخفیف ویژه ایمپلنت!"
+                    className="w-full rounded-xl border border-input bg-white px-4 py-2.5 text-sm font-bold outline-none focus:border-primary focus:ring-2 focus:ring-primary/20"
+                  />
+                  <label htmlFor="bc-body" className="mt-3 mb-1.5 block text-xs font-bold text-foreground">متن اعلان</label>
+                  <textarea
+                    id="bc-body"
+                    value={bcBody}
+                    onChange={(e) => setBcBody(e.target.value)}
+                    rows={3}
+                    placeholder="جزئیات تخفیف یا خبر مهم را اینجا بنویسید…"
+                    className="w-full rounded-xl border border-input bg-white px-4 py-2.5 text-sm leading-6 outline-none focus:border-primary focus:ring-2 focus:ring-primary/20"
+                  />
+                  <label htmlFor="bc-url" className="mt-3 mb-1.5 block text-xs font-bold text-foreground">
+                    لینک مقصد هنگام لمس (اختیاری)
+                  </label>
+                  <input
+                    id="bc-url"
+                    value={bcUrl}
+                    onChange={(e) => setBcUrl(e.target.value)}
+                    dir="ltr"
+                    placeholder="/#booking یا /?promo=15"
+                    className="w-full rounded-xl border border-input bg-white px-4 py-2.5 text-sm font-mono outline-none focus:border-primary focus:ring-2 focus:ring-primary/20"
+                  />
+                  <button
+                    type="submit"
+                    disabled={bcSending}
+                    className="mt-5 flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-l from-teal-600 to-violet-700 px-6 py-3 text-sm font-extrabold text-white shadow-lg shadow-teal-700/25 transition-all hover:-translate-y-0.5 disabled:opacity-60"
+                  >
+                    {bcSending ? <Loader2 className="h-4 w-4 animate-spin" /> : <Megaphone className="h-4 w-4" />}
+                    ارسال به همهٔ دستگاه‌ها
+                  </button>
+                </div>
+              </form>
+            ) : (
+            <>
             {/* Filters */}
             <div className="flex flex-wrap gap-2 px-5 pt-4 md:px-7">
               {FILTERS.map((f) => (
@@ -448,6 +562,8 @@ export function AdminPanel() {
                 </ul>
               )}
             </div>
+            </>
+            )}
           </>
         )}
       </div>

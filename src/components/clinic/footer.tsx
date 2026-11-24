@@ -1,5 +1,6 @@
 import { ClipboardList, Instagram, Mail, MapPin, MessageCircle, Phone, Stethoscope } from "lucide-react";
-import { ToothIcon } from "./tooth-icon";
+import { Logo3D } from "./logo-3d";
+import { InstallAppButton } from "./install-app-button";
 import { CLINIC } from "@/lib/clinic";
 
 const quickLinks = [
@@ -82,9 +83,7 @@ export function Footer() {
           {/* Brand */}
           <div>
             <div className="flex items-center gap-3">
-              <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-gradient-to-br from-teal-500 to-teal-700 text-white shadow-lg">
-                <ToothIcon className="h-6 w-6" />
-              </span>
+              <Logo3D className="h-12 w-12" title="لوگوی متحرک کلینیک دندانپزشکی دکتر مینا مازندرانی" />
               <span className="flex flex-col leading-tight">
                 <span className="text-[15px] font-extrabold text-white">
                   دکتر مینا مازندرانی
@@ -130,6 +129,7 @@ export function Footer() {
                 </li>
               ))}
             </ul>
+            <InstallAppButton className="mt-5 flex w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-l from-amber-500 to-amber-600 px-4 py-3 text-sm font-black text-white shadow-lg shadow-amber-900/30 transition-all hover:-translate-y-0.5 hover:brightness-110" />
           </nav>
 
           {/* Services */}
@@ -156,7 +156,10 @@ export function Footer() {
             <ul className="mt-5 space-y-4 text-sm leading-7 text-teal-200/80">
               <li className="flex items-start gap-2.5">
                 <MapPin className="mt-1 h-4 w-4 shrink-0 text-teal-400" />
-                تهران، منطقه ۲۲، شهرک چیتگر — کد پلاس P6XX+G5J
+                <span>
+                  <span className="block" dir="ltr">دندانپزشکی تخصصی صدف، District 22, Tehran, Tehran Province, Iran</span>
+                  <span className="mt-1 block">تهران، منطقه ۲۲، شهرک چیتگر، فاز ۱ — کد پلاس P6XX+G5J</span>
+                </span>
               </li>
               <li className="flex items-center gap-2.5">
                 <Phone className="h-4 w-4 shrink-0 text-teal-400" />

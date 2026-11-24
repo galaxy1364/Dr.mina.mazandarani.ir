@@ -72,10 +72,11 @@ export const metadata: Metadata = {
   manifest: "/manifest.webmanifest",
   icons: {
     icon: [
-      { url: "/icon.svg", type: "image/svg+xml" },
       { url: "/icon.svg", type: "image/svg+xml", sizes: "any" },
+      { url: "/icon-192.png", type: "image/png", sizes: "192x192" },
+      { url: "/icon-512.png", type: "image/png", sizes: "512x512" },
     ],
-    apple: [{ url: "/icon.svg" }],
+    apple: [{ url: "/apple-touch-icon.png", sizes: "180x180" }],
   },
   category: "healthcare",
   classification: "Dental Clinic",
@@ -133,6 +134,8 @@ function dentistSchema() {
       addressRegion: CLINIC.region,
       addressCountry: "IR",
     },
+    /** آدرس رسمی ثبت‌شده در Google Maps — دقیقاً مطابق لینک ارسالی */
+    disambiguatingDescription: `آدرس دقیق بر اساس Google Maps: ${CLINIC.addressMapLine} (کد پلاس ${CLINIC.plusCode})`,
     geo: {
       "@type": "GeoCoordinates",
       latitude: lat,
@@ -157,6 +160,18 @@ function dentistSchema() {
       { "@type": "Place", name: "شهران" },
       { "@type": "Place", name: "بریانک" },
     ],
+    potentialAction: {
+      "@type": "ReserveAction",
+      name: "رزرو نوبت آنلاین",
+      target: {
+        "@type": "EntryPoint",
+        urlTemplate: `${SITE}/#booking`,
+        actionPlatform: [
+          "http://schema.org/DesktopWebPlatform",
+          "http://schema.org/MobileWebPlatform",
+        ],
+      },
+    },
     sameAs: [CLINIC.instagram].filter(Boolean),
     knowsLanguage: ["fa", "en"],
   };

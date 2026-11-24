@@ -17,7 +17,9 @@ import {
 import { toast } from "sonner";
 import { SectionHeading } from "./section-heading";
 import { Reveal } from "./reveal";
+import { JalaliCalendar } from "./jalali-calendar";
 import { STATUS_LABELS, slotFaLabel, toFaDigits } from "@/lib/clinic";
+import { isoToJalali, formatJalaliFull } from "@/lib/jalali";
 
 const serviceOptions = [
   "ایمپلنت دندان",
@@ -103,21 +105,16 @@ export function Booking() {
   const [tracking, setTracking] = useState(false);
   const [trackResult, setTrackResult] = useState<TrackResult | null>(null);
 
-  // Generate Jalali date options on client to avoid hydration mismatch
+  // Generate Jalali-precise date labels (Tehran calendar, no UTC-midnight bug)
   useEffect(() => {
     const options: DateOption[] = [];
-    const formatter = new Intl.DateTimeFormat("fa-IR", {
-      weekday: "long",
-      day: "numeric",
-      month: "long",
-    });
-    const today = new Date();
+    const now = new Date();
     for (let i = 1; i <= 21 && options.length < 12; i++) {
-      const d = new Date(today);
-      d.setDate(today.getDate() + i);
+      const d = new Date(now);
+      d.setDate(now.getDate() + i);
       if (d.getDay() === 5) continue; // Friday closed
-      const iso = d.toISOString().slice(0, 10);
-      options.push({ value: iso, label: formatter.format(d) });
+      const iso = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+      options.push({ value: iso, label: formatJalaliFull(isoToJalali(iso)) });
     }
     setDateOptions(options);
   }, []);
@@ -468,15 +465,22 @@ export function Booking() {
                       </select>
                     </div>
                     <div>
-                      <label htmlFor="date" className="mb-2 block text-sm font-bold text-foreground">
+                      <span className="mb-2 block text-sm font-bold text-foreground">
                         تاریخ مورد نظر <span className="text-red-500">*</span>
-                      </label>
+                      </span>
+                      <JalaliCalendar
+                        value={form.preferredDate}
+                        onChange={(iso) => setForm((f) => ({ ...f, preferredDate: iso, preferredTime: "" }))}
+                        disableFriday
+                        disablePast
+                      />
                       <select
                         id="date"
                         required
+                        aria-label="تاریخ انتخاب‌شده"
                         value={form.preferredDate}
                         onChange={update("preferredDate")}
-                        className={inputClass}
+                        className={`${inputClass} mt-3`}
                       >
                         <option value="" disabled>
                           انتخاب کنید…

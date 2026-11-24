@@ -9,8 +9,12 @@ const links = routeLinks();
 const contactCards = [
   {
     icon: MapPin,
-    title: "آدرس مطب",
-    lines: ["تهران، منطقه ۲۲، شهرک چیتگر، فاز ۱", "کد پلاس: P6XX+G5J"],
+    title: "آدرس مطب (دقیقاً مطابق Google Maps)",
+    lines: [
+      "دندانپزشکی تخصصی صدف، District 22, Tehran, Tehran Province, Iran",
+      "تهران، منطقه ۲۲، شهرک چیتگر، فاز ۱ (گلستان)، خیابان یاس یکم",
+      "کد پلاس: P6XX+G5J",
+    ],
     action: { label: "دریافت مسیر", href: links.googlePlace },
   },
   {

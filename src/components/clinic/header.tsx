@@ -3,7 +3,8 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { CalendarCheck, Clock, MapPin, Menu, Phone, X } from "lucide-react";
-import { ToothIcon } from "./tooth-icon";
+import { Logo3D } from "./logo-3d";
+import { JalaliClockCompact } from "./jalali-clock";
 import { cn } from "@/lib/utils";
 
 const navLinks = [
@@ -53,6 +54,7 @@ export function Header() {
               <Clock className="h-3.5 w-3.5" />
               <span>شنبه تا چهارشنبه ۹ تا ۲۰ | پنجشنبه ۹ تا ۱۴</span>
             </span>
+            <JalaliClockCompact />
           </div>
           <div className="flex items-center gap-1.5 text-teal-200">
             <MapPin className="h-3.5 w-3.5" />
@@ -72,9 +74,7 @@ export function Header() {
       >
         <div className="mx-auto flex h-[72px] max-w-7xl items-center justify-between px-4 md:px-6">
           <Link href="#home" className="flex items-center gap-3" aria-label="کلینیک دکتر مینا مازندرانی">
-            <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-gradient-to-br from-teal-500 to-teal-700 text-white shadow-md shadow-teal-600/30">
-              <ToothIcon className="h-6 w-6" />
-            </span>
+            <Logo3D className="h-12 w-12 drop-shadow-md" title="لوگوی متحرک کلینیک دندانپزشکی دکتر مینا مازندرانی" />
             <span className="flex flex-col leading-tight">
               <span className="text-[15px] font-extrabold text-foreground">
                 دکتر مینا مازندرانی
@@ -128,9 +128,7 @@ export function Header() {
           <div className="absolute inset-y-0 start-0 flex w-[290px] flex-col bg-white shadow-2xl">
             <div className="flex items-center justify-between border-b border-border p-4">
               <div className="flex items-center gap-2">
-                <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-teal-500 to-teal-700 text-white">
-                  <ToothIcon className="h-5 w-5" />
-                </span>
+                <Logo3D className="h-9 w-9" title="لوگوی کلینیک" />
                 <span className="text-sm font-extrabold">دکتر مینا مازندرانی</span>
               </div>
               <button

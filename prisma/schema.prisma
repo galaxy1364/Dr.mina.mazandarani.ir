@@ -19,3 +19,25 @@ model Appointment {
   status        String   @default("pending")
   createdAt     DateTime @default(now())
 }
+
+/** ثبت‌نام شماره موبایل برای دریافت تخفیف نصب PWA (تا ۱۵٪) */
+model PromoSignup {
+  id         String   @id @default(cuid())
+  phone      String   @unique
+  code       String   @unique
+  discount   Int
+  source     String   @default("install") // install | visit
+  installed  Boolean  @default(false)
+  pushSubscribed Boolean @default(false)
+  createdAt  DateTime @default(now())
+}
+
+/** اشتراک Web Push برای ارسال اعلان تخفیف‌ها و تبلیغات */
+model PushSubscriber {
+  id        String   @id @default(cuid())
+  endpoint  String   @unique
+  p256dh    String
+  auth      String
+  phone     String?
+  createdAt DateTime @default(now())
+}
