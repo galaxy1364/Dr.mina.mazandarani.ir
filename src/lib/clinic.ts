@@ -20,15 +20,16 @@ export const CLINIC = {
   email: "info@drmina-dental.ir",
   /** Instagram handle pending confirmation — UI renders socials only when non-empty */
   instagram: "",
-  address: "تهران، منطقه ۲۲، شهرک اکباتان (کد پلاس: P6XX+G5J)",
-  addressShort: "تهران، منطقه ۲۲، شهرک اکباتان",
+  address: "تهران، منطقه ۲۲، شهرک چیتگر، فاز ۱ (گلستان)، خیابان یاس یکم (کد پلاس: P6XX+G5J)",
+  addressShort: "تهران، منطقه ۲۲، شهرک چیتگر (فاز ۱)",
   plusCode: "P6XX+G5J",
   city: "تهران",
   region: "تهران",
   regionCode: "IR-07",
   priceRange: "$$",
-  /** Real coordinates decoded from the verified Google Maps plus code (8H7HP6XX+G5J) */
-  geo: { lat: 35.746313, lng: 51.245438 },
+  /** Real coordinates from the verified Google Maps plus code (8H7HP6XX+G5J),
+   *  confirmed by reverse geocoding: Yas 1st St, Chitgar Phase 1, District 22 */
+  geo: { lat: 35.748753, lng: 51.247875 },
   /** Canonical Google Maps place link (opens the actual business listing) */
   mapsPlaceUrl: "https://maps.google.com/?cid=18257097857608068688",
 } as const;

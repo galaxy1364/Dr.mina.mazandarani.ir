@@ -93,7 +93,7 @@ export function Footer() {
               </span>
             </div>
             <p className="mt-5 text-sm leading-7 text-teal-200/80">
-              دندانپزشکی تخصصی و زیبایی لبخند در شهرک اکباتان؛ همان مجموعه‌ای که
+              دندانپزشکی تخصصی و زیبایی لبخند در شهرک چیتگر؛ همان مجموعه‌ای که
               سال‌ها با نام <span className="font-bold text-teal-100">دندانپزشکی تخصصی صدف</span> می‌شناختید،
               اکنون با نام دکتر مینا مازندرانی با تجهیزات دیجیتال روز دنیا و
               محیطی آرام ادامه فعالیت می‌دهد. لبخند شما، افتخار ماست.
@@ -156,7 +156,7 @@ export function Footer() {
             <ul className="mt-5 space-y-4 text-sm leading-7 text-teal-200/80">
               <li className="flex items-start gap-2.5">
                 <MapPin className="mt-1 h-4 w-4 shrink-0 text-teal-400" />
-                تهران، منطقه ۲۲، شهرک اکباتان — کد پلاس P6XX+G5J
+                تهران، منطقه ۲۲، شهرک چیتگر — کد پلاس P6XX+G5J
               </li>
               <li className="flex items-center gap-2.5">
                 <Phone className="h-4 w-4 shrink-0 text-teal-400" />

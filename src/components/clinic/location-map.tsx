@@ -382,11 +382,11 @@ export function LocationMap() {
       <div className="grid gap-3 border-t border-teal-100 bg-white px-6 py-4 text-xs leading-6 text-muted-foreground sm:grid-cols-2">
         <p className="flex items-start gap-2">
           <span className="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-primary" />
-          مترو: ایستگاه اکباتان (خط ۵)؛ چند دقیقه پیاده تا مطب.
+          مترو: ایستگاه چیتگر (خط ۵)؛ سپس حدود ۵ دقیقه با خودرو تا مطب.
         </p>
         <p className="flex items-start gap-2">
           <span className="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-primary" />
-          با اسنپ و تپسی آدرس مطب از قبل ثبت شده؛ فقط مقصد را بزنید و بیایید.
+          دکمه‌های اسنپ و تپسی اپلیکیشن را با مقصد کلینیک باز می‌کنند؛ اگر اپ نصب نباشد، مسیریابی گوگل به‌طور خودکار باز می‌شود.
         </p>
       </div>
     </div>

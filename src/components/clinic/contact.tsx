@@ -10,7 +10,7 @@ const contactCards = [
   {
     icon: MapPin,
     title: "آدرس مطب",
-    lines: ["تهران، منطقه ۲۲، شهرک اکباتان", "کد پلاس: P6XX+G5J"],
+    lines: ["تهران، منطقه ۲۲، شهرک چیتگر، فاز ۱", "کد پلاس: P6XX+G5J"],
     action: { label: "دریافت مسیر", href: links.googlePlace },
   },
   {

@@ -15,15 +15,15 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE),
   title: "دندانپزشکی دکتر مینا مازندرانی | لبخند زیبا، اعتماد به نفس بیشتر",
   description:
-    "دندانپزشکی دکتر مینا مازندرانی در منطقه ۲۲ تهران، شهرک اکباتان (سابقاً با نام دندانپزشکی تخصصی صدف)؛ ایمپلنت، ارتودنسی، لمینت، طراحی لبخند و دندانپزشکی کودکان با جدیدترین تکنولوژی روز. رزرو نوبت آنلاین با ظرفیت زنده، پیگیری نوبت، لوکیشن زنده و مسیر رسیدن با اسنپ و تپسی.",
+    "دندانپزشکی دکتر مینا مازندرانی در منطقه ۲۲ تهران، شهرک چیتگر (سابقاً با نام دندانپزشکی تخصصی صدف)؛ ایمپلنت، ارتودنسی، لمینت، طراحی لبخند و دندانپزشکی کودکان با جدیدترین تکنولوژی روز. رزرو نوبت آنلاین با ظرفیت زنده، پیگیری نوبت، لوکیشن زنده و مسیر رسیدن با اسنپ و تپسی.",
   keywords: [
     "دندانپزشک تهران",
     "دندانپزشکی دکتر مینا مازندرانی",
     "دندانپزشکی صدف",
     "دندانپزشکی تخصصی صدف",
-    "دندانپزشک شهرک اکباتان",
+    "دندانپزشک شهرک چیتگر",
     "دندانپزشک منطقه ۲۲ تهران",
-    "ایمپلنت دندان اکباتان",
+    "ایمپلنت دندان چیتگر",
     "ارتودنسی تهران",
     "لمینت دندان",
     "طراحی لبخند",
@@ -48,7 +48,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "دندانپزشکی دکتر مینا مازندرانی | رزرو نوبت آنلاین",
     description:
-      "لبخندی زیبا و سالم با جدیدترین متدهای دندانپزشکی روز در شهرک اکباتان، منطقه ۲۲ تهران. رزرو نوبت آنلاین با ظرفیت زنده و پیگیری وضعیت.",
+      "لبخندی زیبا و سالم با جدیدترین متدهای دندانپزشکی روز در شهرک چیتگر، منطقه ۲۲ تهران. رزرو نوبت آنلاین با ظرفیت زنده و پیگیری وضعیت.",
     type: "website",
     locale: "fa_IR",
     url: "/",
@@ -66,7 +66,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "دندانپزشکی دکتر مینا مازندرانی",
     description:
-      "ایمپلنت، ارتودنسی، لمینت و طراحی لبخند در شهرک اکباتان، منطقه ۲۲ تهران — رزرو نوبت آنلاین.",
+      "ایمپلنت، ارتودنسی، لمینت و طراحی لبخند در شهرک چیتگر، منطقه ۲۲ تهران — رزرو نوبت آنلاین.",
     images: [OG_IMAGE],
   },
   manifest: "/manifest.webmanifest",
@@ -82,7 +82,7 @@ export const metadata: Metadata = {
   other: {
     // GEO / local-SEO meta tags
     "geo.region": CLINIC.regionCode,
-    "geo.placename": `${CLINIC.city}، منطقه ۲۲، شهرک اکباتان`,
+    "geo.placename": `${CLINIC.city}، منطقه ۲۲، شهرک چیتگر`,
     "geo.position": `${CLINIC.geo.lat};${CLINIC.geo.lng}`,
     ICBM: `${CLINIC.geo.lat}, ${CLINIC.geo.lng}`,
     "business:contact_data:street_address": CLINIC.address,
@@ -128,7 +128,7 @@ function dentistSchema() {
     },
     address: {
       "@type": "PostalAddress",
-      streetAddress: "منطقه ۲۲، شهرک اکباتان",
+      streetAddress: "منطقه ۲۲، شهرک چیتگر، فاز ۱، خیابان یاس یکم",
       addressLocality: CLINIC.city,
       addressRegion: CLINIC.region,
       addressCountry: "IR",
@@ -152,10 +152,10 @@ function dentistSchema() {
     },
     areaServed: [
       { "@type": "City", name: "تهران" },
-      { "@type": "Place", name: "شهرک اکباتان" },
+      { "@type": "Place", name: "شهرک چیتگر" },
       { "@type": "Place", name: "منطقه ۲۲ تهران" },
-      { "@type": "Place", name: "پونک" },
-      { "@type": "Place", name: "جنت‌آباد" },
+      { "@type": "Place", name: "شهران" },
+      { "@type": "Place", name: "بریانک" },
     ],
     sameAs: [CLINIC.instagram].filter(Boolean),
     knowsLanguage: ["fa", "en"],

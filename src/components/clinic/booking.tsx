@@ -637,7 +637,7 @@ export function Booking() {
                     <span>
                       <span className="block text-xs text-muted-foreground">آدرس مطب</span>
                       <span className="block text-sm font-bold leading-6 text-foreground">
-                        تهران، منطقه ۲۲، شهرک اکباتان — کد پلاس P6XX+G5J
+                        تهران، منطقه ۲۲، شهرک چیتگر — کد پلاس P6XX+G5J
                       </span>
                     </span>
                   </div>

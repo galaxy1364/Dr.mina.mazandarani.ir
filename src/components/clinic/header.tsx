@@ -56,7 +56,7 @@ export function Header() {
           </div>
           <div className="flex items-center gap-1.5 text-teal-200">
             <MapPin className="h-3.5 w-3.5" />
-            <span>تهران، منطقه ۲۲، شهرک اکباتان</span>
+            <span>تهران، منطقه ۲۲، شهرک چیتگر</span>
           </div>
         </div>
       </div>
