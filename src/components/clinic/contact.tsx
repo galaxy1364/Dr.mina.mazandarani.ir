@@ -9,20 +9,20 @@ const links = routeLinks();
 const contactCards = [
   {
     icon: MapPin,
-    title: "آدرس کلینیک",
-    lines: ["تهران، سعادت‌آباد، بلوار دریا،", "نبش گلستان پنجم، برج پزشکان سلامت، طبقه ۴، واحد ۱۲"],
-    action: { label: "دریافت مسیر", href: links.google },
+    title: "آدرس مطب",
+    lines: ["تهران، منطقه ۲۲، شهرک اکباتان", "کد پلاس: P6XX+G5J"],
+    action: { label: "دریافت مسیر", href: links.googlePlace },
   },
   {
     icon: Phone,
-    title: "تلفن‌های تماس",
-    lines: ["پذیرش: ۰۲۱-۸۸۷۷۶۶۵۵", "اورژانس ۲۴ ساعته: ۰۹۱۲-۳۴۵-۶۷۸۹"],
-    action: { label: "تماس فوری", href: "tel:02188776655" },
+    title: "تلفن تماس",
+    lines: ["پذیرش و هماهنگی نوبت:", "۰۹۱۰ ۵۳۰ ۶۱۴۲"],
+    action: { label: "تماس فوری", href: "tel:+989105306142" },
   },
   {
     icon: Mail,
-    title: "ایمیل و شبکه‌های اجتماعی",
-    lines: ["info@drmina-dental.ir", "اینستاگرام: @dr.mina.dental"],
+    title: "ایمیل و واتساپ",
+    lines: ["info@drmina-dental.ir", "واتساپ: ۰۹۱۰ ۵۳۰ ۶۱۴۲"],
     action: { label: "ارسال ایمیل", href: "mailto:info@drmina-dental.ir" },
   },
   {

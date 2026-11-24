@@ -1,5 +1,6 @@
-import { ClipboardList, Instagram, Linkedin, Mail, MapPin, Phone, Send, Stethoscope } from "lucide-react";
+import { ClipboardList, Instagram, Mail, MapPin, MessageCircle, Phone, Stethoscope } from "lucide-react";
 import { ToothIcon } from "./tooth-icon";
+import { CLINIC } from "@/lib/clinic";
 
 const quickLinks = [
   { href: "#home", label: "صفحه اصلی" },
@@ -20,10 +21,11 @@ const serviceLinks = [
 ];
 
 const socials = [
-  { icon: Instagram, label: "اینستاگرام", href: "https://instagram.com/dr.mina.dental" },
-  { icon: Send, label: "تلگرام", href: "https://t.me/drmina_dental" },
-  { icon: Linkedin, label: "لینکدین", href: "https://linkedin.com" },
-  { icon: Mail, label: "ایمیل", href: "mailto:info@drmina-dental.ir" },
+  ...(CLINIC.instagram
+    ? [{ icon: Instagram, label: "اینستاگرام", href: CLINIC.instagram }]
+    : []),
+  { icon: MessageCircle, label: "واتساپ", href: CLINIC.whatsapp },
+  { icon: Mail, label: "ایمیل", href: `mailto:${CLINIC.email}` },
 ];
 
 /** eNamad-style trust badge (Iranian e-commerce standard) */
@@ -87,12 +89,14 @@ export function Footer() {
                 <span className="text-[15px] font-extrabold text-white">
                   دکتر مینا مازندرانی
                 </span>
-                <span className="text-xs text-teal-300">کلینیک تخصصی دندانپزشکی</span>
+                <span className="text-xs text-teal-300">دندانپزشکی تخصصی و زیبایی لبخند</span>
               </span>
             </div>
             <p className="mt-5 text-sm leading-7 text-teal-200/80">
-              کلینیک دندانپزشکی و زیبایی لبخند با تجهیزات دیجیتال روز دنیا، تیمی
-              مجرب و محیطی آرام. لبخند شما، افتخار ماست.
+              دندانپزشکی تخصصی و زیبایی لبخند در شهرک اکباتان؛ همان مجموعه‌ای که
+              سال‌ها با نام <span className="font-bold text-teal-100">دندانپزشکی تخصصی صدف</span> می‌شناختید،
+              اکنون با نام دکتر مینا مازندرانی با تجهیزات دیجیتال روز دنیا و
+              محیطی آرام ادامه فعالیت می‌دهد. لبخند شما، افتخار ماست.
             </p>
             <div className="mt-5 flex gap-2">
               {socials.map((s) => (
@@ -152,23 +156,23 @@ export function Footer() {
             <ul className="mt-5 space-y-4 text-sm leading-7 text-teal-200/80">
               <li className="flex items-start gap-2.5">
                 <MapPin className="mt-1 h-4 w-4 shrink-0 text-teal-400" />
-                تهران، سعادت‌آباد، بلوار دریا، برج پزشکان سلامت، طبقه ۴، واحد ۱۲
+                تهران، منطقه ۲۲، شهرک اکباتان — کد پلاس P6XX+G5J
               </li>
               <li className="flex items-center gap-2.5">
                 <Phone className="h-4 w-4 shrink-0 text-teal-400" />
-                <a href="tel:02188776655" className="transition-colors hover:text-white">
-                  ۰۲۱-۸۸۷۷۶۶۵۵
+                <a href="tel:+989105306142" className="transition-colors hover:text-white">
+                  ۰۹۱۰ ۵۳۰ ۶۱۴۲
                 </a>
               </li>
               <li className="flex items-center gap-2.5">
-                <Send className="h-4 w-4 shrink-0 text-teal-400" />
+                <MessageCircle className="h-4 w-4 shrink-0 text-teal-400" />
                 <a
-                  href="https://t.me/drmina_dental"
+                  href={CLINIC.whatsapp}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="transition-colors hover:text-white"
                 >
-                  تلگرام: drmina_dental
+                  واتساپ: ۰۹۱۰ ۵۳۰ ۶۱۴۲
                 </a>
               </li>
               <li className="flex items-center gap-2.5">
@@ -192,7 +196,7 @@ export function Footer() {
             <span className="flex flex-col leading-tight">
               <span className="text-[11px] font-extrabold text-white">پروانه مطب</span>
               <span className="text-[10px] leading-4 text-teal-300/80">
-                شماره ۱۲۳۴۵۶ — سازمان نظام پزشکی استان تهران
+                دارای پروانه رسمی — سازمان نظام پزشکی
               </span>
             </span>
           </div>
@@ -201,7 +205,7 @@ export function Footer() {
 
       <div className="border-t border-white/10">
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-2 px-4 py-5 text-center text-xs text-teal-300/70 md:flex-row md:px-6">
-          <p>© ۱۴۰۵ کلینیک دندانپزشکی دکتر مینا مازندرانی — تمامی حقوق محفوظ است.</p>
+          <p>© ۱۴۰۵ دندانپزشکی دکتر مینا مازندرانی — تمامی حقوق محفوظ است.</p>
           <p>این سایت صرفاً جهت اطلاع‌رسانی است و جایگزین معاینه حضوری نیست.</p>
           <a
             href="#admin"

@@ -15,49 +15,49 @@ const jobs: Job[] = [
     file: 'hero-doctor.png',
     size: '864x1152',
     prompt:
-      'Professional portrait photograph of a friendly Iranian female dentist wearing an elegant beige hijab and pristine white medical coat, standing confidently with arms crossed in a modern bright dental clinic, warm genuine smile, teal and white interior with soft bokeh background, natural window lighting, photorealistic, high quality, detailed, 85mm lens',
+      'Photorealistic portrait photograph of a real Iranian female dentist with distinctly Persian facial features, wearing an elegant beige Iranian-style hijab and crisp white medical coat, warm genuine smile, arms crossed confidently, standing in a modern bright dental clinic in Tehran Iran, soft bokeh background with turquoise Persian-tile-inspired accent wall and modern dental equipment, natural window lighting, 85mm lens, professional healthcare photography, high quality, detailed',
   },
   {
     file: 'doctor-consult.png',
     size: '1344x768',
     prompt:
-      'Iranian female dentist in beige hijab and white coat showing a dental x-ray on a monitor to a smiling female patient sitting in a modern dental clinic consultation room, both engaged in friendly discussion, bright teal and white interior, photorealistic, professional photography, high quality, detailed',
+      'Photorealistic candid photo inside a modern Tehran dental clinic: Iranian female dentist with Persian features wearing beige hijab and white coat showing a dental x-ray on a large monitor to a smiling Iranian female patient wearing a stylish headscarf, both engaged in friendly discussion, turquoise Persian-tile-inspired accent in background, bright natural light, documentary healthcare photography, high quality, detailed',
   },
   {
     file: 'clinic-interior.png',
     size: '1344x768',
     prompt:
-      'Modern luxury dental clinic treatment room, pristine white dental chair with teal accents, large window with daylight, indoor plants, minimalist design, clean glossy surfaces, advanced dental equipment, photorealistic architectural photography, high quality, detailed',
+      'Photorealistic interior of a modern upscale dental clinic in Tehran Iran: pristine white dental chair with teal accents, subtle Persian design elements with turquoise tile-inspired feature wall and delicate Persian geometric pattern on glass partition, indoor plants, daylight through large window, clean luxury medical interior, photorealistic architectural photography, high quality, detailed',
   },
   {
     file: 'clinic-reception.png',
     size: '1344x768',
     prompt:
-      'Modern dental clinic reception and waiting area, elegant white desk with teal accent wall, comfortable armchairs, warm ambient lighting, indoor plants, minimalist luxury interior design, photorealistic architectural photography, high quality, detailed',
+      'Photorealistic modern dental clinic reception in Tehran Iran: Iranian female receptionist with Persian features wearing an elegant headscarf greeting warmly behind a sleek white desk, teal accent wall with subtle Persian geometric pattern, comfortable waiting armchairs, warm ambient lighting, indoor plants, professional interior photography, high quality, detailed',
   },
   {
     file: 'treatment.png',
     size: '1344x768',
     prompt:
-      'Female dentist wearing beige hijab, surgical mask and gloves treating a relaxed patient in a modern dental chair, focused and gentle, bright modern dental clinic with teal accents, photorealistic professional healthcare photography, high quality, detailed',
+      'Photorealistic photo in a modern Tehran dental clinic: Iranian female dentist with Persian features wearing beige hijab, surgical mask and gloves, gently treating a relaxed Iranian female patient wearing a headscarf lying in a modern dental chair, bright clean interior with teal accents and subtle Persian tile-inspired decor, professional healthcare photography, high quality, detailed',
   },
   {
     file: 'smile-1.png',
     size: '1024x1024',
     prompt:
-      'Close-up beauty photograph of a young middle eastern woman with a perfect bright white smile showing healthy straight teeth, natural makeup, soft studio lighting, clean white background, photorealistic dental photography, high quality, detailed',
+      'Photorealistic close-up of a young Iranian woman with distinctly Persian features and a radiant bright white smile showing perfect healthy straight teeth, dark eyebrows, natural makeup, soft studio lighting, clean white background, photorealistic dental photography, high quality, detailed',
   },
   {
     file: 'smile-2.png',
     size: '1024x1024',
     prompt:
-      'Close-up photograph of a middle eastern man in his thirties with a confident bright white smile, healthy perfect teeth, short beard, soft studio lighting, clean light background, photorealistic dental photography, high quality, detailed',
+      'Photorealistic close-up of an Iranian man in his thirties with distinctly Persian features and a neat short beard, confident bright white smile, healthy perfect teeth, soft studio lighting, clean light background, photorealistic dental photography, high quality, detailed',
   },
   {
     file: 'smile-3.png',
     size: '1024x1024',
     prompt:
-      'Close-up photograph of an elegant middle eastern woman around forty with a radiant white smile, perfect teeth, wearing subtle headscarf, soft natural lighting, clean background, photorealistic dental photography, high quality, detailed',
+      'Photorealistic close-up of an elegant Iranian woman around forty with distinctly Persian features and a radiant white smile, perfect healthy teeth, wearing a chic light headscarf, soft natural lighting, clean background, photorealistic dental photography, high quality, detailed',
   },
 ];
 

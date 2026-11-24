@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import {
+  Car,
   Compass,
   ExternalLink,
   Loader2,
@@ -11,7 +12,7 @@ import {
   Radar,
 } from "lucide-react";
 import { toast } from "sonner";
-import { CLINIC, haversineKm, routeLinks, toFaDigits } from "@/lib/clinic";
+import { CLINIC, haversineKm, rideLinks, routeLinks, toFaDigits } from "@/lib/clinic";
 
 declare global {
   interface Window {
@@ -34,6 +35,34 @@ export function LocationMap() {
   const [locating, setLocating] = useState(false);
   const [distance, setDistance] = useState<number | null>(null);
   const links = routeLinks();
+  const rides = rideLinks();
+
+  /**
+   * Open a ride-hailing deep link (Snapp / Tapsi) with the clinic pre-set
+   * as destination. If the app is not installed, falls back to Google Maps
+   * directions so the button never dead-ends.
+   */
+  function openRide(url: string, label: string) {
+    const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+    if (!isMobile) {
+      toast.info(`روی گوشی، دکمه «${label}» مستقیماً اپلیکیشن را با مقصد کلینیک باز می‌کند.`);
+      window.open(links.googleDir, "_blank", "noopener");
+      return;
+    }
+    let leftPage = false;
+    const onHide = () => {
+      if (document.hidden) leftPage = true;
+    };
+    document.addEventListener("visibilitychange", onHide);
+    window.location.href = url;
+    setTimeout(() => {
+      document.removeEventListener("visibilitychange", onHide);
+      if (!leftPage && !document.hidden) {
+        toast.info(`اپلیکیشن ${label} پیدا نشد؛ مسیریابی با گوگل مپ باز شد.`);
+        window.open(links.googleDir, "_blank", "noopener");
+      }
+    }, 1600);
+  }
 
   // Initialize Leaflet map
   useEffect(() => {
@@ -223,7 +252,7 @@ export function LocationMap() {
             موقعیت من و مسیر
           </button>
           <a
-            href={links.google}
+            href={links.googlePlace}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-1.5 rounded-full border border-teal-200 bg-white px-4 py-2 text-xs font-bold text-teal-800 transition-colors hover:border-primary hover:text-primary"
@@ -231,6 +260,22 @@ export function LocationMap() {
             <Navigation className="h-3.5 w-3.5" />
             گوگل مپ
           </a>
+          <button
+            type="button"
+            onClick={() => openRide(rides.snapp, "اسنپ")}
+            className="inline-flex items-center gap-1.5 rounded-full bg-[#00a96e] px-4 py-2 text-xs font-extrabold text-white shadow-md shadow-emerald-600/25 transition-all hover:-translate-y-0.5 hover:bg-[#009661]"
+          >
+            <Car className="h-3.5 w-3.5" />
+            اسنپ تا مطب
+          </button>
+          <button
+            type="button"
+            onClick={() => openRide(rides.tapsi, "تپسی")}
+            className="inline-flex items-center gap-1.5 rounded-full bg-[#e60054] px-4 py-2 text-xs font-extrabold text-white shadow-md shadow-rose-600/25 transition-all hover:-translate-y-0.5 hover:bg-[#cc0049]"
+          >
+            <Car className="h-3.5 w-3.5" />
+            تپسی تا مطب
+          </button>
           <a
             href={links.neshan}
             target="_blank"
@@ -337,11 +382,11 @@ export function LocationMap() {
       <div className="grid gap-3 border-t border-teal-100 bg-white px-6 py-4 text-xs leading-6 text-muted-foreground sm:grid-cols-2">
         <p className="flex items-start gap-2">
           <span className="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-primary" />
-          مترو: ایستگاه سعادت‌آباد (خط ۷)، ۱۰ دقیقه پیاده تا برج پزشکان سلامت.
+          مترو: ایستگاه اکباتان (خط ۵)؛ چند دقیقه پیاده تا مطب.
         </p>
         <p className="flex items-start gap-2">
           <span className="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-primary" />
-          پارکینگ اختصاصی مراجعان در طبقه منفی دو برج؛ ورودی اختصاصی بیماران از لابی.
+          با اسنپ و تپسی آدرس مطب از قبل ثبت شده؛ فقط مقصد را بزنید و بیایید.
         </p>
       </div>
     </div>

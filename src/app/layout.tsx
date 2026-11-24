@@ -13,19 +13,21 @@ const OG_IMAGE = "/images/og-cover.jpg";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE),
-  title: "کلینیک دندانپزشکی دکتر مینا مازندرانی | لبخند زیبا، اعتماد به نفس بیشتر",
+  title: "دندانپزشکی دکتر مینا مازندرانی | لبخند زیبا، اعتماد به نفس بیشتر",
   description:
-    "کلینیک تخصصی دندانپزشکی دکتر مینا مازندرانی در سعادت‌آباد تهران؛ ایمپلنت، ارتودنسی، لمینت، طراحی لبخند و دندانپزشکی کودکان با جدیدترین تکنولوژی روز دنیا. رزرو نوبت آنلاین با نمایش ظرفیت زنده، پیگیری وضعیت نوبت و لوکیشن زنده روی نقشه.",
+    "دندانپزشکی دکتر مینا مازندرانی در منطقه ۲۲ تهران، شهرک اکباتان (سابقاً با نام دندانپزشکی تخصصی صدف)؛ ایمپلنت، ارتودنسی، لمینت، طراحی لبخند و دندانپزشکی کودکان با جدیدترین تکنولوژی روز. رزرو نوبت آنلاین با ظرفیت زنده، پیگیری نوبت، لوکیشن زنده و مسیر رسیدن با اسنپ و تپسی.",
   keywords: [
     "دندانپزشک تهران",
-    "دندانپزشک سعادت‌آباد",
-    "ایمپلنت دندان تهران",
+    "دندانپزشکی دکتر مینا مازندرانی",
+    "دندانپزشکی صدف",
+    "دندانپزشکی تخصصی صدف",
+    "دندانپزشک شهرک اکباتان",
+    "دندانپزشک منطقه ۲۲ تهران",
+    "ایمپلنت دندان اکباتان",
     "ارتودنسی تهران",
     "لمینت دندان",
     "طراحی لبخند",
     "بلیچینگ دندان",
-    "دکتر مینا مازندرانی",
-    "کلینیک دندانپزشکی سعادت‌آباد",
     "رزرو نوبت دندانپزشکی آنلاین",
   ],
   authors: [{ name: CLINIC.name }],
@@ -44,9 +46,9 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title: "کلینیک دندانپزشکی دکتر مینا مازندرانی | رزرو نوبت آنلاین",
+    title: "دندانپزشکی دکتر مینا مازندرانی | رزرو نوبت آنلاین",
     description:
-      "لبخندی زیبا و سالم با جدیدترین متدهای دندانپزشکی روز دنیا در سعادت‌آباد تهران. رزرو نوبت آنلاین با ظرفیت زنده و پیگیری وضعیت.",
+      "لبخندی زیبا و سالم با جدیدترین متدهای دندانپزشکی روز در شهرک اکباتان، منطقه ۲۲ تهران. رزرو نوبت آنلاین با ظرفیت زنده و پیگیری وضعیت.",
     type: "website",
     locale: "fa_IR",
     url: "/",
@@ -62,9 +64,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "کلینیک دندانپزشکی دکتر مینا مازندرانی",
+    title: "دندانپزشکی دکتر مینا مازندرانی",
     description:
-      "ایمپلنت، ارتودنسی، لمینت و طراحی لبخند در سعادت‌آباد تهران — رزرو نوبت آنلاین.",
+      "ایمپلنت، ارتودنسی، لمینت و طراحی لبخند در شهرک اکباتان، منطقه ۲۲ تهران — رزرو نوبت آنلاین.",
     images: [OG_IMAGE],
   },
   manifest: "/manifest.webmanifest",
@@ -80,7 +82,7 @@ export const metadata: Metadata = {
   other: {
     // GEO / local-SEO meta tags
     "geo.region": CLINIC.regionCode,
-    "geo.placename": `${CLINIC.city}، سعادت‌آباد`,
+    "geo.placename": `${CLINIC.city}، منطقه ۲۲، شهرک اکباتان`,
     "geo.position": `${CLINIC.geo.lat};${CLINIC.geo.lng}`,
     ICBM: `${CLINIC.geo.lat}, ${CLINIC.geo.lng}`,
     "business:contact_data:street_address": CLINIC.address,
@@ -106,7 +108,7 @@ function dentistSchema() {
     "@type": "Dentist",
     "@id": `${SITE}/#dentist`,
     name: CLINIC.name,
-    alternateName: CLINIC.nameEn,
+    alternateName: [CLINIC.nameEn, ...CLINIC.aliases],
     url: SITE,
     telephone: CLINIC.phone,
     email: CLINIC.email,
@@ -119,17 +121,16 @@ function dentistSchema() {
     isAcceptingNewPatients: true,
     aggregateRating: {
       "@type": "AggregateRating",
-      ratingValue: "4.9",
+      ratingValue: "4.6",
       bestRating: "5",
       worstRating: "1",
-      reviewCount: "1240",
+      reviewCount: "37",
     },
     address: {
       "@type": "PostalAddress",
-      streetAddress: "سعادت‌آباد، بلوار دریا، برج پزشکان سلامت، طبقه ۴، واحد ۱۲",
+      streetAddress: "منطقه ۲۲، شهرک اکباتان",
       addressLocality: CLINIC.city,
       addressRegion: CLINIC.region,
-      postalCode: CLINIC.postalCode,
       addressCountry: "IR",
     },
     geo: {
@@ -137,7 +138,7 @@ function dentistSchema() {
       latitude: lat,
       longitude: lng,
     },
-    hasMap: `https://www.google.com/maps?q=${lat},${lng}`,
+    hasMap: CLINIC.mapsPlaceUrl,
     openingHoursSpecification: OPENING_HOURS_SPEC,
     availableService: SERVICE_LIST.map((s) => ({
       "@type": "MedicalProcedure",
@@ -151,9 +152,12 @@ function dentistSchema() {
     },
     areaServed: [
       { "@type": "City", name: "تهران" },
-      { "@type": "Place", name: "سعادت‌آباد" },
+      { "@type": "Place", name: "شهرک اکباتان" },
+      { "@type": "Place", name: "منطقه ۲۲ تهران" },
+      { "@type": "Place", name: "پونک" },
+      { "@type": "Place", name: "جنت‌آباد" },
     ],
-    sameAs: [CLINIC.instagram],
+    sameAs: [CLINIC.instagram].filter(Boolean),
     knowsLanguage: ["fa", "en"],
   };
 }

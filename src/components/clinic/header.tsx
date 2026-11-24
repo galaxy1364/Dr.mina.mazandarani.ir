@@ -43,11 +43,11 @@ export function Header() {
         <div className="mx-auto flex h-10 max-w-7xl items-center justify-between px-6 text-[13px]">
           <div className="flex items-center gap-6">
             <a
-              href="tel:02188776655"
+              href="tel:+989105306142"
               className="flex items-center gap-1.5 transition-colors hover:text-teal-300"
             >
               <Phone className="h-3.5 w-3.5" />
-              <span>۰۲۱-۸۸۷۷۶۶۵۵</span>
+              <span dir="ltr">۰۹۱۰ ۵۳۰ ۶۱۴۲</span>
             </a>
             <span className="flex items-center gap-1.5 text-teal-200">
               <Clock className="h-3.5 w-3.5" />
@@ -56,7 +56,7 @@ export function Header() {
           </div>
           <div className="flex items-center gap-1.5 text-teal-200">
             <MapPin className="h-3.5 w-3.5" />
-            <span>تهران، سعادت‌آباد، بلوار دریا، برج پزشکان سلامت، طبقه ۴</span>
+            <span>تهران، منطقه ۲۲، شهرک اکباتان</span>
           </div>
         </div>
       </div>
@@ -164,7 +164,7 @@ export function Header() {
                 رزرو نوبت آنلاین
               </a>
               <a
-                href="tel:02188776655"
+                href="tel:+989105306142"
                 className="mt-2 flex w-full items-center justify-center gap-2 rounded-xl border border-border px-5 py-3 text-sm font-bold text-foreground"
               >
                 <Phone className="h-4 w-4 text-primary" />

@@ -89,7 +89,7 @@ export function Hero() {
               رزرو نوبت آنلاین
             </a>
             <a
-              href="tel:02188776655"
+              href="tel:+989105306142"
               className="inline-flex w-full items-center justify-center gap-2 rounded-full border-2 border-teal-200 bg-white px-8 py-[14px] text-base font-bold text-teal-800 transition-all hover:-translate-y-1 hover:border-primary hover:text-primary sm:w-auto"
             >
               <Phone className="h-5 w-5" />
@@ -118,14 +118,14 @@ export function Hero() {
               </span>
             </div>
             <div className="text-center sm:text-start">
-              <div className="flex items-center justify-center gap-1 sm:justify-start" aria-label="امتیاز ۴.۹ از ۵">
+              <div className="flex items-center justify-center gap-1 sm:justify-start" aria-label="امتیاز ۴٫۶ از ۵ در گوگل">
                 {Array.from({ length: 5 }).map((_, i) => (
-                  <Star key={i} className="h-4 w-4 fill-amber-400 text-amber-400" />
+                  <Star key={i} className={i < 4 ? "h-4 w-4 fill-amber-400 text-amber-400" : "h-4 w-4 fill-amber-200 text-amber-300"} />
                 ))}
-                <span className="ms-1 text-sm font-extrabold text-foreground">۴.۹ از ۵</span>
+                <span className="ms-1 text-sm font-extrabold text-foreground">۴٫۶ از ۵</span>
               </div>
               <p className="mt-1 text-sm text-muted-foreground">
-                رضایت بیش از ۱۲٬۰۰۰ بیمار در طول ۱۵ سال
+                امتیاز واقعی مراجعان در گوگل مپ (۳۷ نظر ثبت‌شده)
               </p>
             </div>
           </motion.div>

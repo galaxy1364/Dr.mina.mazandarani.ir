@@ -52,10 +52,10 @@ export function Faq() {
                 تیم پذیرش کلینیک همه‌روزه پاسخگوی شماست. مشاوره تلفنی اولیه رایگان است.
               </p>
               <a
-                href="tel:02188776655"
+                href="tel:+989105306142"
                 className="mt-6 w-full rounded-2xl bg-white px-6 py-3.5 text-sm font-extrabold text-teal-800 shadow-lg transition-all hover:-translate-y-0.5 hover:bg-teal-50"
               >
-                ۰۲۱-۸۸۷۷۶۶۵۵
+                ۰۹۱۰ ۵۳۰ ۶۱۴۲
               </a>
               <a
                 href="#booking"

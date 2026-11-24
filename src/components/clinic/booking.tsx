@@ -442,7 +442,7 @@ export function Booking() {
                         required
                         value={form.phone}
                         onChange={update("phone")}
-                        placeholder="۰۹۱۲۳۴۵۶۷۸۹"
+                        placeholder="۰۹۱۰۵۳۰۶۱۴۲"
                         className={inputClass}
                       />
                     </div>
@@ -617,30 +617,16 @@ export function Booking() {
                 </h3>
                 <div className="mt-4 space-y-3">
                   <a
-                    href="tel:02188776655"
+                    href="tel:+989105306142"
                     className="flex items-center gap-3 rounded-2xl bg-teal-50/70 p-4 transition-colors hover:bg-teal-50"
                   >
                     <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-white text-primary shadow-sm">
                       <Phone className="h-5 w-5" />
                     </span>
                     <span>
-                      <span className="block text-xs text-muted-foreground">تلفن پذیرش</span>
+                      <span className="block text-xs text-muted-foreground">تلفن پذیرش و اورژانس</span>
                       <span className="block text-sm font-extrabold text-foreground" dir="ltr">
-                        ۰۲۱-۸۸۷۷۶۶۵۵
-                      </span>
-                    </span>
-                  </a>
-                  <a
-                    href="tel:09123456789"
-                    className="flex items-center gap-3 rounded-2xl bg-teal-50/70 p-4 transition-colors hover:bg-teal-50"
-                  >
-                    <span className="animate-ring-pulse flex h-11 w-11 items-center justify-center rounded-xl bg-white text-primary shadow-sm">
-                      <Phone className="h-5 w-5" />
-                    </span>
-                    <span>
-                      <span className="block text-xs text-muted-foreground">اورژانس دندانی (۲۴ ساعته)</span>
-                      <span className="block text-sm font-extrabold text-foreground" dir="ltr">
-                        ۰۹۱۲-۳۴۵-۶۷۸۹
+                        ۰۹۱۰ ۵۳۰ ۶۱۴۲
                       </span>
                     </span>
                   </a>
@@ -649,9 +635,9 @@ export function Booking() {
                       <MapPin className="h-5 w-5" />
                     </span>
                     <span>
-                      <span className="block text-xs text-muted-foreground">آدرس کلینیک</span>
+                      <span className="block text-xs text-muted-foreground">آدرس مطب</span>
                       <span className="block text-sm font-bold leading-6 text-foreground">
-                        تهران، سعادت‌آباد، بلوار دریا، برج پزشکان سلامت، طبقه ۴، واحد ۱۲
+                        تهران، منطقه ۲۲، شهرک اکباتان — کد پلاس P6XX+G5J
                       </span>
                     </span>
                   </div>

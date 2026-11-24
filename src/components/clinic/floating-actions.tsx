@@ -1,9 +1,10 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { ArrowUp, MapPin, MessageCircle, Phone, Send } from "lucide-react";
+import { ArrowUp, MapPin, MessageCircle, Phone } from "lucide-react";
 import { toast } from "sonner";
 import { cn } from "@/lib/utils";
+import { CLINIC } from "@/lib/clinic";
 
 /** Floating action stack: scroll-progress back-to-top, map, WhatsApp, Telegram, call */
 export function FloatingActions() {
@@ -39,9 +40,9 @@ export function FloatingActions() {
 
   return (
     <div className="fixed bottom-5 start-5 z-40 flex flex-col items-start gap-3">
-      {/* WhatsApp — Iranian-site standard */}
+      {/* WhatsApp — Iranian-site standard (clinic's real number) */}
       <a
-        href="https://wa.me/989123456789"
+        href={CLINIC.whatsapp}
         target="_blank"
         rel="noopener noreferrer"
         onClick={shareWhatsApp}
@@ -54,20 +55,6 @@ export function FloatingActions() {
         </span>
       </a>
 
-      {/* Telegram */}
-      <a
-        href="https://t.me/drmina_dental"
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label="پشتیبانی تلگرام"
-        className="group relative flex h-12 w-12 items-center justify-center rounded-full border border-teal-100 bg-white text-sky-500 shadow-xl shadow-teal-900/15 transition-all duration-300 hover:-translate-y-1 hover:border-sky-300 hover:bg-sky-50"
-      >
-        <Send className="h-5 w-5" />
-        <span className="pointer-events-none absolute start-full ms-2 whitespace-nowrap rounded-lg bg-teal-950 px-2.5 py-1.5 text-[11px] font-bold text-white opacity-0 shadow-lg transition-all group-hover:opacity-100">
-          تلگرام کلینیک
-        </span>
-      </a>
-
       <a
         href="#map"
         aria-label="مشاهده لوکیشن کلینیک روی نقشه"
@@ -77,7 +64,7 @@ export function FloatingActions() {
       </a>
 
       <a
-        href="tel:02188776655"
+        href="tel:+989105306142"
         aria-label="تماس با کلینیک"
         className="animate-ring-pulse flex h-14 w-14 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-xl shadow-teal-700/40 transition-all hover:-translate-y-1 hover:bg-teal-700"
       >

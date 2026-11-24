@@ -5,27 +5,32 @@
  */
 
 export const CLINIC = {
-  name: "کلینیک دندانپزشکی دکتر مینا مازندرانی",
+  name: "دندانپزشکی دکتر مینا مازندرانی",
   nameEn: "Dr. Mina Mazandarani Dental Clinic",
+  /** Previous / local names — used for SEO (alternateName) so old patients find us too */
+  aliases: ["دندانپزشکی تخصصی صدف", "دندانپزشکی صدف", "کلینیک دندانپزشکی صدف"],
   doctor: "دکتر مینا مازندرانی",
   doctorTitle: "دندانپزشک و متخصص زیبایی و ترمیمی لبخند",
-  tagline: "کلینیک تخصصی دندانپزشکی و زیبایی",
+  tagline: "دندانپزشکی تخصصی و زیبایی لبخند",
   siteUrl: "https://drmina-dental.ir",
-  phone: "+982188776655",
-  phoneFa: "۰۲۱-۸۸۷۷۶۶۵۵",
-  emergencyPhone: "+989123456789",
-  emergencyPhoneFa: "۰۹۱۲-۳۴۵-۶۷۸۹",
+  /** The ONLY clinic phone number */
+  phone: "+989105306142",
+  phoneFa: "۰۹۱۰ ۵۳۰ ۶۱۴۲",
+  whatsapp: "https://wa.me/989105306142",
   email: "info@drmina-dental.ir",
-  instagram: "https://instagram.com/dr.mina.dental",
-  address: "تهران، سعادت‌آباد، بلوار دریا، برج پزشکان سلامت، طبقه ۴، واحد ۱۲",
-  addressShort: "تهران، سعادت‌آباد، بلوار دریا، برج پزشکان سلامت",
+  /** Instagram handle pending confirmation — UI renders socials only when non-empty */
+  instagram: "",
+  address: "تهران، منطقه ۲۲، شهرک اکباتان (کد پلاس: P6XX+G5J)",
+  addressShort: "تهران، منطقه ۲۲، شهرک اکباتان",
+  plusCode: "P6XX+G5J",
   city: "تهران",
   region: "تهران",
   regionCode: "IR-07",
-  postalCode: "1998745355",
   priceRange: "$$",
-  /** Geo coordinates of the clinic (Saadat-Abad, Bolvar-e Darya, Tehran) */
-  geo: { lat: 35.78863, lng: 51.36691 },
+  /** Real coordinates decoded from the verified Google Maps plus code (8H7HP6XX+G5J) */
+  geo: { lat: 35.746313, lng: 51.245438 },
+  /** Canonical Google Maps place link (opens the actual business listing) */
+  mapsPlaceUrl: "https://maps.google.com/?cid=18257097857608068688",
 } as const;
 
 /** Maximum bookings per single time slot */
@@ -90,8 +95,24 @@ export function routeLinks() {
   const { lat, lng } = CLINIC.geo;
   return {
     google: `https://www.google.com/maps?q=${lat},${lng}`,
+    googlePlace: CLINIC.mapsPlaceUrl,
+    googleDir: `https://www.google.com/maps/dir/?api=1&destination=${lat},${lng}`,
     neshan: `https://neshan.org/maps/@${lat},${lng},17z`,
     balad: `https://balad.ir/location?latitude=${lat}&longitude=${lng}&zoom=17`,
+  };
+}
+
+/**
+ * Ride-hailing deep links (Iranian standards):
+ * Snapp opens the app with the clinic as drop-off; Tapsi likewise.
+ * UI falls back to Google Maps directions when the app is not installed.
+ */
+export function rideLinks() {
+  const { lat, lng } = CLINIC.geo;
+  const dest = encodeURIComponent("دندانپزشکی دکتر مینا مازندرانی");
+  return {
+    snapp: `snapp://trip?dropoff_lat=${lat}&dropoff_lng=${lng}&dropoff_name=${dest}`,
+    tapsi: `tapsi://ride?dest-lat=${lat}&dest-lng=${lng}&dest-name=${dest}`,
   };
 }
 
@@ -126,11 +147,11 @@ export const OPENING_HOURS_SPEC = [
 export const faqs = [
   {
     q: "چگونه می‌توانم نوبت رزرو کنم؟",
-    a: "به ساده‌ترین روش، از فرم «رزرو نوبت آنلاین» همین صفحه استفاده کنید؛ درخواست شما بلافاصله ثبت و کد پیگیری دریافت می‌کنید و منشی کلینیک برای تأیید نهایی تماس می‌گیرد. همچنین می‌توانید در ساعات کاری با تلفن پذیرش ۰۲۱-۸۸۷۷۶۶۵۵ تماس بگیرید.",
+    a: "به ساده‌ترین روش، از فرم «رزرو نوبت آنلاین» همین صفحه استفاده کنید؛ درخواست شما بلافاصله ثبت و کد پیگیری دریافت می‌کنید و پذیرش برای تأیید نهایی با شما تماس می‌گیرد. همچنین در ساعات کاری می‌توانید با تلفن مطب ۰۹۱۰ ۵۳۰ ۶۱۴۲ تماس بگیرید.",
   },
   {
     q: "هزینه ایمپلنت چقدر است و اقساطی پرداخت می‌شود؟",
-    a: "هزینه ایمپلنت به برند ایمپلنت، تعداد واحدها و نیاز به پیوند استخوان بستگی دارد؛ به همین دلیل هزینه دقیق فقط پس از معاینه و تصویربرداری اعلام می‌شود. خبر خوب اینکه تمام خدمات کلینیک به‌صورت اقساطی (چک یا طرح درمان بیمه‌های تکمیلی) قابل پرداخت است.",
+    a: "هزینه ایمپلنت به برند ایمپلنت، تعداد واحدها و نیاز به پیوند استخوان بستگی دارد؛ به همین دلیل هزینه دقیق فقط پس از معاینه و تصویربرداری اعلام می‌شود. خبر خوب اینکه تمام خدمات به‌صورت اقساطی (چک یا طرح درمان بیمه‌های تکمیلی) قابل پرداخت است.",
   },
   {
     q: "آیا ایمپلنت درد دارد؟",
@@ -146,7 +167,7 @@ export const faqs = [
   },
   {
     q: "در مواقع اورژانسی مثل شکستن دندان چه کنم؟",
-    a: "بلافاصله با شماره اورژانس دندانی کلینیک (۰۹۱۲-۳۴۵-۶۷۸۹) تماس بگیرید؛ این خط به‌صورت ۲۴ ساعته فعال است. تکه شکسته دندان را در شیر خنک نگه دارید و تا رسیدن به کلینیک از روی دندان آسیب‌دیده غذا نخورید.",
+    a: "بلافاصله با تلفن مطب ۰۹۱۰ ۵۳۰ ۶۱۴۲ تماس بگیرید؛ در ساعات کاری سریع‌ترین وقت اورژانسی را برای شما هماهنگ می‌کنیم. تا رسیدن به مطب، تکه شکسته دندان را در شیر خنک نگه دارید و از روی دندان آسیب‌دیده غذا نخورید.",
   },
 ];
 
