@@ -1,0 +1,27 @@
+{
+  "name": "کلینیک دندانپزشکی دکتر مینا مازندرانی",
+  "short_name": "دکتر مینا مازندرانی",
+  "description": "کلینیک تخصصی دندانپزشکی و زیبایی لبخند در سعادت‌آباد تهران — رزرو نوبت آنلاین و پیگیری وضعیت نوبت.",
+  "lang": "fa",
+  "dir": "rtl",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#ffffff",
+  "theme_color": "#0d9488",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "/images/og-cover.jpg",
+      "sizes": "1200x630",
+      "type": "image/jpeg",
+      "purpose": "maskable"
+    }
+  ]
+}

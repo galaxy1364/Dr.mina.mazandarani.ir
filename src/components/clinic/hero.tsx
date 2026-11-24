@@ -1,0 +1,182 @@
+"use client";
+
+import Image from "next/image";
+import { motion } from "framer-motion";
+import { Award, CalendarCheck, Phone, ShieldCheck, Sparkles, Star } from "lucide-react";
+import { ToothIcon } from "./tooth-icon";
+
+const fadeUp = {
+  initial: { opacity: 0, y: 30 },
+  animate: { opacity: 1, y: 0 },
+};
+
+export function Hero() {
+  return (
+    <section id="home" className="relative overflow-hidden pt-[112px] md:pt-[152px]">
+      {/* Background */}
+      <div className="absolute inset-0 -z-10 bg-gradient-to-b from-teal-50 via-white to-white" />
+      <div className="dot-pattern absolute inset-0 -z-10 opacity-60 [mask-image:radial-gradient(ellipse_at_top,black_35%,transparent_75%)]" />
+      <div className="animate-blob absolute -start-32 top-24 -z-10 h-96 w-96 rounded-full bg-teal-200/40 blur-3xl" />
+      <div className="animate-blob-slow absolute -end-24 bottom-0 -z-10 h-80 w-80 rounded-full bg-teal-100/60 blur-3xl" />
+      {/* Floating decorative teeth */}
+      <span className="animate-bob pointer-events-none absolute end-[8%] top-32 -z-10 hidden text-teal-200/70 lg:block" aria-hidden="true">
+        <ToothIcon className="h-10 w-10" />
+      </span>
+      <span className="animate-bob-slow pointer-events-none absolute end-[26%] bottom-24 -z-10 hidden text-teal-300/50 lg:block" aria-hidden="true">
+        <ToothIcon className="h-7 w-7" />
+      </span>
+      <span className="animate-float pointer-events-none absolute start-[6%] bottom-16 -z-10 hidden text-teal-200/60 lg:block" aria-hidden="true">
+        <Sparkles className="h-8 w-8" />
+      </span>
+
+      <div className="mx-auto grid max-w-7xl items-center gap-12 px-4 pb-20 md:px-6 lg:grid-cols-2 lg:gap-8">
+        {/* Text */}
+        <div className="text-center lg:text-start">
+          <motion.span
+            {...fadeUp}
+            transition={{ duration: 0.6 }}
+            className="inline-flex items-center gap-2 rounded-full border border-teal-200 bg-white px-4 py-2 text-sm font-semibold text-teal-700 shadow-sm"
+          >
+            <ShieldCheck className="h-4 w-4 text-primary" />
+            پذیرش فقط با نوبت قبلی | بدون معطلی
+          </motion.span>
+
+          <motion.h1
+            {...fadeUp}
+            transition={{ duration: 0.7, delay: 0.1 }}
+            className="mt-6 text-4xl font-black leading-[1.35] text-foreground md:text-[52px] md:leading-[1.3]"
+          >
+            لبخند سالم و درخشان،
+            <br />
+            <span className="relative inline-block text-primary">
+              هنر دست ماست
+              <svg
+                className="absolute -bottom-2 start-0 w-full text-teal-300"
+                viewBox="0 0 220 12"
+                fill="none"
+                aria-hidden="true"
+              >
+                <path
+                  d="M3 9c60-6 140-6 214-3"
+                  stroke="currentColor"
+                  strokeWidth="5"
+                  strokeLinecap="round"
+                />
+              </svg>
+            </span>
+          </motion.h1>
+
+          <motion.p
+            {...fadeUp}
+            transition={{ duration: 0.7, delay: 0.2 }}
+            className="mx-auto mt-6 max-w-xl text-base leading-8 text-muted-foreground md:text-lg md:leading-9 lg:mx-0"
+          >
+            در کلینیک دندانپزشکی دکتر مینا مازندرانی، با بهره‌گیری از جدیدترین
+            تکنولوژی روز دنیا و تیمی مجرب، زیباترین لبخند را به شما هدیه می‌دهیم؛
+            از ایمپلنت و ارتودنسی تا طراحی لبخند هالیوودی.
+          </motion.p>
+
+          <motion.div
+            {...fadeUp}
+            transition={{ duration: 0.7, delay: 0.3 }}
+            className="mt-8 flex flex-col items-center gap-3 sm:flex-row sm:justify-center lg:justify-start"
+          >
+            <a
+              href="#booking"
+              className="shine relative inline-flex w-full items-center justify-center gap-2 overflow-hidden rounded-full bg-primary px-8 py-4 text-base font-bold text-primary-foreground shadow-xl shadow-teal-600/30 transition-all hover:-translate-y-1 hover:bg-teal-700 sm:w-auto"
+            >
+              <CalendarCheck className="h-5 w-5" />
+              رزرو نوبت آنلاین
+            </a>
+            <a
+              href="tel:02188776655"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-full border-2 border-teal-200 bg-white px-8 py-[14px] text-base font-bold text-teal-800 transition-all hover:-translate-y-1 hover:border-primary hover:text-primary sm:w-auto"
+            >
+              <Phone className="h-5 w-5" />
+              مشاوره تلفنی رایگان
+            </a>
+          </motion.div>
+
+          {/* Social proof */}
+          <motion.div
+            {...fadeUp}
+            transition={{ duration: 0.7, delay: 0.4 }}
+            className="mt-10 flex flex-col items-center gap-4 sm:flex-row sm:justify-center lg:justify-start"
+          >
+            <div className="flex -space-x-3 space-x-reverse">
+              {["س", "ع", "م", "ن"].map((ch, i) => (
+                <span
+                  key={i}
+                  className="flex h-11 w-11 items-center justify-center rounded-full border-2 border-white bg-gradient-to-br from-teal-400 to-teal-600 text-sm font-bold text-white shadow"
+                  style={{ zIndex: 4 - i }}
+                >
+                  {ch}
+                </span>
+              ))}
+              <span className="flex h-11 items-center justify-center rounded-full border-2 border-white bg-teal-950 px-3 text-xs font-bold text-white shadow">
+                +۱۲٬۰۰۰
+              </span>
+            </div>
+            <div className="text-center sm:text-start">
+              <div className="flex items-center justify-center gap-1 sm:justify-start" aria-label="امتیاز ۴.۹ از ۵">
+                {Array.from({ length: 5 }).map((_, i) => (
+                  <Star key={i} className="h-4 w-4 fill-amber-400 text-amber-400" />
+                ))}
+                <span className="ms-1 text-sm font-extrabold text-foreground">۴.۹ از ۵</span>
+              </div>
+              <p className="mt-1 text-sm text-muted-foreground">
+                رضایت بیش از ۱۲٬۰۰۰ بیمار در طول ۱۵ سال
+              </p>
+            </div>
+          </motion.div>
+        </div>
+
+        {/* Image */}
+        <motion.div
+          initial={{ opacity: 0, scale: 0.94 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.8, delay: 0.2 }}
+          className="relative mx-auto w-full max-w-md lg:max-w-lg"
+        >
+          <div className="absolute -inset-4 -z-10 rounded-[3rem] bg-gradient-to-tl from-teal-200/70 via-teal-100/40 to-transparent" />
+          <div className="overflow-hidden rounded-[2.5rem] border-8 border-white shadow-2xl shadow-teal-900/15">
+            <Image
+              src="/images/hero-doctor.png"
+              alt="دکتر مینا مازندرانی، متخصص دندانپزشکی"
+              width={864}
+              height={1152}
+              priority
+              className="h-auto w-full object-cover"
+            />
+          </div>
+
+          {/* Floating card: satisfaction */}
+          <div className="animate-float absolute -start-4 top-10 rounded-2xl border border-teal-100 bg-white/95 p-4 shadow-xl shadow-teal-900/10 backdrop-blur md:-start-10">
+            <div className="flex items-center gap-3">
+              <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-teal-50 text-primary">
+                <ToothIcon className="h-6 w-6" />
+              </span>
+              <div>
+                <p className="text-lg font-black text-foreground">۹۸٪</p>
+                <p className="text-xs font-medium text-muted-foreground">رضایت بیماران</p>
+              </div>
+            </div>
+          </div>
+
+          {/* Floating card: experience */}
+          <div className="animate-float-delayed absolute -end-3 bottom-12 rounded-2xl border border-teal-100 bg-white/95 p-4 shadow-xl shadow-teal-900/10 backdrop-blur md:-end-8">
+            <div className="flex items-center gap-3">
+              <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-amber-50 text-amber-500">
+                <Award className="h-6 w-6" />
+              </span>
+              <div>
+                <p className="text-lg font-black text-foreground">+۱۵ سال</p>
+                <p className="text-xs font-medium text-muted-foreground">تجربه تخصصی</p>
+              </div>
+            </div>
+          </div>
+        </motion.div>
+      </div>
+    </section>
+  );
+}
