@@ -5,7 +5,7 @@
   "scripts": {
     "dev": "bash -c 'if [ -f .next/standalone/server.js ]; then NODE_ENV=production exec bun .next/standalone/server.js; else exec ./node_modules/.bin/next dev -p 3000; fi'",
     "build": "next build && cp -r .next/static .next/standalone/.next/ && cp -r public .next/standalone/",
-    "start": "NODE_ENV=production bun .next/standalone/server.js 2>&1 | tee server.log",
+    "start": "NODE_ENV=production bun .next/standalone/server.js > server.out.log 2>&1",
     "lint": "eslint .",
     "db:push": "prisma db push --accept-data-loss",
     "db:generate": "prisma generate",

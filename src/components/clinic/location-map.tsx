@@ -204,7 +204,7 @@ export function LocationMap() {
           setLocating(false);
           toast.success(
             km < 1
-              ? `شما فقط حدود ${toFaDigits(Math.round(km * 1000))} متر از کلینیک فاصله دارید!`
+              ? `شما فقط حدود ${toFaDigits(String(Math.round(km * 1000)))} متر از کلینیک فاصله دارید!`
               : `فاصله مستقیم شما تا کلینیک حدود ${toFaDigits(km.toFixed(1))} کیلومتر است.`
           );
         } catch {
@@ -304,7 +304,7 @@ export function LocationMap() {
           فاصله مستقیم شما تا کلینیک:
           <span className="text-primary">
             {distance < 1
-              ? `${toFaDigits(Math.round(distance * 1000))} متر`
+              ? `${toFaDigits(String(Math.round(distance * 1000)))} متر`
               : `${toFaDigits(distance.toFixed(1))} کیلومتر`}
           </span>
           <span className="text-xs font-medium text-muted-foreground">

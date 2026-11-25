@@ -1,0 +1,136 @@
+/**
+ * باتری کامل آزمون عملکردی سایت کلینیک — production
+ * اجرا: bun scripts/test-site.ts   (سرور باید روی 3000 باشد)
+ */
+import fs from "node:fs";
+
+const B = "http://localhost:3000";
+
+async function get(p: string) {
+  const r = await fetch(B + p);
+  return { r, t: await r.text() };
+}
+async function post(p: string, body: unknown, hdr?: Record<string, string>) {
+  const r = await fetch(B + p, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", ...(hdr || {}) },
+    body: JSON.stringify(body),
+  });
+  const t = await r.text();
+  let j: any = null;
+  try { j = JSON.parse(t); } catch {}
+  return { r, j, t };
+}
+
+let pass = 0, fail = 0;
+function chk(n: string, c: boolean, d = "") {
+  c ? pass++ : fail++;
+  console.log(c ? "PASS" : "FAIL", n, d);
+}
+
+// 1) صفحهٔ اصلی
+const home = await get("/");
+chk("home 200", home.r.status === 200);
+const h = home.t;
+chk("html dir=rtl", h.includes('dir="rtl"'));
+chk("html lang=fa", h.includes('lang="fa"'));
+chk("title دکتر مینا", h.includes("دکتر مینا مازندرانی"));
+chk("jsonld Dentist", h.includes('"@type":"Dentist"'));
+chk("jsonld FAQPage", h.includes("FAQPage"));
+chk("aggregateRating حذف شد", !h.includes("aggregateRating"));
+chk("manifest link", h.includes("manifest.webmanifest"));
+chk("geo.position", h.includes("geo.position"));
+chk("alternateName صدف", h.includes("صدف"));
+const chunkDir = ".next/standalone/.next/static/chunks";
+let vapidInBundle = false;
+for (const f of fs.readdirSync(chunkDir)) {
+  if (fs.readFileSync(chunkDir + "/" + f, "utf8").match(/["']B[A-Za-z0-9_-]{40,}["']/)) { vapidInBundle = true; break; }
+}
+chk("کلید VAPID در باندل", vapidInBundle);
+chk("فونت وزیرمتن", h.includes("Vazirmatn"));
+
+// 2) فایل‌های PWA و استاتیک
+for (const p of [
+  "/manifest.webmanifest", "/sw.js", "/logo.svg", "/icon-192.png", "/icon-512.png",
+  "/apple-touch-icon.png", "/icon-maskable-512.png", "/images/ba-1-before.png",
+  "/images/insta-1.png", "/images/hero-doctor.png", "/robots.txt", "/sitemap.xml",
+]) {
+  const r = await fetch(B + p);
+  chk("GET " + p, r.status === 200);
+}
+const sw = (await get("/sw.js")).t;
+chk("sw نسخهٔ v2 با کش آفلاین", sw.includes("mina-v2") && sw.includes('addEventListener("fetch"'));
+
+// 3) ظرفیت نوبت
+let tmrDate = new Date(Date.now() + 3.5 * 3600 * 1000 + 86400000);
+while (tmrDate.getUTCDay() === 5) tmrDate = new Date(tmrDate.getTime() + 86400000); // از جمعه بگذر
+const tmr = tmrDate.toISOString().slice(0, 10);
+const av = await get("/api/availability?date=" + tmr);
+const avj = JSON.parse(av.t);
+chk("availability ok", avj.ok === true && Array.isArray(avj.slots) && avj.slots.length > 0, "slots=" + avj.slots.length);
+
+// 4) پرومو تخفیف
+const ph = "0912" + String(Math.floor(1000000 + Math.random() * 8999999));
+const pr = await post("/api/promo", { phone: ph, source: "install", installed: true });
+chk("promo ثبت", pr.r.status === 200 && pr.j?.ok === true && String(pr.j?.code || "").startsWith("MINA-"), "code=" + (pr.j?.code ?? ""));
+chk("promo تخفیف ۱۵٪", pr.j?.discount === 15);
+const pr2 = await post("/api/promo", { phone: ph, source: "visit", installed: false });
+chk("promo تکراری همان کد", pr2.j?.already === true && pr2.j?.code === pr.j?.code);
+
+// 5) رزرو نوبت
+const bk = await post("/api/appointments", {
+  fullName: "تست ممیزی سایت",
+  phone: ph,
+  service: "معاینه و مشاوره (رایگان)",
+  preferredDate: tmr,
+  preferredTime: "10:00",
+});
+chk("booking ثبت", bk.r.status === 200 && bk.j?.ok === true, "code=" + (bk.j?.trackingCode ?? ""));
+const trk = bk.j?.trackingCode ?? "";
+const bk2 = await post("/api/appointments", {
+  fullName: "تست تکراری", phone: ph, service: "معاینه و مشاوره (رایگان)",
+  preferredDate: tmr, preferredTime: "11:00",
+});
+chk("booking تکراری همان شماره/روز → 409", bk2.r.status === 409);
+const today = new Date(Date.now() + 3.5 * 3600 * 1000).toISOString().slice(0, 10);
+const bk3 = await post("/api/appointments", {
+  fullName: "تست گذشته", phone: "09351112233", service: "معاینه و مشاوره (رایگان)",
+  preferredDate: today, preferredTime: "06:00",
+});
+chk("slot گذشتهٔ امروز → 400", bk3.r.status === 400);
+const nowTehran = new Date(Date.now() + 3.5 * 3600 * 1000);
+const fri = new Date(nowTehran.getTime() + ((5 - nowTehran.getUTCDay() + 7) % 7) * 86400000);
+const bk4 = await post("/api/appointments", {
+  fullName: "تست جمعه", phone: "09351112244", service: "معاینه و مشاوره (رایگان)",
+  preferredDate: fri.toISOString().slice(0, 10), preferredTime: "10:00",
+});
+chk("جمعه → 400", bk4.r.status === 400);
+const bk5 = await post("/api/appointments", {
+  fullName: "تست ظرفیت", phone: "09351112255", service: "معاینه و مشاوره (رایگان)",
+  preferredDate: tmr, preferredTime: "99:99",
+});
+chk("ساعت نامعتبر → 400", bk5.r.status === 400);
+
+// 6) پیگیری
+const tr = await get("/api/appointments/track?code=" + encodeURIComponent(trk));
+const trj = JSON.parse(tr.t);
+chk("track یافت شد + ماسک شماره", trj.ok === true && trj.found === true && String(trj.appointment?.maskedPhone || "").includes("***"));
+
+// 7) امنیت
+const un = await fetch(B + "/api/admin/appointments");
+chk("admin بدون کلید → 401", un.status === 401);
+const ad = await fetch(B + "/api/admin/appointments", { headers: { "x-admin-key": "mina1404" } });
+chk("admin با کلید → 200", ad.status === 200);
+const bc = await post("/api/push/broadcast", { title: "تست", body: "تست" });
+chk("broadcast بدون کلید → 401", bc.r.status === 401);
+const bc2 = await post("/api/push/broadcast", { title: "تست ممیزی", body: "اعلان آزمایشی ممیزی" }, { "x-admin-key": "mina1404" });
+chk("broadcast با کلید → ok", bc2.r.status === 200 && bc2.j?.ok === true, "sent=" + (bc2.j?.sent ?? 0) + " failed=" + (bc2.j?.failed ?? 0));
+
+// 8) ورودی نامعتبر
+const av2 = await get("/api/availability?date=bad");
+chk("تاریخ نامعتبر → 400", av2.r.status === 400);
+const pr3 = await post("/api/promo", { phone: "123" });
+chk("promo شمارهٔ نامعتبر → 400", pr3.r.status === 400 || pr3.j?.ok === false);
+
+console.log(`\n=== نتیجه: ${pass} موفق، ${fail} ناموفق ===`);
+process.exit(fail === 0 ? 0 : 1);

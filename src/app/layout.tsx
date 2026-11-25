@@ -120,13 +120,6 @@ function dentistSchema() {
     paymentAccepted: "Cash, Credit Card",
     medicalSpecialty: "Dentistry",
     isAcceptingNewPatients: true,
-    aggregateRating: {
-      "@type": "AggregateRating",
-      ratingValue: "4.6",
-      bestRating: "5",
-      worstRating: "1",
-      reviewCount: "37",
-    },
     address: {
       "@type": "PostalAddress",
       streetAddress: "منطقه ۲۲، شهرک چیتگر، فاز ۱، خیابان یاس یکم",

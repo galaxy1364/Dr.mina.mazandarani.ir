@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import { SLOT_CAPACITY, slotsForDate, tehranNow } from "@/lib/clinic";
 import { db } from "@/lib/db";
+import { sendSms, toEnDigits } from "@/lib/sms";
 
 // Convert Persian/Arabic digits to Latin digits
 function normalizeDigits(input: string): string {
@@ -83,6 +84,18 @@ export async function POST(req: NextRequest) {
       );
     }
 
+    // ساعات گذشتهٔ امروز هم قابل رزرو نیستند (هم‌راستا با API ظرفیت)
+    const slotMinutes = (t: string) => {
+      const [h, m] = t.split(":").map(Number);
+      return h * 60 + m;
+    };
+    if (date === tehran.date && slotMinutes(time) <= tehran.minutes + 60) {
+      return NextResponse.json(
+        { ok: false, error: "این ساعت امروز گذشته است؛ لطفاً ساعت دیگری انتخاب کنید." },
+        { status: 400 }
+      );
+    }
+
     const daySlots = slotsForDate(date);
     if (daySlots === null) {
       return NextResponse.json(
@@ -94,6 +107,21 @@ export async function POST(req: NextRequest) {
       return NextResponse.json(
         { ok: false, error: "ساعت انتخاب‌شده در این روز پذیرش ندارد." },
         { status: 400 }
+      );
+    }
+
+    // --- جلوگیری از ثبت تکراری برای همان شماره و روز
+    const dup = await db.appointment.findFirst({
+      where: {
+        phone: data.phone,
+        preferredDate: date,
+        status: { not: "cancelled" },
+      },
+    });
+    if (dup) {
+      return NextResponse.json(
+        { ok: false, error: "برای این شماره در این روز یک درخواست فعال وجود دارد؛ لطفاً با پذیرش تماس بگیرید یا روز دیگری انتخاب کنید." },
+        { status: 409 }
       );
     }
 
@@ -127,6 +155,12 @@ export async function POST(req: NextRequest) {
         status: "pending",
       },
     });
+
+    // پیامک تأیید ثبت درخواست (در صورت تنظیم بودن KAVENEGAR_API_KEY)
+    const smsText =
+      "دندانپزشکی دکتر مینا مازندرانی\n" +
+      "درخواست نوبت شما با کد پیگیری " + appointment.trackingCode + " ثبت شد؛ پس از تأیید منشی پیام ‌می‌گیرید.";
+    void sendSms(toEnDigits(data.phone), smsText).catch(() => {});
 
     return NextResponse.json({
       ok: true,

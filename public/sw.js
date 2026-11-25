@@ -2,22 +2,43 @@
  * Service Worker — دندانپزشکی دکتر مینا مازندرانی
  * - ثبت اشتراک Push و نمایش اعلان فارسی (RTL)
  * - لمس اعلان → باز کردن لینک ارسالی (مثلاً بنر تخفیف یا صفحه رزرو)
- *   و در نبود لینک، باز شدن خودکار سایت (جست‌وجوی برند)
+ * - کش آفلاین هوشمند: استاتیک‌ها cache-first، صفحات network-first با fallback
+ * - مسیرهای API هرگز کش نمی‌شوند (دادهٔ زندهٔ نوبت و ظرفیت)
  */
 
-const SITE_NAME = "دندانپزشکی دکتر مینا مازندرانی";
+const VERSION = "mina-v2";
+const SHELL_CACHE = `${VERSION}-shell`;
+const ASSET_CACHE = `${VERSION}-assets`;
+
+const SHELL_ASSETS = [
+  "/",
+  "/manifest.webmanifest",
+  "/icon-192.png",
+  "/icon-512.png",
+  "/icon.svg",
+  "/apple-touch-icon.png",
+];
 
 self.addEventListener("install", (event) => {
+  event.waitUntil(
+    caches.open(SHELL_CACHE).then((cache) => cache.addAll(SHELL_ASSETS)).catch(() => {})
+  );
   self.skipWaiting();
 });
 
 self.addEventListener("activate", (event) => {
-  event.waitUntil(self.clients.claim());
+  event.waitUntil(
+    caches.keys()
+      .then((keys) => Promise.all(
+        keys.filter((k) => !k.startsWith(VERSION)).map((k) => caches.delete(k))
+      ))
+      .then(() => self.clients.claim())
+  );
 });
 
 /** نمایش اعلان با قالب فارسی */
 function showClinicNotification(data) {
-  const title = data.title || SITE_NAME;
+  const title = data.title || "دندانپزشکی دکتر مینا مازندرانی";
   const url = data.url || "/";
   const options = {
     body: data.body || "پیام جدید از کلینیک دندانپزشکی",
@@ -68,4 +89,51 @@ self.addEventListener("notificationclick", (event) => {
       return self.clients.openWindow(full);
     })
   );
+});
+
+/** فقط GET هم‌مبدأ و غیر API کش می‌شود */
+self.addEventListener("fetch", (event) => {
+  const req = event.request;
+  if (req.method !== "GET") return;
+
+  const url = new URL(req.url);
+  if (url.origin !== self.location.origin) return;
+  if (url.pathname.startsWith("/api/")) return; // دادهٔ زنده هرگز کش نمی‌شود
+
+  // ناوبری صفحات: network-first، در نبود شبکه صفحهٔ کش‌شدهٔ خانه
+  if (req.mode === "navigate") {
+    event.respondWith(
+      fetch(req)
+        .then((res) => {
+          const copy = res.clone();
+          caches.open(SHELL_CACHE).then((c) => c.put("/", copy)).catch(() => {});
+          return res;
+        })
+        .catch(() => caches.match("/").then((r) => r || Response.error()))
+    );
+    return;
+  }
+
+  // استاتیک‌ها و تصاویر: cache-first با به‌روزرسانی پس‌زمینه‌ای
+  const isStatic =
+    url.pathname.startsWith("/_next/static/") ||
+    url.pathname.startsWith("/images/") ||
+    url.pathname.startsWith("/icon") ||
+    url.pathname === "/logo.svg" ||
+    url.pathname === "/icon.svg";
+
+  if (isStatic) {
+    event.respondWith(
+      caches.open(ASSET_CACHE).then(async (cache) => {
+        const cached = await cache.match(req);
+        const network = fetch(req)
+          .then((res) => {
+            if (res.ok) cache.put(req, res.clone()).catch(() => {});
+            return res;
+          })
+          .catch(() => cached || Response.error());
+        return cached || network;
+      })
+    );
+  }
 });
