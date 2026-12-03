@@ -79,7 +79,7 @@ export function VeneerAnimation({ className }: CartoonProps) {
           <stop offset="0" stopColor="#ffffff" /><stop offset="1" stopColor="#a5f3fc" />
         </linearGradient>
       </defs>
-      <g className="sc-ve-tooth" transform-origin="110 86">
+      <g className="sc-ve-tooth" style={{ transformOrigin: "110px 86px" }}>
         <path d="M78 44 q0 -30 32 -30 q32 0 32 30 q0 22 -12 34 q-4 30 -10 44 q-4 8 -10 8 t-10 -8 q-6 -14 -10 -44 q-12 -12 -12 -34Z" fill="url(#sc-ve-tooth-g)" stroke="#ca8a04" strokeWidth="3" />
       </g>
       <g className="sc-ve-shell">
@@ -162,7 +162,7 @@ export function RootCanalAnimation({ className }: CartoonProps) {
           <line key={y} x1="93" y1={y} x2="98" y2={y} stroke="#075985" strokeWidth="1.8" />
         ))}
       </g>
-      <g className="sc-rc-check" transform-origin="110 128">
+      <g className="sc-rc-check" style={{ transformOrigin: "110px 128px" }}>
         <circle cx="110" cy="128" r="14" fill="#4ade80" />
         <path d="M103 128 l5 5 9 -10" stroke="#ffffff" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" fill="none" />
       </g>

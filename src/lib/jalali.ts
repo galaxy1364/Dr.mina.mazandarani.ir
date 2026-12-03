@@ -1,6 +1,11 @@
 /**
  * تقویم هجری شمسی (جلالی) فوق دقیق — الگوریتم حسابی استاندارد (jalaali-js, MIT)
  * بدون هیچ وابستگی خارجی؛ پشتیبانی کامل از سال کبیسه و منطقه زمانی تهران (UTC+3:30، بدون DST)
+ *
+ * صحت‌سنجی مستقل (scripts/verify-breaks-v2.ts — ۲۷/۲۷ سبز):
+ *  ✓ نوروزهای رسمی ۱۳۹۹ تا ۱۴۰۷ (۲۰۲۰-۰۳-۲۰ تا ۲۰۲۸-۰۳-۲۰)
+ *  ✓ هم‌ارزی کامل با پیاده‌سازی کانونی jalaali-js روی ۱۹۶۰ تا ۲۱۰۰ (روزبه‌روز)
+ *  ✓ هم‌ارزی کامل با تقویم ICU/CLDR مرورگر روی ۲۰۲۰ تا ۲۰۳۲
  */
 
 const BREAKS = [
@@ -186,6 +191,19 @@ export function formatJalaliFull(j: { jy: number; jm: number; jd: number; weekda
 /** قالب کوتاه: «۳ آذر ۱۴۰۵» */
 export function formatJalaliShort(j: { jy: number; jm: number; jd: number }): string {
   return `${faNum(j.jd)} ${JALALI_MONTHS[j.jm - 1]} ${faNum(j.jy)}`;
+}
+
+/** نام فارسی ماه‌های میلادی — برای نمایش معادل میلادی زیر تقویم رزرو */
+export const GREGORIAN_MONTHS_FA = [
+  "ژانویه", "فوریه", "مارس", "آپریل", "می", "ژوئن",
+  "ژوئیه", "اوت", "سپتامبر", "اکتبر", "نوامبر", "دسامبر",
+] as const;
+
+/** معادل میلادیِ تاریخ ISO به فارسی کامل: «۲۶ نوامبر ۲۰۲۶» */
+export function formatGregorianFa(iso: string): string {
+  const [gy, gm, gd] = iso.split("-").map(Number);
+  if (!gy || !gm || !gd) return "";
+  return `${faNum(gd)} ${GREGORIAN_MONTHS_FA[gm - 1]} ${faNum(gy)}`;
 }
 
 /** ماتریس خانه‌های یک ماه جلالی برای رندر شبکه تقویم (null = خانه خالی) */

@@ -254,6 +254,13 @@ export default function RootLayout({
         ))}
       </head>
       <body className="antialiased bg-background text-foreground font-sans">
+        {/* لینک پرش — استاندارد دسترس‌پذیری برای صفحه‌خوان‌ها و ناوبری کیبورد */}
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:absolute focus:right-4 focus:top-4 focus:z-[100] focus:rounded-xl focus:bg-white focus:px-4 focus:py-2.5 focus:text-sm focus:font-extrabold focus:text-primary focus:shadow-xl"
+        >
+          پرش به محتوای اصلی
+        </a>
         {children}
         <Toaster position="top-center" richColors closeButton />
       </body>

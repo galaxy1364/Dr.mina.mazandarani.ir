@@ -48,6 +48,11 @@ for (const f of fs.readdirSync(chunkDir)) {
 }
 chk("کلید VAPID در باندل", vapidInBundle);
 chk("فونت وزیرمتن", h.includes("Vazirmatn"));
+chk("تقویم جلالی روی صفحه", h.includes('data-testid="jalali-calendar"'));
+chk("لینک پرش دسترس‌پذیری", h.includes("پرش به محتوای اصلی"));
+chk("هدر امنیتی nosniff", home.r.headers.get("x-content-type-options") === "nosniff");
+chk("هدر امنیتی X-Frame-Options", home.r.headers.get("x-frame-options") === "SAMEORIGIN");
+chk("هدر امنیتی Referrer-Policy", home.r.headers.get("referrer-policy") === "strict-origin-when-cross-origin");
 
 // 2) فایل‌های PWA و استاتیک
 for (const p of [
@@ -60,6 +65,17 @@ for (const p of [
 }
 const sw = (await get("/sw.js")).t;
 chk("sw نسخهٔ v2 با کش آفلاین", sw.includes("mina-v2") && sw.includes('addEventListener("fetch"'));
+
+// 2-ب) صفحهٔ ۴۰۴ فارسی و راست‌چین
+const nf = await fetch(B + "/صفحه-موجود-نیست");
+const nft = await nf.text();
+chk("۴۰۴ وضعیت", nf.status === 404);
+chk("۴۰۴ فارسی", nft.includes("۴۰۴") && nft.includes("گم شده"));
+
+// 2-ج) نقشهٔ سایت به‌روز
+const sm = (await get("/sitemap.xml")).t;
+const tehranToday = new Date(Date.now() + 3.5 * 3600 * 1000).toISOString().slice(0, 10);
+chk("sitemap lastmod امروز", sm.includes(tehranToday), tehranToday);
 
 // 3) ظرفیت نوبت
 let tmrDate = new Date(Date.now() + 3.5 * 3600 * 1000 + 86400000);

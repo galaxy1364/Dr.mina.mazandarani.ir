@@ -487,9 +487,16 @@ export function Booking() {
                       </select>
                     </div>
                     <div>
-                      <span className="mb-2 block text-sm font-bold text-foreground">
-                        تاریخ مورد نظر <span className="text-red-500">*</span>
-                      </span>
+                      <div className="mb-2 flex items-center justify-between gap-2">
+                        <span className="block text-sm font-bold text-foreground">
+                          تاریخ مورد نظر <span className="text-red-500">*</span>
+                        </span>
+                        {form.preferredDate && (
+                          <span className="rounded-full bg-teal-50 px-3 py-1 text-[11px] font-extrabold text-primary">
+                            {formatJalaliFull(isoToJalali(form.preferredDate))}
+                          </span>
+                        )}
+                      </div>
                       <JalaliCalendar
                         value={form.preferredDate}
                         onChange={(iso) => setForm((f) => ({ ...f, preferredDate: iso, preferredTime: "" }))}
