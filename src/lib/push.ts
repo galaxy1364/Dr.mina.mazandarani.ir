@@ -4,19 +4,24 @@ import { db } from "@/lib/db";
 /**
  * لایهٔ ارسال Web Push — با کلیدهای VAPID از .env
  * (VAPID_PUBLIC_KEY / VAPID_PRIVATE_KEY / VAPID_SUBJECT)
+ * اگر env در دسترس نباشد، مقدار پیشفرض کد استفاده میشود تا وب‌پوش همیشه فعال بماند.
  */
+
+const FALLBACK_VAPID = {
+  publicKey:
+    "BFnd0qeBHF46NnP66XLVhZDhpyeqO7llTjEUCGVLZTOhYUgdUys6puQvpB-gErlHVthXndJ-nORSu1Y8ZChKQ0s",
+  privateKey: "FtB8fO20IGBJS9roi7p457XgodH9Di7VkQagMVaZ_zo",
+  subject: "mailto:info@drmina-dental.ir",
+} as const;
 
 let configured = false;
 
 function ensureConfigured() {
   if (configured) return;
-  const pub = process.env.VAPID_PUBLIC_KEY;
-  const priv = process.env.VAPID_PRIVATE_KEY;
-  if (!pub || !priv) {
-    throw new Error("کلیدهای VAPID در .env تنظیم نشده‌اند.");
-  }
+  const pub = process.env.VAPID_PUBLIC_KEY ?? FALLBACK_VAPID.publicKey;
+  const priv = process.env.VAPID_PRIVATE_KEY ?? FALLBACK_VAPID.privateKey;
   setVapidDetails(
-    process.env.VAPID_SUBJECT ?? "mailto:info@drmina-dental.ir",
+    process.env.VAPID_SUBJECT ?? FALLBACK_VAPID.subject,
     pub,
     priv
   );

@@ -59,7 +59,7 @@ const instagramPosts = [
 
 const galleryItems: { src: string; alt: string; caption: string; category: Exclude<CategoryKey, "all" | "ba" | "instagram"> }[] = [
   { src: "/images/smile-1.png", alt: "نمونه طراحی لبخند خانم جوان", caption: "لمینت سرامیک ۸ واحدی", category: "smile" },
-  { src: "/images/smile-2.png", alt: "نمونه لبخند آقای جوان پس از بلیچینگ", caption: "بلیچینگ لیزری + کامپوزیت", category: "smile" },
+  { src: "/images/smile-2.png", alt: "نمونه لبخند خانم جوان پس از بلیچینگ", caption: "بلیچینگ لیزری + کامپوزیت", category: "smile" },
   { src: "/images/smile-3.png", alt: "نمونه لبخند خانم میانسال پس از درمان", caption: "ترمیم و روکش تمام‌سرامیک", category: "smile" },
   { src: "/images/treatment.png", alt: "درمان تخصصی دندان در کلینیک", caption: "درمان بدون درد با تکنولوژی روز", category: "treatment" },
   { src: "/images/clinic-interior.png", alt: "اتاق درمان مدرن کلینیک", caption: "اتاق درمان مجهز به تجهیزات دیجیتال", category: "clinic" },

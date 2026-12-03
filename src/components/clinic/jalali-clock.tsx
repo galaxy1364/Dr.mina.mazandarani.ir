@@ -1,19 +1,38 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useSyncExternalStore } from "react";
 import { CalendarDays, Clock } from "lucide-react";
 import {
   faNum, formatJalaliFull, todayJalali, tehranParts,
 } from "@/lib/jalali";
 
-function useTehranTick() {
-  const [now, setNow] = useState<Date | null>(null);
-  useEffect(() => {
-    setNow(new Date()); // فوری پس از mount — جلوگیری از اختلاف hydration
-    const t = setInterval(() => setNow(new Date()), 1000);
-    return () => clearInterval(t);
-  }, []);
-  return now;
+/**
+ * تیک ثانیهای تهران با useSyncExternalStore — الگوی استاندارد React
+ * (بدون setState داخل بدنهٔ effect؛ مقدار اول فوراً پس از mount آماده است)
+ */
+let cachedNow: number | null = null;
+
+function subscribe(onStoreChange: () => void): () => void {
+  cachedNow = Date.now(); // اولین تیک بلافاصله — بدون صفحهٔ خالی
+  onStoreChange();
+  const t = setInterval(() => {
+    cachedNow = Date.now();
+    onStoreChange();
+  }, 1000);
+  return () => clearInterval(t);
+}
+
+function getSnapshot(): number | null {
+  return cachedNow;
+}
+
+function getServerSnapshot(): number | null {
+  return null; // روی سرور «…» نمایش داده میشود تا hydration نلرزد
+}
+
+function useTehranTick(): Date | null {
+  const tick = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
+  return tick === null ? null : new Date(tick);
 }
 
 /** ساعت زندهٔ دقیق تهران + تاریخ کامل شمسی — برای نوار بالای هدر */

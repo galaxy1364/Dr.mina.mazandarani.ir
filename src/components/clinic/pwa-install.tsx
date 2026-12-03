@@ -88,7 +88,10 @@ export function PwaInstall() {
         return;
       }
       const reg = await navigator.serviceWorker.ready;
-      const key = process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY;
+      // کلید عمومی VAPID — از env بیلد؛ اگر env پاک شده بود، مقدار پیشفرض کد استفاده میشود
+      const key =
+        process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY ??
+        "BFnd0qeBHF46NnP66XLVhZDhpyeqO7llTjEUCGVLZTOhYUgdUys6puQvpB-gErlHVthXndJ-nORSu1Y8ZChKQ0s";
       if (!key) throw new Error("no-key");
       const sub = await reg.pushManager.subscribe({
         userVisibleOnly: true,

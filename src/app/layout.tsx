@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import localFont from "next/font/local";
 import "./globals.css";
 import { Toaster } from "@/components/ui/sonner";
 import {
@@ -7,6 +8,18 @@ import {
   SERVICE_LIST,
   faqs,
 } from "@/lib/clinic";
+
+/**
+ * فونت وزیرمتن سلف‌هاست — بدون هیچ درخواست به fonts.googleapis.com
+ * (گوگل فونت برای کاربران ایرانی تحریم/کند است؛ فونت از دامنهٔ خودمان سرو میشود)
+ */
+const vazir = localFont({
+  src: "./fonts/Vazirmatn[wght].woff2",
+  weight: "100 900",
+  display: "swap",
+  variable: "--font-vazir",
+  preload: true,
+});
 
 const SITE = CLINIC.siteUrl;
 const OG_IMAGE = "/images/og-cover.jpg";
@@ -230,14 +243,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="fa" dir="rtl" suppressHydrationWarning>
+    <html lang="fa" dir="rtl" suppressHydrationWarning className={vazir.variable}>
       <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@100..900&display=swap"
-          rel="stylesheet"
-        />
         {allJsonLd.map((schema, i) => (
           <script
             key={i}

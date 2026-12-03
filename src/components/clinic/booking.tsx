@@ -105,6 +105,28 @@ export function Booking() {
   const [tracking, setTracking] = useState(false);
   const [trackResult, setTrackResult] = useState<TrackResult | null>(null);
 
+  // پیشانتخاب هوشمند خدمت: اگر کاربر از کارت خدمات روی «رزرو این خدمت» کلیک کرده باشد،
+  // عنوان خدمت در sessionStorage ذخیره شده و اینجا به نزدیک‌ترین گزینهٔ فرم نگاشت میشود.
+  useEffect(() => {
+    let saved: string | null = null;
+    try {
+      saved = sessionStorage.getItem("preselectService");
+      sessionStorage.removeItem("preselectService");
+    } catch {
+      return;
+    }
+    if (!saved) return;
+    const match =
+      serviceOptions.find((opt) => opt === saved) ??
+      serviceOptions.find((opt) => opt.includes(saved!) || saved!.includes(opt)) ??
+      (saved.startsWith("معاینه") ? serviceOptions.find((o) => o.startsWith("معاینه")) : undefined) ??
+      "سایر خدمات";
+    setForm((f) => ({ ...f, service: match }));
+    toast.success(`خدمت «${saved}» برای رزرو انتخاب شد`, {
+      description: "فقط تاریخ و ساعت دلخواهتان را برگزینید.",
+    });
+  }, []);
+
   // Generate Jalali-precise date labels (Tehran calendar, no UTC-midnight bug)
   useEffect(() => {
     const options: DateOption[] = [];

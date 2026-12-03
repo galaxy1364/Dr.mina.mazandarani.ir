@@ -24,7 +24,7 @@ async function post(p: string, body: unknown, hdr?: Record<string, string>) {
 
 let pass = 0, fail = 0;
 function chk(n: string, c: boolean, d = "") {
-  c ? pass++ : fail++;
+  if (c) pass++; else fail++;
   console.log(c ? "PASS" : "FAIL", n, d);
 }
 
