@@ -52,6 +52,12 @@ export const CLINIC = {
   geo: { lat: 35.748753, lng: 51.247875 },
   /** Canonical Google Maps place link (opens the actual business listing) */
   mapsPlaceUrl: "https://maps.google.com/?cid=18257097857608068688",
+  /**
+   * امتیاز واقعی ثبت‌شده در پروفایل Google Maps کلینیک — منبع یگانهٔ اعداد اثبات اجتماعی.
+   * مهم: این اعداد در هیرو، بخش نظرات و JSON-LD باید همیشه یکسان باشند تا اعتماد و شفافیت
+   * (قانون اطلا‌ع‌رسانی آگهی‌های پزشکی) حفظ شود.
+   */
+  reviews: { rating: 4.6, count: 37, source: "Google Maps" },
 } as const;
 
 /** Maximum bookings per single time slot */
@@ -137,15 +143,19 @@ export function rideLinks() {
   };
 }
 
+/**
+ * فهرست خدمات — دقیقاً هم‌نام و هم‌راستا با کارت‌های صفحهٔ اصلی و هشت لندینگ سئو
+ * (src/lib/service-pages.ts). هر تغییر در خدمات باید در هر سه‌جا هم‌زمان اعمال شود.
+ */
 export const SERVICE_LIST = [
   "ایمپلنت دندان",
   "ارتودنسی ثابت و متحرک",
   "لمینت و ونیر سرامیکی",
-  "طراحی لبخند هالیوودی",
   "بلیچینگ و سفید کردن دندان",
   "عصب‌کشی و درمان ریشه",
   "دندانپزشکی کودکان",
-  "ترمیم و پر کردن دندان",
+  "درمان بیماری‌های لثه",
+  "معاینه و پاکسازی تخصصی",
 ];
 
 /** Opening hours used both on the UI and in structured data */

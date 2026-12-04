@@ -6,6 +6,7 @@ import { Heart, Instagram, MessageCircle, MoveHorizontal, Send } from "lucide-re
 import { SectionHeading } from "./section-heading";
 import { Reveal } from "./reveal";
 import { CLINIC } from "@/lib/clinic";
+import { cn } from "@/lib/utils";
 
 const categories = [
   { key: "all", label: "همه موارد" },
@@ -32,44 +33,46 @@ const baPairs: BaPair[] = [
     key: "ba-1",
     title: "طراحی لبخند و لمینت سرامیک",
     desc: "رفع تغییر رنگ و بسته‌شدن فاصلهٔ بین دندان‌ها با لمینت سرامیکی ۸ واحدی",
-    before: "/images/ba-1-before.png",
-    after: "/images/ba-1-after.png",
+    before: "/images/ba-1-before.webp",
+    after: "/images/ba-1-after.webp",
   },
   {
     key: "ba-2",
     title: "ترمیم و بلیچینگ لیزری",
     desc: "بازسازی دندان شکسته و رفع لکه‌های ناشی از قهوه با بلیچینگ لیزری",
-    before: "/images/ba-2-before.png",
-    after: "/images/ba-2-after.png",
+    before: "/images/ba-2-before.webp",
+    after: "/images/ba-2-after.webp",
   },
   {
     key: "ba-3",
     title: "ارتودنسی ثابت نوجوان",
     desc: "مرتب‌سازی کامل صف دندان‌ها با ارتودنسی ثابت در ۱۸ ماه",
-    before: "/images/ba-3-before.png",
-    after: "/images/ba-3-after.png",
+    before: "/images/ba-3-before.webp",
+    after: "/images/ba-3-after.webp",
   },
 ];
 
 const instagramPosts = [
-  { src: "/images/insta-1.png", caption: "پذیرش مدرن کلینیک؛ جایی که لبخندها شروع می‌شوند", likes: 1240 },
-  { src: "/images/insta-2.png", caption: "اولین تجربهٔ دندانپزشکیِ بی‌ترس برای کوچولوی گلم", likes: 987 },
-  { src: "/images/insta-3.png", caption: "نتیجهٔ نهایی طراحی لبخند؛ اعتماد به نفس همیشه برمی‌گردد", likes: 1563 },
+  { src: "/images/insta-1.webp", caption: "پذیرش مدرن کلینیک؛ جایی که لبخندها شروع می‌شوند", likes: 1240 },
+  { src: "/images/insta-2.webp", caption: "اولین تجربهٔ دندانپزشکیِ بی‌ترس برای کوچولوی گلم", likes: 987 },
+  { src: "/images/insta-3.webp", caption: "نتیجهٔ نهایی طراحی لبخند؛ اعتماد به نفس همیشه برمی‌گردد", likes: 1563 },
 ];
 
 const galleryItems: { src: string; alt: string; caption: string; category: Exclude<CategoryKey, "all" | "ba" | "instagram"> }[] = [
-  { src: "/images/smile-1.png", alt: "نمونه طراحی لبخند خانم جوان", caption: "لمینت سرامیک ۸ واحدی", category: "smile" },
-  { src: "/images/smile-2.png", alt: "نمونه لبخند خانم جوان پس از بلیچینگ", caption: "بلیچینگ لیزری + کامپوزیت", category: "smile" },
-  { src: "/images/smile-3.png", alt: "نمونه لبخند خانم میانسال پس از درمان", caption: "ترمیم و روکش تمام‌سرامیک", category: "smile" },
-  { src: "/images/treatment.png", alt: "درمان تخصصی دندان در کلینیک", caption: "درمان بدون درد با تکنولوژی روز", category: "treatment" },
-  { src: "/images/clinic-interior.png", alt: "اتاق درمان مدرن کلینیک", caption: "اتاق درمان مجهز به تجهیزات دیجیتال", category: "clinic" },
-  { src: "/images/clinic-reception.png", alt: "پذیرش و فضای انتظار کلینیک", caption: "فضای پذیرش و انتظار آرامش‌بخش", category: "clinic" },
+  { src: "/images/smile-1.webp", alt: "نمونه طراحی لبخند خانم جوان", caption: "لمینت سرامیک ۸ واحدی", category: "smile" },
+  { src: "/images/smile-2.webp", alt: "نمونه لبخند خانم جوان پس از بلیچینگ", caption: "بلیچینگ لیزری + کامپوزیت", category: "smile" },
+  { src: "/images/smile-3.webp", alt: "نمونه لبخند خانم میانسال پس از درمان", caption: "ترمیم و روکش تمام‌سرامیک", category: "smile" },
+  { src: "/images/treatment.webp", alt: "درمان تخصصی دندان در کلینیک", caption: "درمان بدون درد با تکنولوژی روز", category: "treatment" },
+  { src: "/images/clinic-interior.webp", alt: "اتاق درمان مدرن کلینیک", caption: "اتاق درمان مجهز به تجهیزات دیجیتال", category: "clinic" },
+  { src: "/images/clinic-reception.webp", alt: "پذیرش و فضای انتظار کلینیک", caption: "فضای پذیرش و انتظار آرامش‌بخش", category: "clinic" },
 ];
 
 function BeforeAfterSlider({ pair }: { pair: BaPair }) {
   const containerRef = useRef<HTMLDivElement>(null);
   const [position, setPosition] = useState(50);
   const dragging = useRef(false);
+  /** touch-none فقط هنگام درگ فعال — تا اسکرول عمودی موبایل روی تصویر بزرگ نشکند */
+  const [grabbing, setGrabbing] = useState(false);
 
   const updatePosition = useCallback((clientX: number) => {
     const rect = containerRef.current?.getBoundingClientRect();
@@ -81,6 +84,7 @@ function BeforeAfterSlider({ pair }: { pair: BaPair }) {
 
   const onPointerDown = (e: React.PointerEvent) => {
     dragging.current = true;
+    setGrabbing(true);
     (e.target as HTMLElement).setPointerCapture?.(e.pointerId);
     updatePosition(e.clientX);
   };
@@ -90,13 +94,17 @@ function BeforeAfterSlider({ pair }: { pair: BaPair }) {
   };
   const stop = () => {
     dragging.current = false;
+    setGrabbing(false);
   };
 
   return (
     <div>
       <div
         ref={containerRef}
-        className="relative aspect-[4/5] w-full cursor-ew-resize touch-none select-none overflow-hidden rounded-[2rem] border-8 border-white shadow-2xl shadow-teal-900/15 sm:aspect-[4/4]"
+        className={cn(
+          "relative aspect-[4/5] w-full cursor-ew-resize select-none overflow-hidden rounded-[2rem] border-8 border-white shadow-2xl shadow-teal-900/15 sm:aspect-[4/4]",
+          grabbing && "touch-none"
+        )}
         onPointerDown={onPointerDown}
         onPointerMove={onPointerMove}
         onPointerUp={stop}
@@ -106,6 +114,7 @@ function BeforeAfterSlider({ pair }: { pair: BaPair }) {
         aria-valuenow={Math.round(position)}
         aria-valuemin={0}
         aria-valuemax={100}
+        aria-valuetext={`${Math.round(position)} درصد — نمایش تصویر ${position >= 50 ? "قبل" : "بعد"} از درمان`}
         tabIndex={0}
         onKeyDown={(e) => {
           if (e.key === "ArrowLeft") setPosition((p) => Math.min(96, p + 4));
@@ -178,13 +187,27 @@ export function Gallery() {
 
         {/* قبل/بعد واقعی با تب‌های انتخاب نمونه */}
         <Reveal className="mx-auto mt-2 max-w-xl">
-          <div className="mb-5 flex flex-wrap justify-center gap-2" role="tablist" aria-label="انتخاب نمونه قبل و بعد">
+          <div
+            className="mb-5 flex flex-wrap justify-center gap-2"
+            role="tablist"
+            aria-label="انتخاب نمونه قبل و بعد"
+            onKeyDown={(e) => {
+              if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+              e.preventDefault();
+              const dir = e.key === "ArrowLeft" ? 1 : -1; // در RTL، فلش چپ = بعدی
+              const next = (activePair + dir + baPairs.length) % baPairs.length;
+              setActivePair(next);
+              (e.currentTarget.querySelector(`#ba-tab-${next}`) as HTMLElement | null)?.focus();
+            }}
+          >
             {baPairs.map((p, i) => (
               <button
                 key={p.key}
                 type="button"
+                id={`ba-tab-${i}`}
                 role="tab"
                 aria-selected={activePair === i}
+                tabIndex={activePair === i ? 0 : -1}
                 onClick={() => setActivePair(i)}
                 className={`rounded-full px-4 py-2 text-xs font-extrabold transition-all ${
                   activePair === i

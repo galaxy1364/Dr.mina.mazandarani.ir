@@ -132,13 +132,21 @@ function dentistSchema() {
     url: SITE,
     telephone: CLINIC.phone,
     email: CLINIC.email,
-    image: `${SITE}/images/clinic-interior.png`,
+    image: `${SITE}/images/clinic-interior.webp`,
     logo: `${SITE}/logo.svg`,
     priceRange: CLINIC.priceRange,
     currenciesAccepted: "IRR",
     paymentAccepted: "Cash, Credit Card",
     medicalSpecialty: "Dentistry",
     isAcceptingNewPatients: true,
+    /** امتیاز واقعی گوگل‌مپ — همان اعداد نمایش‌داده‌شده در صفحه (منبع: CLINIC.reviews) */
+    aggregateRating: {
+      "@type": "AggregateRating",
+      ratingValue: CLINIC.reviews.rating,
+      reviewCount: CLINIC.reviews.count,
+      bestRating: 5,
+      worstRating: 1,
+    },
     address: {
       "@type": "PostalAddress",
       streetAddress: "منطقه ۲۲، شهرک چیتگر، فاز ۱، خیابان یاس یکم",

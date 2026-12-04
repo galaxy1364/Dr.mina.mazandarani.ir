@@ -20,8 +20,8 @@ declare global {
   }
 }
 
-const LEAFLET_CSS = "https://unpkg.com/leaflet@1.9.4/dist/leaflet.css";
-const LEAFLET_JS = "https://unpkg.com/leaflet@1.9.4/dist/leaflet.js";
+const LEAFLET_CSS = "/leaflet/leaflet.css"; // سلف‌هاست — بدون وابستگی به unpkg (تحریم/کندی)
+const LEAFLET_JS = "/leaflet/leaflet.js";
 const TILE_URL = "https://tile.openstreetmap.org/{z}/{x}/{y}.png";
 const TILE_ATTR =
   '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>';

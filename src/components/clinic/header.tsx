@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { CalendarCheck, Clock, MapPin, Menu, Phone, X } from "lucide-react";
 import { Logo3D } from "./logo-3d";
@@ -27,6 +27,7 @@ export function Header({ basePath = "" }: { basePath?: string }) {
   const href = (anchor: string) => `${basePath}${anchor}`;
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const closeBtnRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -41,6 +42,16 @@ export function Header({ basePath = "" }: { basePath?: string }) {
       window.removeEventListener("keydown", onKey);
     };
   }, []);
+
+  // منوی موبایل: قفل اسکرول پس‌زمینه + انتقال فوکوس به داخل منو (WCAG)
+  useEffect(() => {
+    if (!menuOpen) return;
+    document.body.style.overflow = "hidden";
+    closeBtnRef.current?.focus();
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [menuOpen]);
 
   return (
     <header className="fixed inset-x-0 top-0 z-50">
@@ -139,6 +150,7 @@ export function Header({ basePath = "" }: { basePath?: string }) {
               <button
                 type="button"
                 onClick={() => setMenuOpen(false)}
+                ref={closeBtnRef}
                 className="inline-flex h-9 w-9 items-center justify-center rounded-lg hover:bg-secondary"
                 aria-label="بستن منو"
               >

@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import { ArrowUp, BellRing, Loader2, MapPin, MessageCircle, Phone } from "lucide-react";
+import { ArrowUp, BellRing, CalendarCheck, Loader2, MapPin, MessageCircle, Phone } from "lucide-react";
 import { toast } from "sonner";
 import { cn } from "@/lib/utils";
 import { CLINIC } from "@/lib/clinic";
@@ -72,7 +72,7 @@ export function FloatingActions() {
   }, [busy]);
 
   function shareWhatsApp() {
-    toast.success("واتساپ کلینیک: پاسخگوی شما هستیم!");
+    // رفتن مستقیم به واتساپ؛ بدون توست اضافه (نویز قبل از ترک صفحه حذف شد)
   }
 
   /** Scroll-progress ring around the back-to-top button */
@@ -80,7 +80,49 @@ export function FloatingActions() {
   const CIRC = 2 * Math.PI * R;
 
   return (
-    <div className="fixed bottom-5 start-5 z-40 flex flex-col items-start gap-3">
+    <>
+      {/* نوار CTA چسبان موبایل — رزرو همیشه در دسترس + اعلان‌ها و واتساپ (استاندارد CRO سایت‌های برتر) */}
+      <div className="fixed inset-x-0 bottom-0 z-40 border-t border-teal-100 bg-white/95 px-3 py-2 shadow-[0_-6px_24px_rgba(13,68,64,0.08)] backdrop-blur lg:hidden">
+        <div className="mx-auto flex max-w-lg items-center gap-2">
+          {bell && (
+            <button
+              type="button"
+              onClick={() => void handleBell()}
+              disabled={busy}
+              aria-label="فعال‌سازی اعلان‌های تخفیف و یادآوری نوبت"
+              className="relative flex h-10 w-10 shrink-0 animate-ring-pulse items-center justify-center rounded-full bg-gradient-to-bl from-amber-400 to-amber-600 text-white shadow-md shadow-amber-700/30 disabled:opacity-60"
+            >
+              {busy ? <Loader2 className="h-4.5 w-4.5 animate-spin" /> : <BellRing className="h-[18px] w-[18px]" />}
+            </button>
+          )}
+          <a
+            href="#booking"
+            className="shine relative flex flex-1 items-center justify-center gap-2 overflow-hidden rounded-full bg-primary px-5 py-3 text-sm font-black text-primary-foreground shadow-lg shadow-teal-700/25 transition-all hover:bg-teal-700"
+          >
+            <CalendarCheck className="h-[18px] w-[18px]" />
+            رزرو نوبت آنلاین
+          </a>
+          <a
+            href={CLINIC.whatsapp}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="گفتگو در واتساپ"
+            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-teal-200 bg-white text-emerald-600 transition-colors hover:bg-emerald-50"
+          >
+            <MessageCircle className="h-[18px] w-[18px]" />
+          </a>
+          <a
+            href="tel:+989105306142"
+            aria-label="تماس فوری با کلینیک"
+            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-teal-200 bg-white text-primary transition-colors hover:bg-teal-50"
+          >
+            <Phone className="h-[18px] w-[18px]" />
+          </a>
+        </div>
+      </div>
+
+      {/* استک شناور — فقط دسکتاپ؛ در موبایل همان کارها داخل نوار چسبان انجام می‌شود */}
+      <div className="fixed bottom-5 start-5 z-40 hidden flex-col items-start gap-3 lg:flex">
       {/* فعال‌سازی اعلان‌های تخفیف — تبلیغات و یادآوری نوبت، دائمی روی گوشی کاربر */}
       {bell && (
         <button
@@ -91,7 +133,7 @@ export function FloatingActions() {
           className="group relative flex h-12 w-12 animate-ring-pulse items-center justify-center rounded-full border border-amber-200 bg-gradient-to-bl from-amber-400 to-amber-600 text-white shadow-xl shadow-amber-700/30 transition-all duration-300 hover:-translate-y-1 hover:brightness-110 disabled:opacity-60"
         >
           {busy ? <Loader2 className="h-5 w-5 animate-spin" /> : <BellRing className="h-5 w-5" />}
-          <span className="pointer-events-none absolute start-full ms-2 whitespace-nowrap rounded-lg bg-teal-950 px-2.5 py-1.5 text-[11px] font-bold text-white opacity-0 shadow-lg transition-all group-hover:opacity-100">
+          <span className="pointer-events-none absolute start-full ms-2 whitespace-nowrap rounded-lg bg-teal-950 px-2.5 py-1.5 text-[11px] font-bold text-white opacity-0 shadow-lg transition-all group-hover:opacity-100 group-focus-visible:opacity-100">
             اعلان تخفیف‌ها و یادآوری نوبت
           </span>
         </button>
@@ -107,7 +149,7 @@ export function FloatingActions() {
         className="group relative flex h-12 w-12 items-center justify-center rounded-full border border-teal-100 bg-white text-emerald-600 shadow-xl shadow-teal-900/15 transition-all duration-300 hover:-translate-y-1 hover:border-emerald-300 hover:bg-emerald-50"
       >
         <MessageCircle className="h-5 w-5" />
-        <span className="pointer-events-none absolute start-full ms-2 whitespace-nowrap rounded-lg bg-teal-950 px-2.5 py-1.5 text-[11px] font-bold text-white opacity-0 shadow-lg transition-all group-hover:opacity-100">
+        <span className="pointer-events-none absolute start-full ms-2 whitespace-nowrap rounded-lg bg-teal-950 px-2.5 py-1.5 text-[11px] font-bold text-white opacity-0 shadow-lg transition-all group-hover:opacity-100 group-focus-visible:opacity-100">
           واتساپ کلینیک
         </span>
       </a>
@@ -139,22 +181,23 @@ export function FloatingActions() {
         )}
       >
         <svg viewBox="0 0 60 60" className="absolute inset-0 h-14 w-14 -rotate-90" aria-hidden="true">
-          <circle cx="30" cy="30" r={R} fill="white" stroke="oklch(0.92 0.015 185)" strokeWidth="3" />
+          <circle cx="30" cy="30" r={R} fill="white" className="stroke-border" strokeWidth="3" />
           <circle
             cx="30"
             cy="30"
             r={R}
             fill="none"
-            stroke="oklch(0.6 0.106 184.7)"
+            className="stroke-primary"
             strokeWidth="3"
             strokeLinecap="round"
             strokeDasharray={CIRC}
             strokeDashoffset={CIRC * (1 - progress)}
-            className="transition-[stroke-dashoffset] duration-150 ease-out"
+            style={{ transition: "stroke-dashoffset 150ms ease-out" }}
           />
         </svg>
         <ArrowUp className="relative h-5 w-5 text-primary" />
       </button>
-    </div>
+      </div>
+    </>
   );
 }

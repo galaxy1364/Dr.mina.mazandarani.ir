@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { AlertTriangle, BookOpen, CheckCircle2, Clock3, Lightbulb, X } from "lucide-react";
 import { SectionHeading } from "./section-heading";
 import { Reveal } from "./reveal";
@@ -11,23 +11,55 @@ import { toFaDigits } from "@/lib/clinic";
 const categoryStyles: Record<Article["category"], string> = {
   "پیشگیری": "bg-teal-50 text-teal-700 border-teal-200",
   "درمان": "bg-amber-50 text-amber-700 border-amber-200",
-  "زیبایی": "bg-purple-50 text-purple-700 border-purple-200",
+  "زیبایی": "bg-violet-50 text-violet-700 border-violet-200",
   "کودکان": "bg-rose-50 text-rose-700 border-rose-200",
 };
 
 function ArticleReader({ article, onClose }: { article: Article; onClose: () => void }) {
+  const dialogRef = useRef<HTMLDivElement>(null);
+
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
     window.addEventListener("keydown", onKey);
     document.body.style.overflow = "hidden";
+    // فوکوس اولیه به داخل مودال + تلهٔ فوکوس برای ناوبری کیبورد (WCAG 2.4.3)
+    const dialog = dialogRef.current;
+    const focusables = dialog?.querySelectorAll<HTMLElement>(
+      'a[href], button:not([disabled]), input, select, textarea, [tabindex]:not([tabindex="-1"])'
+    );
+    focusables?.[0]?.focus();
+    const trap = (e: KeyboardEvent) => {
+      if (e.key !== "Tab" || !dialog || !focusables?.length) return;
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    };
+    window.addEventListener("keydown", trap);
     return () => {
       window.removeEventListener("keydown", onKey);
+      window.removeEventListener("keydown", trap);
       document.body.style.overflow = "";
     };
   }, [onClose]);
 
+  /** بستن مودال، سپس اسکرول نرم به فرم رزرو (رفع باگ لنگر #booking در مودال) */
+  function goBooking(e: React.MouseEvent) {
+    e.preventDefault();
+    onClose();
+    requestAnimationFrame(() => {
+      document.getElementById("booking")?.scrollIntoView({ behavior: "smooth" });
+    });
+  }
+
   return (
     <div
+      ref={dialogRef}
       className="fixed inset-0 z-[90] flex items-end justify-center bg-teal-950/60 backdrop-blur-sm sm:items-center sm:p-6"
       role="dialog"
       aria-modal="true"
@@ -111,7 +143,7 @@ function ArticleReader({ article, onClose }: { article: Article; onClose: () => 
             </p>
             <a
               href="#booking"
-              onClick={onClose}
+              onClick={goBooking}
               className="shrink-0 rounded-xl bg-white px-6 py-3 text-center text-sm font-extrabold text-teal-800 shadow-lg transition-transform hover:-translate-y-0.5"
             >
               رزرو نوبت

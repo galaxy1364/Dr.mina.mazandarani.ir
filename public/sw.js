@@ -6,7 +6,7 @@
  * - مسیرهای API هرگز کش نمی‌شوند (دادهٔ زندهٔ نوبت و ظرفیت)
  */
 
-const VERSION = "mina-v3";
+const VERSION = "mina-v4";
 const SHELL_CACHE = `${VERSION}-shell`;
 const ASSET_CACHE = `${VERSION}-assets`;
 

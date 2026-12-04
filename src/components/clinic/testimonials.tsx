@@ -1,7 +1,7 @@
 import { Quote, Star } from "lucide-react";
 import { SectionHeading } from "./section-heading";
 import { Reveal } from "./reveal";
-import { toFaDigits } from "@/lib/clinic";
+import { CLINIC, toFaDigits } from "@/lib/clinic";
 
 const testimonials = [
   {
@@ -79,7 +79,7 @@ export function Testimonials() {
           eyebrow="نظرات بیماران"
           title="لبخند بیماران ما،"
           highlight="بهترین معرف ماست"
-          description="بیش از ۱٬۲۰۰ نظر ثبت‌شده در گوگل و پذیرش۲۴ با میانگین امتیاز ۴.۹ از ۵"
+          description={`امتیاز واقعی ${toFaDigits(String(CLINIC.reviews.rating).replace(".", "٫"))} از ۵ بر اساس ${toFaDigits(String(CLINIC.reviews.count))} نظر ثبت‌شده در پروفایل گوگل‌مپ کلینیک`}
         />
 
         <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
@@ -129,10 +129,15 @@ export function Testimonials() {
 
       <Reveal delay={0.15} className="mt-10 text-center">
         <p className="text-sm text-muted-foreground">
-          شما هم تجربه درمان خود را با ما به اشتراک بگذارید؛ نظر شما در
-          <span className="font-extrabold text-primary"> گوگل مپ </span>
-          و
-          <span className="font-extrabold text-primary"> پذیرش۲۴ </span>
+          شما هم تجربه درمان خود را با ما به اشتراک بگذارید؛ نظر شما در{" "}
+          <a
+            href={CLINIC.mapsPlaceUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-extrabold text-primary underline decoration-teal-300 underline-offset-4 transition-colors hover:decoration-primary"
+          >
+            گوگل مپ
+          </a>{" "}
           ثبت می‌شود.
         </p>
       </Reveal>

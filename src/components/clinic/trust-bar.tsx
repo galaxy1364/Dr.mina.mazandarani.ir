@@ -67,7 +67,7 @@ function Counter({ stat }: { stat: Stat }) {
       : faGroup(Math.round(value));
 
   return (
-    <p className="text-xl font-black text-foreground md:text-2xl" ref={ref} aria-label={stat.label}>
+    <p className="text-xl font-black text-foreground md:text-2xl" ref={ref}>
       {stat.prefix}
       {display}
       {stat.suffix}

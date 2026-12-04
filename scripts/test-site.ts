@@ -37,7 +37,10 @@ chk("html lang=fa", h.includes('lang="fa"'));
 chk("title دکتر مینا", h.includes("دکتر مینا مازندرانی"));
 chk("jsonld Dentist", h.includes('"@type":"Dentist"'));
 chk("jsonld FAQPage", h.includes("FAQPage"));
-chk("aggregateRating حذف شد", !h.includes("aggregateRating"));
+chk(
+  "aggregateRating واقعی (۴.۶/۳۷) مطابق صفحه",
+  h.includes('"ratingValue":4.6') && h.includes('"reviewCount":37')
+);
 chk("manifest link", h.includes("manifest.webmanifest"));
 chk("geo.position", h.includes("geo.position"));
 chk("alternateName صدف", h.includes("صدف"));
@@ -57,14 +60,14 @@ chk("هدر امنیتی Referrer-Policy", home.r.headers.get("referrer-policy")
 // 2) فایل‌های PWA و استاتیک
 for (const p of [
   "/manifest.webmanifest", "/sw.js", "/logo.svg", "/icon-192.png", "/icon-512.png",
-  "/apple-touch-icon.png", "/icon-maskable-512.png", "/images/ba-1-before.png",
-  "/images/insta-1.png", "/images/hero-doctor.png", "/robots.txt", "/sitemap.xml",
+  "/apple-touch-icon.png", "/icon-maskable-512.png", "/images/ba-1-before.webp",
+  "/images/insta-1.webp", "/images/hero-doctor.webp", "/robots.txt", "/sitemap.xml",
 ]) {
   const r = await fetch(B + p);
   chk("GET " + p, r.status === 200);
 }
 const sw = (await get("/sw.js")).t;
-chk("sw نسخهٔ v3 با کش آفلاین + لوگوی جدید", sw.includes("mina-v3") && sw.includes('addEventListener("fetch"'));
+chk("sw نسخهٔ v4 با کش آفلاین + لوگوی جدید", sw.includes("mina-v4") && sw.includes('addEventListener("fetch"'));
 
 // 2-ب) صفحهٔ ۴۰۴ فارسی و راست‌چین
 const nf = await fetch(B + "/صفحه-موجود-نیست");

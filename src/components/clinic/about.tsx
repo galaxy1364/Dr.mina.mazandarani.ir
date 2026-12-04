@@ -36,7 +36,7 @@ export function About() {
             <div className="relative">
               <div className="overflow-hidden rounded-[2rem] border-8 border-white shadow-2xl shadow-teal-900/10">
                 <Image
-                  src="/images/doctor-consult.png"
+                  src="/images/doctor-consult.webp"
                   alt="دکتر مینا مازندرانی در حال مشاوره به بیمار"
                   width={1344}
                   height={768}
@@ -45,7 +45,7 @@ export function About() {
               </div>
               <div className="absolute -bottom-8 -start-3 hidden w-52 overflow-hidden rounded-3xl border-8 border-white shadow-xl sm:block md:-start-8">
                 <Image
-                  src="/images/clinic-interior.png"
+                  src="/images/clinic-interior.webp"
                   alt="محیط کلینیک دندانپزشکی"
                   width={640}
                   height={480}

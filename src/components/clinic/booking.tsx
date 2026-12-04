@@ -6,6 +6,7 @@ import {
   CheckCircle2,
   ClipboardCheck,
   Clock,
+  Copy,
   Loader2,
   MapPin,
   Phone,
@@ -28,6 +29,8 @@ const serviceOptions = [
   "بلیچینگ و سفید کردن دندان",
   "عصب‌کشی و درمان ریشه",
   "دندانپزشکی کودکان",
+  "درمان بیماری‌های لثه",
+  "معاینه و پاکسازی تخصصی",
   "معاینه و مشاوره (رایگان)",
   "سایر خدمات",
 ];
@@ -170,7 +173,7 @@ export function Booking() {
   const isValid = useMemo(() => {
     return (
       form.fullName.trim().length >= 3 &&
-      form.phone.trim().length >= 8 &&
+      /^09\d{9}$/.test(toEnDigits(form.phone)) &&
       form.service !== "" &&
       form.preferredDate !== "" &&
       form.preferredTime !== ""
@@ -181,11 +184,23 @@ export function Booking() {
     e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>
   ) => setForm((f) => ({ ...f, [key]: e.target.value }));
 
+  /** تبدیل ارقام فارسی/عربی به لاتین — برای اعتبارسنجی و ارسال شماره موبایل */
+  function toEnDigits(input: string): string {
+    return input
+      .replace(/[۰-۹]/g, (d) => String("۰۱۲۳۴۵۶۷۸۹".indexOf(d)))
+      .replace(/[٠-٩]/g, (d) => String("٠١٢٣٤٥٦٧٨٩".indexOf(d)))
+      .replace(/[\s-]/g, "");
+  }
+
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     if (submitting) return;
     if (!isValid) {
-      toast.error("لطفاً همه فیلدهای ستاره‌دار را کامل کنید.");
+      if (!/^09\d{9}$/.test(toEnDigits(form.phone))) {
+        toast.error("شماره موبایل باید با ۰۹ شروع شود و ۱۱ رقم باشد.");
+      } else {
+        toast.error("لطفاً همه فیلدهای ستاره‌دار را کامل کنید.");
+      }
       return;
     }
     setSubmitting(true);
@@ -193,7 +208,7 @@ export function Booking() {
       const res = await fetch("/api/appointments", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(form),
+        body: JSON.stringify({ ...form, phone: toEnDigits(form.phone) }),
       });
       const data = await res.json();
       if (!res.ok || !data.ok) {
@@ -271,16 +286,26 @@ export function Booking() {
           {/* Form card */}
           <Reveal className="lg:col-span-3">
             <div className="rounded-[2rem] border border-teal-100 bg-white p-6 shadow-xl shadow-teal-900/10 md:p-8">
-              {/* Tabs */}
+              {/* Tabs — ناوبری کیبورد فلش راست/چپ مطابق الگوی ARIA */}
               <div
                 className="mb-7 grid grid-cols-2 gap-1 rounded-2xl bg-teal-50 p-1"
                 role="tablist"
                 aria-label="رزرو و پیگیری نوبت"
+                onKeyDown={(e) => {
+                  if (e.key !== "ArrowLeft" && e.key !== "ArrowRight" && e.key !== "Home" && e.key !== "End") return;
+                  e.preventDefault();
+                  const next = e.key === "Home" ? "book" : e.key === "End" ? "track" : tab === "book" ? "track" : "book";
+                  setTab(next);
+                  (e.currentTarget.querySelector(`#${next === "book" ? "tab-book" : "tab-track"}`) as HTMLElement | null)?.focus();
+                }}
               >
                 <button
                   type="button"
+                  id="tab-book"
                   role="tab"
                   aria-selected={tab === "book"}
+                  aria-controls="panel-book"
+                  tabIndex={tab === "book" ? 0 : -1}
                   onClick={() => setTab("book")}
                   className={`flex items-center justify-center gap-2 rounded-xl px-4 py-3 text-sm font-extrabold transition-all ${
                     tab === "book"
@@ -293,8 +318,11 @@ export function Booking() {
                 </button>
                 <button
                   type="button"
+                  id="tab-track"
                   role="tab"
                   aria-selected={tab === "track"}
+                  aria-controls="panel-track"
+                  tabIndex={tab === "track" ? 0 : -1}
                   onClick={() => setTab("track")}
                   className={`flex items-center justify-center gap-2 rounded-xl px-4 py-3 text-sm font-extrabold transition-all ${
                     tab === "track"
@@ -309,7 +337,7 @@ export function Booking() {
 
               {tab === "track" ? (
                 // ------------------- Tracking tab -------------------
-                <div>
+                <div id="panel-track" role="tabpanel" aria-labelledby="tab-track">
                   <form onSubmit={handleTrack} className="flex flex-col gap-3 sm:flex-row">
                     <input
                       type="text"
@@ -407,7 +435,7 @@ export function Booking() {
                 </div>
               ) : success ? (
                 // ------------------- Success state -------------------
-                <div className="flex flex-col items-center py-8 text-center">
+                <div id="panel-book" role="tabpanel" aria-labelledby="tab-book" className="flex flex-col items-center py-8 text-center">
                   <span className="flex h-20 w-20 items-center justify-center rounded-full bg-teal-50 text-primary">
                     <CheckCircle2 className="h-11 w-11" />
                   </span>
@@ -426,6 +454,19 @@ export function Booking() {
                   </p>
                   <button
                     type="button"
+                    onClick={() =>
+                      navigator.clipboard
+                        .writeText(success.trackingCode)
+                        .then(() => toast.success("کد پیگیری کپی شد."),
+                              () => toast.error("کپی انجام نشد؛ کد را دستی یادداشت کنید."))
+                    }
+                    className="mt-3 inline-flex items-center gap-1.5 text-xs font-bold text-teal-700 underline decoration-teal-300 underline-offset-4 transition-colors hover:text-primary"
+                  >
+                    <Copy className="h-3.5 w-3.5" />
+                    کپی کد پیگیری
+                  </button>
+                  <button
+                    type="button"
                     onClick={() => setSuccess(null)}
                     className="mt-7 rounded-full border border-teal-200 px-6 py-2.5 text-sm font-bold text-teal-800 transition-colors hover:border-primary hover:text-primary"
                   >
@@ -434,6 +475,7 @@ export function Booking() {
                 </div>
               ) : (
                 // ------------------- Booking form -------------------
+                <div id="panel-book" role="tabpanel" aria-labelledby="tab-book">
                 <form onSubmit={handleSubmit} noValidate>
                   <div className="grid gap-5 sm:grid-cols-2">
                     <div>
@@ -458,12 +500,18 @@ export function Booking() {
                         id="phone"
                         type="tel"
                         inputMode="tel"
+                        dir="ltr"
+                        autoComplete="tel"
                         required
                         value={form.phone}
                         onChange={update("phone")}
-                        placeholder="۰۹۱۰۵۳۰۶۱۴۲"
-                        className={inputClass}
+                        placeholder="09xxxxxxxxx"
+                        aria-describedby="phone-hint"
+                        className={`${inputClass} text-center`}
                       />
+                      <p id="phone-hint" className="mt-1.5 text-[11px] leading-5 text-muted-foreground">
+                        شماره ۱۱ رقمی با ۰۹ شروع می‌شود؛ ارقام فارسی هم پذیرفته می‌شود.
+                      </p>
                     </div>
                     <div>
                       <label htmlFor="service" className="mb-2 block text-sm font-bold text-foreground">
@@ -618,6 +666,7 @@ export function Booking() {
                     اطلاعات شما کاملاً محرمانه است و فقط برای هماهنگی نوبت استفاده می‌شود.
                   </p>
                 </form>
+                </div>
               )}
             </div>
           </Reveal>

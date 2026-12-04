@@ -15,29 +15,34 @@ import { FloatingActions } from "@/components/clinic/floating-actions";
 import { AdminPanel } from "@/components/clinic/admin-panel";
 import { ScrollProgress } from "@/components/clinic/scroll-progress";
 import { PwaInstall } from "@/components/clinic/pwa-install";
+import { MotionProvider } from "@/components/clinic/motion-provider";
 
 export default function Home() {
   return (
-    <div className="flex min-h-screen flex-col">
-      <ScrollProgress />
-      <Header />
-      <main id="main-content" className="flex-1">
-        <Hero />
-        <TrustBar />
-        <Services />
-        <About />
-        <Gallery />
-        <Testimonials />
-        <Pricing />
-        <Education />
-        <Booking />
-        <Faq />
-        <Contact />
-      </main>
-      <Footer />
-      <FloatingActions />
-      <AdminPanel />
-      <PwaInstall />
-    </div>
+    <MotionProvider>
+      <div className="flex min-h-screen flex-col">
+        <ScrollProgress />
+        <Header />
+        <main id="main-content" className="flex-1">
+          <Hero />
+          <TrustBar />
+          <Services />
+          <About />
+          <Gallery />
+          <Testimonials />
+          <Pricing />
+          <Education />
+          <Booking />
+          <Faq />
+          <Contact />
+        </main>
+        <Footer />
+        <FloatingActions />
+        <AdminPanel />
+        <PwaInstall />
+        {/* فضای نوار CTA چسبان موبایل (در دسکتاپ حذف می‌شود) */}
+        <div className="h-16 shrink-0 lg:hidden" aria-hidden="true" />
+      </div>
+    </MotionProvider>
   );
 }

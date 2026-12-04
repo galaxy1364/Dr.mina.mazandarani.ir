@@ -6,6 +6,11 @@ import { Award, CalendarCheck, Phone, ShieldCheck, Sparkles, Star } from "lucide
 import { ToothIcon } from "./tooth-icon";
 import { Mascot } from "./mascot";
 import { JalaliClockCard } from "./jalali-clock";
+import { CLINIC, toFaDigits } from "@/lib/clinic";
+
+/** امتیاز واقعی گوگل — از منبع یگانه (CLINIC.reviews) خوانده می‌شود تا همه‌جا یکسان بماند */
+const ratingFa = toFaDigits(String(CLINIC.reviews.rating).replace(".", "٫"));
+const reviewsFa = toFaDigits(String(CLINIC.reviews.count));
 
 const fadeUp = {
   initial: { opacity: 0, y: 30 },
@@ -125,14 +130,14 @@ export function Hero() {
               </span>
             </div>
             <div className="text-center sm:text-start">
-              <div className="flex items-center justify-center gap-1 sm:justify-start" aria-label="امتیاز ۴٫۶ از ۵ در گوگل">
+              <div className="flex items-center justify-center gap-1 sm:justify-start" aria-label={`امتیاز ${ratingFa} از ۵ در گوگل`}>
                 {Array.from({ length: 5 }).map((_, i) => (
                   <Star key={i} className={i < 4 ? "h-4 w-4 fill-amber-400 text-amber-400" : "h-4 w-4 fill-amber-200 text-amber-300"} />
                 ))}
-                <span className="ms-1 text-sm font-extrabold text-foreground">۴٫۶ از ۵</span>
+                <span className="ms-1 text-sm font-extrabold text-foreground">{ratingFa} از ۵</span>
               </div>
               <p className="mt-1 text-sm text-muted-foreground">
-                امتیاز واقعی مراجعان در گوگل مپ (۳۷ نظر ثبت‌شده)
+                امتیاز واقعی مراجعان در گوگل مپ ({reviewsFa} نظر ثبت‌شده)
               </p>
             </div>
           </motion.div>
@@ -148,7 +153,7 @@ export function Hero() {
           <div className="absolute -inset-4 -z-10 rounded-[3rem] bg-gradient-to-tl from-teal-200/70 via-teal-100/40 to-transparent" />
           <div className="overflow-hidden rounded-[2.5rem] border-8 border-white shadow-2xl shadow-teal-900/15">
             <Image
-              src="/images/hero-doctor.png"
+              src="/images/hero-doctor.webp"
               alt="دکتر مینا مازندرانی، متخصص دندانپزشکی"
               width={864}
               height={1152}

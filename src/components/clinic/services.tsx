@@ -32,7 +32,7 @@ const services: {
     title: "بلیچینگ و سفید کردن",
     description:
       "سفید کردن دندان تا ۸ درجه روشن‌تر در یک جلسه با لیزر و ژل‌های بدون حساسیت.",
-    bg: "from-indigo-50 to-pink-50",
+    bg: "from-sky-50 to-pink-50",
   },
   {
     key: "rootCanal",
@@ -53,7 +53,7 @@ const services: {
     title: "دندانپزشکی کودکان",
     description:
       "تجربه‌ای شاد و بدون ترس برای کودکان شما در محیطی رنگارنگ و دوست‌داشتنی.",
-    bg: "from-green-50 to-yellow-50",
+    bg: "from-rose-50 to-amber-50",
   },
   {
     key: "gum",

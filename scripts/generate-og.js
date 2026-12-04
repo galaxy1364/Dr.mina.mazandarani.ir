@@ -20,7 +20,7 @@ async function main() {
     </svg>`
   );
 
-  await sharp("/home/z/my-project/public/images/clinic-interior.png")
+  await sharp("/home/z/my-project/public/images/clinic-interior.webp")
     .resize(1200, 630, { fit: "cover", position: "centre" })
     .composite([{ input: overlay }])
     .jpeg({ quality: 88, mozjpeg: true })

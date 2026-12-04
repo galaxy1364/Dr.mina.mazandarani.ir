@@ -11,7 +11,7 @@ export default function NotFound() {
           <path d="M12 2C8 2 5 5 5 9c0 2.2.8 3.6 1.5 5 .6 1.2 1 3.4 1.4 5.6.2 1.3.8 2.4 1.9 2.4 1.6 0 1.6-2.2 2.2-4.4.4-1.5.9-2.6 2-2.6s1.6 1.1 2 2.6c.6 2.2.6 4.4 2.2 4.4 1.1 0 1.7-1.1 1.9-2.4.4-2.2.8-4.4 1.4-5.6.7-1.4 1.5-2.8 1.5-5 0-4-3-7-7-7-1.2 0-2.2.4-3 .8-.8-.4-1.8-.8-3-.8Z" />
         </svg>
       </span>
-      <p className="mt-8 bg-gradient-to-l from-teal-500 to-violet-500 bg-clip-text text-7xl font-black text-transparent" aria-hidden="true">
+      <p className="mt-8 bg-gradient-to-l from-teal-500 to-teal-700 bg-clip-text text-7xl font-black text-transparent" aria-hidden="true">
         ۴۰۴
       </p>
       <h1 className="mt-4 text-2xl font-black text-foreground">
