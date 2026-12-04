@@ -22,7 +22,8 @@ import { STATUS_LABELS, toFaDigits } from "@/lib/clinic";
 /**
  * Receptionist panel (پنل منشی) — opens when URL hash is "#admin".
  * Lives on the same page as an overlay; session key kept in sessionStorage.
- * Default password: mina1404 (override with ADMIN_PASSWORD env var).
+ * The admin key is configured on the server via the ADMIN_PASSWORD env var
+ * (never hardcode or display it here).
  */
 
 interface Appointment {
@@ -344,9 +345,9 @@ export function AdminPanel() {
               ورود به پنل
             </button>
             <p className="mt-5 text-[11px] leading-5 text-muted-foreground">
-              کلید پیش‌فرض نصب: <span className="font-mono font-bold" dir="ltr">mina1404</span>
-              <br />
-              (در محیط واقعی از متغیر محیطی ADMIN_PASSWORD تغییر دهید)
+              کلید ورود توسط مدیر سایت روی سرور با متغیر محیطی
+              <span className="font-mono font-bold" dir="ltr"> ADMIN_PASSWORD </span>
+              تنظیم می‌شود.
             </p>
           </form>
         ) : (

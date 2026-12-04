@@ -2,30 +2,28 @@ import { sendNotification, setVapidDetails } from "web-push";
 import { db } from "@/lib/db";
 
 /**
- * لایهٔ ارسال Web Push — با کلیدهای VAPID از .env
- * (VAPID_PUBLIC_KEY / VAPID_PRIVATE_KEY / VAPID_SUBJECT)
- * اگر env در دسترس نباشد، مقدار پیشفرض کد استفاده میشود تا وب‌پوش همیشه فعال بماند.
+ * لایهٔ ارسال Web Push — کلیدهای VAPID فقط از متغیرهای محیطی
+ * (VAPID_PUBLIC_KEY / VAPID_PRIVATE_KEY / VAPID_SUBJECT) خوانده می‌شوند.
+ * امنیتی: هرگز کلید خصوصی را در سورس هاردکد نکنید؛ بدون env ارسال غیرفعال است.
  */
 
-const FALLBACK_VAPID = {
-  publicKey:
-    "BFnd0qeBHF46NnP66XLVhZDhpyeqO7llTjEUCGVLZTOhYUgdUys6puQvpB-gErlHVthXndJ-nORSu1Y8ZChKQ0s",
-  privateKey: "FtB8fO20IGBJS9roi7p457XgodH9Di7VkQagMVaZ_zo",
-  subject: "mailto:info@drmina-dental.ir",
-} as const;
+let configured: boolean | null = null;
 
-let configured = false;
-
-function ensureConfigured() {
-  if (configured) return;
-  const pub = process.env.VAPID_PUBLIC_KEY ?? FALLBACK_VAPID.publicKey;
-  const priv = process.env.VAPID_PRIVATE_KEY ?? FALLBACK_VAPID.privateKey;
-  setVapidDetails(
-    process.env.VAPID_SUBJECT ?? FALLBACK_VAPID.subject,
-    pub,
-    priv
-  );
+function ensureConfigured(): boolean {
+  if (configured !== null) return configured;
+  const pub = process.env.VAPID_PUBLIC_KEY;
+  const priv = process.env.VAPID_PRIVATE_KEY;
+  const subject = process.env.VAPID_SUBJECT;
+  if (!pub || !priv || !subject) {
+    console.warn(
+      "web-push: VAPID env vars are missing — push sending is disabled (fail-closed)."
+    );
+    configured = false;
+    return configured;
+  }
+  setVapidDetails(subject, pub, priv);
   configured = true;
+  return configured;
 }
 
 export interface PushPayload {
@@ -40,8 +38,8 @@ export interface PushPayload {
 export async function sendToSubscription(
   sub: { endpoint: string; p256dh: string; auth: string },
   payload: PushPayload
-): Promise<{ ok: boolean; expired?: boolean }> {
-  ensureConfigured();
+): Promise<{ ok: boolean; expired?: boolean; disabled?: boolean }> {
+  if (!ensureConfigured()) return { ok: false, disabled: true };
   try {
     await sendNotification(
       {
@@ -63,8 +61,10 @@ export async function sendToSubscription(
 }
 
 /** ارسال گروهی به همهٔ مشترکین اعلان */
-export async function sendToAll(payload: PushPayload): Promise<{ sent: number; failed: number }> {
-  ensureConfigured();
+export async function sendToAll(
+  payload: PushPayload
+): Promise<{ sent: number; failed: number; disabled?: boolean }> {
+  if (!ensureConfigured()) return { sent: 0, failed: 0, disabled: true };
   const subs = await db.pushSubscriber.findMany();
   let sent = 0;
   let failed = 0;

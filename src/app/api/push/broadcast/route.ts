@@ -8,7 +8,14 @@ import { sendToAll } from "@/lib/push";
  * POST { title, body, url? }
  */
 
-const ADMIN_KEY = process.env.ADMIN_PASSWORD ?? "mina1404";
+// امنیتی: کلید مدیریت فقط از env — بدون مقدار پیش‌فرض (fail-closed)
+const ADMIN_KEY = process.env.ADMIN_PASSWORD;
+
+if (!ADMIN_KEY) {
+  console.warn(
+    "ADMIN_PASSWORD env is not set — admin endpoints are locked (fail-closed)."
+  );
+}
 
 const broadcastSchema = z.object({
   title: z.string().min(2).max(120),
@@ -43,6 +50,12 @@ export async function POST(req: NextRequest) {
       url: parsed.data.url,
       tag: "clinic-promo",
     });
+    if (result.disabled) {
+      return NextResponse.json(
+        { ok: false, error: "وب‌پوش روی این سرور پیکربندی نشده است (VAPID env)." },
+        { status: 503 }
+      );
+    }
     return NextResponse.json({
       ok: true,
       ...result,

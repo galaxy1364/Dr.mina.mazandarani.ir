@@ -10,12 +10,19 @@ import { tehranNow } from "@/lib/clinic";
  * DELETE → { id } remove an appointment
  */
 
-const ADMIN_KEY = process.env.ADMIN_PASSWORD ?? "mina1404";
+// امنیتی: کلید مدیریت فقط از env — بدون مقدار پیش‌فرض (fail-closed)
+const ADMIN_KEY = process.env.ADMIN_PASSWORD;
+
+if (!ADMIN_KEY) {
+  console.warn(
+    "ADMIN_PASSWORD env is not set — admin endpoints are locked (fail-closed)."
+  );
+}
 
 const STATUSES = ["pending", "confirmed", "completed", "cancelled"] as const;
 
 function authorized(req: NextRequest): boolean {
-  return req.headers.get("x-admin-key") === ADMIN_KEY;
+  return !!ADMIN_KEY && req.headers.get("x-admin-key") === ADMIN_KEY;
 }
 
 const patchSchema = z.object({

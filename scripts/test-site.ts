@@ -4,6 +4,16 @@
  */
 import fs from "node:fs";
 
+// بارگذاری دستی .env (محرمانه‌ها هرگز در مخزن نیستند؛ فقط فایل محلی)
+if (!process.env.ADMIN_PASSWORD) {
+  try {
+    for (const line of fs.readFileSync(new URL("../.env", import.meta.url), "utf8").split("\n")) {
+      const m = line.match(/^\s*([A-Za-z0-9_]+)\s*=\s*"?([^"\r\n]*)"?\s*$/);
+      if (m && process.env[m[1]] === undefined) process.env[m[1]] = m[2];
+    }
+  } catch {}
+}
+
 const B = "http://localhost:3000";
 
 async function get(p: string) {
@@ -175,11 +185,12 @@ chk("track یافت شد + ماسک شماره", trj.ok === true && trj.found ==
 // 7) امنیت
 const un = await fetch(B + "/api/admin/appointments");
 chk("admin بدون کلید → 401", un.status === 401);
-const ad = await fetch(B + "/api/admin/appointments", { headers: { "x-admin-key": "mina1404" } });
+const AK = process.env.ADMIN_PASSWORD ?? "";
+const ad = await fetch(B + "/api/admin/appointments", { headers: { "x-admin-key": AK } });
 chk("admin با کلید → 200", ad.status === 200);
 const bc = await post("/api/push/broadcast", { title: "تست", body: "تست" });
 chk("broadcast بدون کلید → 401", bc.r.status === 401);
-const bc2 = await post("/api/push/broadcast", { title: "تست ممیزی", body: "اعلان آزمایشی ممیزی" }, { "x-admin-key": "mina1404" });
+const bc2 = await post("/api/push/broadcast", { title: "تست ممیزی", body: "اعلان آزمایشی ممیزی" }, { "x-admin-key": AK });
 chk("broadcast با کلید → ok", bc2.r.status === 200 && bc2.j?.ok === true, "sent=" + (bc2.j?.sent ?? 0) + " failed=" + (bc2.j?.failed ?? 0));
 
 // 8) ورودی نامعتبر
