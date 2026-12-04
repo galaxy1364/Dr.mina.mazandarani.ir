@@ -76,6 +76,30 @@ chk("۴۰۴ فارسی", nft.includes("۴۰۴") && nft.includes("گم شده"));
 const sm = (await get("/sitemap.xml")).t;
 const tehranToday = new Date(Date.now() + 3.5 * 3600 * 1000).toISOString().slice(0, 10);
 chk("sitemap lastmod امروز", sm.includes(tehranToday), tehranToday);
+chk("sitemap شامل صفحات خدمات", sm.includes("/services/implant") && sm.includes("/services/orthodontics"));
+
+// 2-د) صفحات خدمت (سئو چندصفحه‌ای) + صفحات حقوقی + GEO
+const svc = await get("/services/implant");
+chk("خدمت ایمپلنت 200 + محتوای فارسی", svc.r.status === 200 && svc.t.includes("ایمپلنت") && svc.t.includes('dir="rtl"'));
+chk("خدمت ایمپلنت → MedicalProcedure schema", svc.t.includes('"@type":"MedicalProcedure"'));
+chk("خدمت ایمپلنت → BreadcrumbList", svc.t.includes("BreadcrumbList"));
+const svc2 = await get("/services/kids");
+chk("خدمت کودکان 200", svc2.r.status === 200 && svc2.t.includes("دندانپزشکی کودکان"));
+const svcBad = await fetch(B + "/services/unknown-slug");
+chk("اسلاگ ناموجود → 404 فارسی", svcBad.status === 404);
+const pv = await get("/privacy");
+chk("صفحهٔ حریم خصوصی", pv.r.status === 200 && pv.t.includes("حریم خصوصی") && pv.t.includes("قانون تجارت الکترونیکی"));
+const tm = await get("/terms");
+chk("صفحهٔ قوانین استفاده", tm.r.status === 200 && tm.t.includes("شرایط استفاده"));
+const ll = await get("/llms.txt");
+chk("llms.txt جئو (GEO)", ll.r.status === 200 && ll.t.includes("۰۹۱۰ ۵۳۰ ۶۱۴۲"));
+const rb = (await get("/robots.txt")).t;
+chk("robots: مسدودسازی API برای Googlebot", rb.includes("Googlebot") && rb.includes("Disallow: /api/"));
+chk("robots: مجوز ربات‌های هوش مصنوعی", rb.includes("GPTBot") && rb.includes("PerplexityBot") && rb.includes("ClaudeBot"));
+chk("فوتر: بدون نشان جعلی اینماد/ساماندهی", !h.includes("trustseal.enamad.ir") && !h.includes("samandehi.ir"));
+chk("فوتر: لینک صفحات حقوقی", h.includes('href="/privacy"') && h.includes('href="/terms"'));
+chk("فوتر: سال شمسی دینامیک", h.includes("۱۴۰۵") && h.includes("تمامی حقوق محفوظ"));
+chk("کارت خدمات → لینک صفحهٔ خدمت", h.includes("/services/implant"));
 
 // 3) ظرفیت نوبت
 let tmrDate = new Date(Date.now() + 3.5 * 3600 * 1000 + 86400000);

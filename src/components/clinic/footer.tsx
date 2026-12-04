@@ -1,7 +1,9 @@
-import { ClipboardList, Instagram, Mail, MapPin, MessageCircle, Phone, Stethoscope } from "lucide-react";
+import type { ComponentType } from "react";
+import { ClipboardList, Instagram, Mail, MapPin, MessageCircle, Phone, ShieldCheck, Stethoscope } from "lucide-react";
 import { Logo3D } from "./logo-3d";
 import { InstallAppButton } from "./install-app-button";
 import { CLINIC } from "@/lib/clinic";
+import { faNum, todayJalali } from "@/lib/jalali";
 
 const quickLinks = [
   { href: "#home", label: "صفحه اصلی" },
@@ -13,12 +15,16 @@ const quickLinks = [
   { href: "#booking", label: "رزرو نوبت آنلاین" },
 ];
 
+/** لینک‌های خدمت → صفحات لندینگ سئو (/services/[slug]) */
 const serviceLinks = [
-  "ایمپلنت دندان",
-  "ارتودنسی ثابت و متحرک",
-  "لمینت و طراحی لبخند",
-  "بلیچینگ لیزری",
-  "دندانپزشکی کودکان",
+  { label: "ایمپلنت دندان", href: "/services/implant" },
+  { label: "ارتودنسی ثابت و متحرک", href: "/services/orthodontics" },
+  { label: "لمینت و ونیر سرامیکی", href: "/services/veneer" },
+  { label: "بلیچینگ و سفید کردن", href: "/services/bleaching" },
+  { label: "عصب‌کشی و درمان ریشه", href: "/services/root-canal" },
+  { label: "دندانپزشکی کودکان", href: "/services/kids" },
+  { label: "درمان بیماری‌های لثه", href: "/services/gum" },
+  { label: "معاینه و پاکسازی تخصصی", href: "/services/checkup" },
 ];
 
 const socials = [
@@ -29,53 +35,54 @@ const socials = [
   { icon: Mail, label: "ایمیل", href: `mailto:${CLINIC.email}` },
 ];
 
-/** eNamad-style trust badge (Iranian e-commerce standard) */
-function EnamadBadge() {
-  return (
-    <a
-      href="https://trustseal.enamad.ir/"
-      target="_blank"
-      rel="noopener noreferrer"
-      aria-label="نماد اعتماد الکترونیکی"
-      className="group flex items-center gap-3 rounded-2xl border border-white/10 bg-white/5 px-4 py-3 transition-all hover:border-white/25 hover:bg-white/10"
-    >
-      <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-white text-teal-700 shadow transition-transform group-hover:scale-105">
-        <svg viewBox="0 0 24 24" className="h-6 w-6" fill="currentColor" aria-hidden="true">
-          <path d="M12 2 4 5v6c0 5 3.4 9.7 8 11 4.6-1.3 8-6 8-11V5l-8-3Zm-1.2 13.6-3.2-3.2 1.4-1.4 1.8 1.8 4-4 1.4 1.4-5.4 5.4Z" />
-        </svg>
+/**
+ * کارت‌های مجوزها — صادقانه و بدون ادعای مجوز اخذنشده:
+ * تا زمانی که شمارهٔ پروانه نظام پزشکی / لینک رسمی اینماد / لینک ساماندهی
+ * در CLINIC.licenses ثبت نشود، فقط متن وضعیت شفاف نمایش داده می‌شود.
+ * (نمایش نشانِ اعتماد بدون مجوز واقعی، طبق قوانین ایران تخلف است.)
+ */
+function LicenseCard({
+  icon: Icon,
+  title,
+  line,
+  href,
+  tone,
+}: {
+  icon: ComponentType<{ className?: string }>;
+  title: string;
+  line: string;
+  href?: string;
+  tone: string;
+}) {
+  const inner = (
+    <>
+      <span
+        className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-white shadow transition-transform ${tone} ${href ? "group-hover:scale-105" : ""}`}
+      >
+        <Icon className="h-6 w-6" />
       </span>
       <span className="flex flex-col leading-tight">
-        <span className="text-[11px] font-extrabold text-white">نماد اعتماد الکترونیکی</span>
-        <span className="text-[10px] text-teal-300/80">eNamad — مرکز توسعه تجارت الکترونیکی</span>
+        <span className="text-[11px] font-extrabold text-white">{title}</span>
+        <span className="text-[10px] leading-4 text-teal-300/80">{line}</span>
       </span>
-    </a>
+    </>
   );
+  const base =
+    "group flex items-center gap-3 rounded-2xl border border-white/10 bg-white/5 px-4 py-3 transition-all";
+  if (href) {
+    return (
+      <a href={href} target="_blank" rel="noopener noreferrer" className={`${base} hover:border-white/25 hover:bg-white/10`}>
+        {inner}
+      </a>
+    );
+  }
+  return <div className={base}>{inner}</div>;
 }
 
-/** Samandehi (national registration) badge */
-function SamandehiBadge() {
-  return (
-    <a
-      href="https://samandehi.ir/"
-      target="_blank"
-      rel="noopener noreferrer"
-      aria-label="نشان ساماندهی رسانه‌های دیجیتال"
-      className="group flex items-center gap-3 rounded-2xl border border-white/10 bg-white/5 px-4 py-3 transition-all hover:border-white/25 hover:bg-white/10"
-    >
-      <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-white text-amber-600 shadow transition-transform group-hover:scale-105">
-        <svg viewBox="0 0 24 24" className="h-6 w-6" fill="currentColor" aria-hidden="true">
-          <path d="M12 2a7 7 0 0 0-7 7c0 5.3 7 13 7 13s7-7.7 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6a2.5 2.5 0 0 1 0 5.5Z" />
-        </svg>
-      </span>
-      <span className="flex flex-col leading-tight">
-        <span className="text-[11px] font-extrabold text-white">نشان ساماندهی</span>
-        <span className="text-[10px] text-teal-300/80">رسانه‌های دیجیتال وزارت ارشاد</span>
-      </span>
-    </a>
-  );
-}
+export function Footer({ basePath = "" }: { basePath?: string }) {
+  /** سال شمسی دینامیک — هرگز کهنه نمی‌شود */
+  const jalaliYear = faNum(todayJalali(new Date()).jy);
 
-export function Footer() {
   return (
     <footer className="mt-auto bg-teal-950 text-teal-100">
       <div className="mx-auto max-w-7xl px-4 py-14 md:px-6">
@@ -120,7 +127,7 @@ export function Footer() {
               {quickLinks.map((link) => (
                 <li key={link.href + link.label}>
                   <a
-                    href={link.href}
+                    href={`${basePath}${link.href}`}
                     className="group flex items-center gap-2 text-sm text-teal-200/80 transition-colors hover:text-white"
                   >
                     <span className="h-1 w-1 rounded-full bg-teal-500 transition-all group-hover:w-3" />
@@ -137,13 +144,13 @@ export function Footer() {
             <h3 className="text-base font-extrabold text-white">خدمات تخصصی</h3>
             <ul className="mt-5 space-y-3">
               {serviceLinks.map((s) => (
-                <li key={s}>
+                <li key={s.href}>
                   <a
-                    href="#services"
+                    href={s.href}
                     className="group flex items-center gap-2 text-sm text-teal-200/80 transition-colors hover:text-white"
                   >
                     <span className="h-1 w-1 rounded-full bg-teal-500 transition-all group-hover:w-3" />
-                    {s}
+                    {s.label}
                   </a>
                 </li>
               ))}
@@ -188,36 +195,63 @@ export function Footer() {
           </div>
         </div>
 
-        {/* Iranian trust badges + license */}
+        {/* مجوزها و احراز هویت — صادقانه و طبق قوانین ایران */}
         <div className="mt-12 grid gap-4 border-t border-white/10 pt-8 md:grid-cols-3">
-          <EnamadBadge />
-          <SamandehiBadge />
-          <div className="flex items-center gap-3 rounded-2xl border border-white/10 bg-white/5 px-4 py-3">
-            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-white text-teal-800 shadow">
-              <Stethoscope className="h-6 w-6" />
-            </span>
-            <span className="flex flex-col leading-tight">
-              <span className="text-[11px] font-extrabold text-white">پروانه مطب</span>
-              <span className="text-[10px] leading-4 text-teal-300/80">
-                دارای پروانه رسمی — سازمان نظام پزشکی
-              </span>
-            </span>
-          </div>
+          <LicenseCard
+            icon={Stethoscope}
+            title="پروانه مطب — سازمان نظام پزشکی"
+            line={
+              CLINIC.licenses.medicalCouncilNo
+                ? `شماره پروانه: ${CLINIC.licenses.medicalCouncilNo}`
+                : "فعالیت تحت نظارت سازمان نظام پزشکی؛ شماره پروانه از پذیرش قابل استعلام است"
+            }
+            tone="text-teal-800"
+          />
+          <LicenseCard
+            icon={ShieldCheck}
+            title="نماد اعتماد الکترونیکی (اینماد)"
+            line={
+              CLINIC.licenses.enamadUrl
+                ? "استعلام رسمی — کلیک کنید"
+                : "سایت بدون درگاه پرداخت است؛ پس از اخذ اینماد، استعلام رسمی همین‌جا فعال می‌شود"
+            }
+            href={CLINIC.licenses.enamadUrl || undefined}
+            tone="text-teal-700"
+          />
+          <LicenseCard
+            icon={ShieldCheck}
+            title="نشان ساماندهی رسانه‌های دیجیتال"
+            line={
+              CLINIC.licenses.samandehiUrl
+                ? "استعلام رسمی — کلیک کنید"
+                : "پس از ثبت ساماندهی، لینک استعلام رسمی همین‌جا قرار می‌گیرد"
+            }
+            href={CLINIC.licenses.samandehiUrl || undefined}
+            tone="text-amber-600"
+          />
         </div>
       </div>
 
       <div className="border-t border-white/10">
-        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-2 px-4 py-5 text-center text-xs text-teal-300/70 md:flex-row md:px-6">
-          <p>© ۱۴۰۵ دندانپزشکی دکتر مینا مازندرانی — تمامی حقوق محفوظ است.</p>
-          <p>این سایت صرفاً جهت اطلاع‌رسانی است و جایگزین معاینه حضوری نیست.</p>
-          <a
-            href="#admin"
-            className="inline-flex items-center gap-1.5 rounded-lg px-2 py-1 transition-colors hover:text-white"
-            aria-label="ورود منشی به پنل مدیریت نوبت‌ها"
-          >
-            <ClipboardList className="h-3.5 w-3.5" />
-            پنل منشی
-          </a>
+        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-3 px-4 py-5 text-center text-xs text-teal-300/70 md:flex-row md:px-6">
+          <p>© {jalaliYear} دندانپزشکی دکتر مینا مازندرانی — تمامی حقوق محفوظ است.</p>
+          <p className="hidden lg:block">این سایت صرفاً جهت اطلاع‌رسانی است و جایگزین معاینه حضوری نیست.</p>
+          <div className="flex items-center gap-4">
+            <a href="/privacy" className="transition-colors hover:text-white">
+              حریم خصوصی
+            </a>
+            <a href="/terms" className="transition-colors hover:text-white">
+              قوانین استفاده
+            </a>
+            <a
+              href="#admin"
+              className="inline-flex items-center gap-1.5 rounded-lg px-2 py-1 transition-colors hover:text-white"
+              aria-label="ورود منشی به پنل مدیریت نوبت‌ها"
+            >
+              <ClipboardList className="h-3.5 w-3.5" />
+              پنل منشی
+            </a>
+          </div>
         </div>
       </div>
     </footer>

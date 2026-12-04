@@ -83,6 +83,12 @@ export const metadata: Metadata = {
     images: [OG_IMAGE],
   },
   manifest: "/manifest.webmanifest",
+  /** نصب اپ‌مانند روی iOS — استاندارد PWA کامل */
+  appleWebApp: {
+    capable: true,
+    statusBarStyle: "default",
+    title: CLINIC.name,
+  },
   icons: {
     icon: [
       { url: "/icon.svg", type: "image/svg+xml", sizes: "any" },

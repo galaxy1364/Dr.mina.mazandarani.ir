@@ -5,6 +5,7 @@ import {
   type ServiceCartoonKey,
   SERVICE_CARTOONS,
 } from "./service-cartoons";
+import { SERVICE_SLUGS } from "@/lib/service-pages";
 
 const services: {
   key: ServiceCartoonKey;
@@ -124,6 +125,26 @@ export function Services() {
                         />
                       </svg>
                     </BookingLink>
+                    <a
+                      href={`/services/${SERVICE_SLUGS[service.title]}`}
+                      className="mt-2 inline-flex w-fit items-center gap-1.5 text-[13px] font-bold text-muted-foreground transition-all hover:gap-2.5 hover:text-primary"
+                    >
+                      راهنمای کامل این خدمت
+                      <svg
+                        className="h-3.5 w-3.5"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2.5"
+                        aria-hidden="true"
+                      >
+                        <path
+                          d="M19 12H5m7-7-7 7 7 7"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                        />
+                      </svg>
+                    </a>
                   </div>
                 </article>
               </Reveal>

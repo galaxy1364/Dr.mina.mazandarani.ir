@@ -35,6 +35,18 @@ export const CLINIC = {
   region: "تهران",
   regionCode: "IR-07",
   priceRange: "$$",
+  /**
+   * اسلات مجوزهای قانونی ایران — به‌محض ارائهٔ اطلاعات واقعی از پذیرش،
+   * مقدار خالی را پر کنید تا در فوتر فعال شود:
+   *  - medicalCouncilNo: شماره پروانهٔ نظام پزشکی دکتر مازندرانی
+   *  - enamadUrl: لینک رسمی استعلام اینماد (مثل https://trustseal.enamad.ir/?id=…)
+   *  - samandehiUrl: لینک استعلام نشان ساماندهی
+   */
+  licenses: {
+    medicalCouncilNo: "",
+    enamadUrl: "",
+    samandehiUrl: "",
+  },
   /** Real coordinates from the verified Google Maps plus code (8H7HP6XX+G5J),
    *  confirmed by reverse geocoding: Yas 1st St, Chitgar Phase 1, District 22 */
   geo: { lat: 35.748753, lng: 51.247875 },

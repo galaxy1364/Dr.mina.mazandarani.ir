@@ -19,7 +19,12 @@ const navLinks = [
   { href: "#contact", label: "تماس" },
 ];
 
-export function Header() {
+/**
+ * basePath: در صفحهٔ اصلی رشتهٔ خالی؛ در صفحات داخلی مثل /services/* مقدار «/»
+ * تا لینک‌های لنگر (#home و…) به «/#home» تبدیل شوند و کاربر به صفحهٔ اصلی برگردد.
+ */
+export function Header({ basePath = "" }: { basePath?: string }) {
+  const href = (anchor: string) => `${basePath}${anchor}`;
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
 
@@ -73,7 +78,7 @@ export function Header() {
         )}
       >
         <div className="mx-auto flex h-[72px] max-w-7xl items-center justify-between px-4 md:px-6">
-          <Link href="#home" className="flex items-center gap-3" aria-label="کلینیک دکتر مینا مازندرانی">
+          <Link href={href("#home")} className="flex items-center gap-3" aria-label="کلینیک دکتر مینا مازندرانی">
             <Logo3D className="h-12 w-12 drop-shadow-md" title="لوگوی متحرک کلینیک دندانپزشکی دکتر مینا مازندرانی" />
             <span className="flex flex-col leading-tight">
               <span className="text-[15px] font-extrabold text-foreground">
@@ -89,7 +94,7 @@ export function Header() {
             {navLinks.map((link) => (
               <a
                 key={link.href}
-                href={link.href}
+                href={href(link.href)}
                 className="rounded-full px-3 py-2 text-[14px] font-medium text-foreground/80 transition-colors hover:bg-secondary hover:text-primary"
               >
                 {link.label}
@@ -99,7 +104,7 @@ export function Header() {
 
           <div className="flex items-center gap-3">
             <a
-              href="#booking"
+              href={href("#booking")}
               className="hidden items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-bold text-primary-foreground shadow-lg shadow-teal-600/25 transition-all hover:-translate-y-0.5 hover:bg-teal-700 sm:inline-flex"
             >
               <CalendarCheck className="h-4 w-4" />
@@ -144,7 +149,7 @@ export function Header() {
               {navLinks.map((link) => (
                 <a
                   key={link.href}
-                  href={link.href}
+                  href={href(link.href)}
                   onClick={() => setMenuOpen(false)}
                   className="rounded-xl px-4 py-3 text-[15px] font-medium text-foreground transition-colors hover:bg-secondary hover:text-primary"
                 >
@@ -154,7 +159,7 @@ export function Header() {
             </nav>
             <div className="border-t border-border p-4">
               <a
-                href="#booking"
+                href={href("#booking")}
                 onClick={() => setMenuOpen(false)}
                 className="flex w-full items-center justify-center gap-2 rounded-xl bg-primary px-5 py-3 text-sm font-bold text-primary-foreground"
               >

@@ -1,8 +1,13 @@
+# robots.txt — دندانپزشکی دکتر مینا مازندرانی
+# راهنمای کامل ربات‌ها برای سئوی محلی و جئو (GEO)
+
 User-agent: Googlebot
 Allow: /
+Disallow: /api/
 
 User-agent: Bingbot
 Allow: /
+Disallow: /api/
 
 User-agent: Twitterbot
 Allow: /
@@ -13,6 +18,42 @@ Allow: /
 User-agent: *
 Allow: /
 Disallow: /api/
+
+# ---- ربات‌های دستیارهای هوشمند (GEO) ----
+# اجازهٔ کامل ایندکس برای اینکه ChatGPT، Claude، Perplexity و Gemini
+# اطلاعات درست کلینیک را در پاسخ‌هایشان نقل کنند
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-Web
+Allow: /
+
+User-agent: anthropic-ai
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+# خلاصهٔ ساخت‌یافتهٔ کلینیک برای مدل‌های زبانی
+# https://drmina-dental.ir/llms.txt
 
 # Local SEO
 Sitemap: https://drmina-dental.ir/sitemap.xml
