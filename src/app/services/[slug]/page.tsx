@@ -214,7 +214,7 @@ export default async function ServicePage({
                     className="inline-flex items-center justify-center gap-2 rounded-full border border-white/40 px-7 py-3 text-sm font-extrabold text-white transition-all hover:-translate-y-0.5 hover:bg-white/10"
                   >
                     <Phone className="h-4 w-4" />
-                    {CLINIC.phoneFa}
+                    <bdi dir="ltr">{CLINIC.phoneDisplay}</bdi>
                   </a>
                 </div>
               </div>

@@ -101,7 +101,7 @@ export function VideoShowcase() {
               href="tel:+989105306142"
               className="inline-flex items-center gap-2 rounded-full border border-teal-200 bg-white px-7 py-3.5 text-sm font-extrabold text-teal-700 shadow-sm transition hover:border-teal-300 hover:bg-teal-50"
             >
-              مشاوره تلفنی <bdi dir="ltr">۰۹۱۰ ۵۳۰ ۶۱۴۲</bdi>
+              مشاوره تلفنی <bdi dir="ltr">09105306142</bdi>
             </a>
           </div>
         </Reveal>

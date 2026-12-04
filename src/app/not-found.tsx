@@ -38,7 +38,7 @@ export default function NotFound() {
           href="tel:+989105306142"
           className="rounded-2xl border border-teal-200 bg-white px-7 py-3.5 text-sm font-extrabold text-teal-800 transition-all hover:-translate-y-0.5 hover:border-primary hover:text-primary"
         >
-          تماس با کلینیک: <bdi dir="ltr">۰۹۱۰ ۵۳۰ ۶۱۴۲</bdi>
+          تماس با کلینیک: <bdi dir="ltr">09105306142</bdi>
         </a>
       </div>
     </main>

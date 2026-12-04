@@ -64,7 +64,7 @@ export function Header({ basePath = "" }: { basePath?: string }) {
               className="flex items-center gap-1.5 transition-colors hover:text-teal-300"
             >
               <Phone className="h-3.5 w-3.5" />
-              <span dir="ltr">۰۹۱۰ ۵۳۰ ۶۱۴۲</span>
+              <span dir="ltr">09105306142</span>
             </a>
             <span className="flex items-center gap-1.5 text-teal-200">
               <Clock className="h-3.5 w-3.5" />

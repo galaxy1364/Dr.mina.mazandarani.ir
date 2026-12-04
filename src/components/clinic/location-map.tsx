@@ -111,7 +111,7 @@ export function LocationMap() {
           `<div dir="rtl" style="font-family:Vazirmatn,sans-serif;text-align:right;">
             <b style="color:#0f766e;">${CLINIC.name}</b><br/>
             <span style="font-size:12px;color:#555;">${CLINIC.address}</span><br/>
-            <a href="tel:${CLINIC.phone}" style="font-size:12px;color:#0d9488;">${CLINIC.phoneFa}</a>
+            <a href="tel:${CLINIC.phone}" style="font-size:12px;color:#0d9488;"><bdi dir="ltr">${CLINIC.phoneDisplay}</bdi></a>
           </div>`
         )
         .openPopup();
@@ -372,7 +372,7 @@ export function LocationMap() {
             </p>
             <a href={`tel:${CLINIC.phone}`} className="mt-0.5 flex items-center gap-1.5 text-[11px] font-bold text-primary" dir="ltr">
               <Phone className="h-3 w-3" />
-              {CLINIC.phoneFa}
+              {CLINIC.phoneDisplay}
             </a>
           </div>
         )}

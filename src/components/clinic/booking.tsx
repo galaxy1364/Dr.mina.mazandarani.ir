@@ -708,7 +708,7 @@ export function Booking() {
                     <span>
                       <span className="block text-xs text-muted-foreground">تلفن پذیرش و اورژانس</span>
                       <span className="block text-sm font-extrabold text-foreground" dir="ltr">
-                        ۰۹۱۰ ۵۳۰ ۶۱۴۲
+                        09105306142
                       </span>
                     </span>
                   </a>
