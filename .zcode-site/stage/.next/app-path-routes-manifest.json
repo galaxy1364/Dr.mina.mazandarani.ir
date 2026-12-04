@@ -1,0 +1,16 @@
+{
+  "/_global-error/page": "/_global-error",
+  "/_not-found/page": "/_not-found",
+  "/api/admin/appointments/route": "/api/admin/appointments",
+  "/api/appointments/route": "/api/appointments",
+  "/api/appointments/track/route": "/api/appointments/track",
+  "/api/availability/route": "/api/availability",
+  "/api/promo/route": "/api/promo",
+  "/api/push/broadcast/route": "/api/push/broadcast",
+  "/api/push/subscribe/route": "/api/push/subscribe",
+  "/icon.svg/route": "/icon.svg",
+  "/page": "/",
+  "/privacy/page": "/privacy",
+  "/services/[slug]/page": "/services/[slug]",
+  "/terms/page": "/terms"
+}

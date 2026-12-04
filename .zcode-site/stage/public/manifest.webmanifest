@@ -1,0 +1,46 @@
+{
+  "name": "دندانپزشکی دکتر مینا مازندرانی",
+  "short_name": "دکتر مینا مازندرانی",
+  "description": "دندانپزشکی تخصصی و زیبایی لبخند در شهرک چیتگر، منطقه ۲۲ تهران (سابقاً دندانپزشکی تخصصی صدف) — رزرو نوبت آنلاین با تخفیف نصب تا ۱۵٪، پیگیری وضعیت نوبت و اعلان تخفیف‌ها.",
+  "lang": "fa",
+  "dir": "rtl",
+  "id": "/",
+  "start_url": "/?source=pwa",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "portrait",
+  "background_color": "#ffffff",
+  "theme_color": "#0d9488",
+  "categories": ["health", "medical", "lifestyle"],
+  "icons": [
+    { "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    {
+      "name": "رزرو نوبت آنلاین",
+      "short_name": "رزرو نوبت",
+      "description": "رزرو سریع نوبت دندانپزشکی با ظرفیت زنده",
+      "url": "/#booking",
+      "icons": [{ "src": "/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "تماس با کلینیک",
+      "short_name": "تماس",
+      "description": "تماس مستقیم با پذیرش کلینیک",
+      "url": "/#contact",
+      "icons": [{ "src": "/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "لوکیشن روی نقشه",
+      "short_name": "نقشه",
+      "description": "مسیر رسیدن به کلینیک در شهرک چیتگر فاز ۱",
+      "url": "/#map",
+      "icons": [{ "src": "/icon-192.png", "sizes": "192x192" }]
+    }
+  ]
+}
