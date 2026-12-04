@@ -37,6 +37,12 @@ chk("html lang=fa", h.includes('lang="fa"'));
 chk("title دکتر مینا", h.includes("دکتر مینا مازندرانی"));
 chk("jsonld Dentist", h.includes('"@type":"Dentist"'));
 chk("jsonld FAQPage", h.includes("FAQPage"));
+chk("jsonld VideoObject (سئوی ویدیو)", h.includes('"@type":"VideoObject"') && h.includes("videos/clinic-intro.mp4"));
+chk("jsonld WebPage + speakable (جئو صوتی)", h.includes('"@type":"WebPage"') && h.includes("SpeakableSpecification"));
+chk("jsonld OfferCatalog + knowsAbout (جئو سازمانی)", h.includes("OfferCatalog") && h.includes("knowsAbout"));
+chk("hreflang fa-IR", /hreflang="fa-IR"/i.test(h));
+chk("og:video در متا", h.includes('property="og:video"') || h.includes('og:video'));
+chk("بخش ویدیو روی صفحه", h.includes('id="clinic-video"') && h.includes("تور مجازی"));
 chk(
   "aggregateRating واقعی (۴.۶/۳۷) مطابق صفحه",
   h.includes('"ratingValue":4.6') && h.includes('"reviewCount":37')
@@ -62,6 +68,7 @@ for (const p of [
   "/manifest.webmanifest", "/sw.js", "/logo.svg", "/icon-192.png", "/icon-512.png",
   "/apple-touch-icon.png", "/icon-maskable-512.png", "/images/ba-1-before.webp",
   "/images/insta-1.webp", "/images/hero-doctor.webp", "/robots.txt", "/sitemap.xml",
+  "/videos/clinic-intro.mp4", "/videos/clinic-intro-poster.webp",
 ]) {
   const r = await fetch(B + p);
   chk("GET " + p, r.status === 200);
@@ -80,6 +87,7 @@ const sm = (await get("/sitemap.xml")).t;
 const tehranToday = new Date(Date.now() + 3.5 * 3600 * 1000).toISOString().slice(0, 10);
 chk("sitemap lastmod امروز", sm.includes(tehranToday), tehranToday);
 chk("sitemap شامل صفحات خدمات", sm.includes("/services/implant") && sm.includes("/services/orthodontics"));
+chk("sitemap: پسوند ویدیو", sm.includes("schemas/sitemap-video/1.1") && sm.includes("video:content_loc"));
 
 // 2-د) صفحات خدمت (سئو چندصفحه‌ای) + صفحات حقوقی + GEO
 const svc = await get("/services/implant");
@@ -96,9 +104,13 @@ const tm = await get("/terms");
 chk("صفحهٔ قوانین استفاده", tm.r.status === 200 && tm.t.includes("شرایط استفاده"));
 const ll = await get("/llms.txt");
 chk("llms.txt جئو (GEO)", ll.r.status === 200 && ll.t.includes("۰۹۱۰ ۵۳۰ ۶۱۴۲"));
+chk("llms.txt → ارجاع به نسخهٔ کامل", ll.t.includes("llms-full.txt"));
+const llf = await get("/llms-full.txt");
+chk("llms-full.txt سند کامل سازمانی", llf.r.status === 200 && llf.t.includes("قیمت‌های شفاف") && llf.t.includes("۱۴۰۵"));
 const rb = (await get("/robots.txt")).t;
 chk("robots: مسدودسازی API برای Googlebot", rb.includes("Googlebot") && rb.includes("Disallow: /api/"));
 chk("robots: مجوز ربات‌های هوش مصنوعی", rb.includes("GPTBot") && rb.includes("PerplexityBot") && rb.includes("ClaudeBot"));
+chk("robots: ربات‌های جئو سازمانی", rb.includes("MistralAI-User") && rb.includes("YouBot") && rb.includes("Amazonbot") && rb.includes("Meta-ExternalAgent"));
 chk("فوتر: بدون نشان جعلی اینماد/ساماندهی", !h.includes("trustseal.enamad.ir") && !h.includes("samandehi.ir"));
 chk("فوتر: لینک صفحات حقوقی", h.includes('href="/privacy"') && h.includes('href="/terms"'));
 chk("فوتر: سال شمسی دینامیک", h.includes("۱۴۰۵") && h.includes("تمامی حقوق محفوظ"));

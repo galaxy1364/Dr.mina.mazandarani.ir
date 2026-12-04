@@ -1,0 +1,7 @@
+[0:v]format=yuv420p,vignette=angle=PI/4.5[v0];
+[1:v]scale=130:360,gblur=sigma=12,scale=260:720:flags=bilinear,format=yuva420p[sw];
+[v0][sw]overlay=x='-260+mod(t*240\,1800)':y=0:shortest=1[s1];
+[s1]drawtext=fontfile=/tmp/Vazirmatn-Bold.ttf:text='کلینیک دندانپزشکی دکتر مینا مازندرانی':fontcolor=white:fontsize=56:shadowcolor=black@0.4:shadowx=0:shadowy=8:x=(w-text_w)/2:y=h/2-96:alpha='if(lt(t\,0.9)\,t/0.9\,if(lt(t\,14.4)\,1\,(16-t)/1.6))'[t1];
+[t1]drawtext=fontfile=/tmp/Vazirmatn-Bold.ttf:text='لبخند زیبا ، اعتماد به نفس بیشتر':fontcolor=0xf0fdfa:fontsize=34:shadowcolor=black@0.3:shadowx=0:shadowy=4:x=(w-text_w)/2:y=h/2+2:alpha='if(lt(t\,1.3)\,(t-0.5)/0.8\,if(lt(t\,14.4)\,1\,(16-t)/1.6))'[t2];
+[t2]drawtext=fontfile=/tmp/Vazirmatn-Bold.ttf:text='ویدیوی معرفی کلینیک — نسخهٔ پیش‌نمایش':fontcolor=0xfde68a:fontsize=21:shadowcolor=black@0.3:shadowx=0:shadowy=3:x=(w-text_w)/2:y=h/2+58:alpha='if(lt(t\,1.7)\,(t-0.9)/0.8\,if(lt(t\,14.4)\,1\,(16-t)/1.6))'[t3];
+[t3]drawtext=fontfile=/tmp/Vazirmatn-Bold.ttf:text='رزرو نوبت آنلاین | ۰۹۱۰ ۵۳۰ ۶۱۴۲':fontcolor=white:fontsize=24:shadowcolor=black@0.35:shadowx=0:shadowy=3:x=(w-text_w)/2:y=h-78:alpha='if(lt(t\,2.1)\,(t-1.3)/0.8\,if(lt(t\,14.4)\,1\,(16-t)/1.6))'[out]

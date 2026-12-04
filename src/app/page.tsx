@@ -4,6 +4,7 @@ import { TrustBar } from "@/components/clinic/trust-bar";
 import { Services } from "@/components/clinic/services";
 import { About } from "@/components/clinic/about";
 import { Gallery } from "@/components/clinic/gallery";
+import { VideoShowcase } from "@/components/clinic/video-showcase";
 import { Testimonials } from "@/components/clinic/testimonials";
 import { Pricing } from "@/components/clinic/pricing";
 import { Education } from "@/components/clinic/education";
@@ -29,6 +30,7 @@ export default function Home() {
           <Services />
           <About />
           <Gallery />
+          <VideoShowcase />
           <Testimonials />
           <Pricing />
           <Education />

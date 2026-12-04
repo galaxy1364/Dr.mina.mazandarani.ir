@@ -6,6 +6,7 @@ import {
   CLINIC,
   OPENING_HOURS_SPEC,
   SERVICE_LIST,
+  VIDEOS,
   faqs,
 } from "@/lib/clinic";
 
@@ -42,11 +43,20 @@ export const metadata: Metadata = {
     "طراحی لبخند",
     "بلیچینگ دندان",
     "رزرو نوبت دندانپزشکی آنلاین",
+    "بهترین دندانپزشک چیتگر",
+    "دندانپزشک نزدیک من",
+    "ویدیوی معرفی کلینیک دندانپزشکی",
+    "تور مجازی کلینیک دندانپزشکی",
+    "رزرو اینترنتی نوبت دندانپزشکی",
   ],
   authors: [{ name: CLINIC.name }],
   creator: CLINIC.name,
   publisher: CLINIC.name,
-  alternates: { canonical: "/" },
+  alternates: {
+    canonical: "/",
+    /** hreflang — سایت تک‌زبانهٔ فارسی؛ سیگنال بین‌المللی برای ربات‌های چندمنطقه‌ای */
+    languages: { "fa-IR": SITE },
+  },
   robots: {
     index: true,
     follow: true,
@@ -66,12 +76,27 @@ export const metadata: Metadata = {
     locale: "fa_IR",
     url: "/",
     siteName: CLINIC.name,
+    /** ویدیوی معرفی — در تلگرام/واتس‌اپ/فیسبوک با پلیر رندر می‌شود */
+    videos: [
+      {
+        url: `${SITE}${VIDEOS[0].src}`,
+        width: 1280,
+        height: 720,
+        type: "video/mp4",
+      },
+    ],
     images: [
       {
         url: OG_IMAGE,
         width: 1200,
         height: 630,
         alt: "کلینیک تخصصی دندانپزشکی دکتر مینا مازندرانی",
+      },
+      {
+        url: `${SITE}${VIDEOS[0].poster}`,
+        width: 1280,
+        height: 720,
+        alt: VIDEOS[0].title,
       },
     ],
   },
@@ -132,13 +157,28 @@ function dentistSchema() {
     url: SITE,
     telephone: CLINIC.phone,
     email: CLINIC.email,
-    image: `${SITE}/images/clinic-interior.webp`,
+    image: [
+      `${SITE}/images/clinic-interior.webp`,
+      `${SITE}/images/clinic-reception.webp`,
+      `${SITE}/images/hero-doctor.webp`,
+      `${SITE}${VIDEOS[0].poster}`,
+    ],
     logo: `${SITE}/logo.svg`,
+    slogan: CLINIC.tagline,
     priceRange: CLINIC.priceRange,
     currenciesAccepted: "IRR",
     paymentAccepted: "Cash, Credit Card",
     medicalSpecialty: "Dentistry",
     isAcceptingNewPatients: true,
+    /** GEO — شفافیت موجودیت برای مدل‌های زبانی: حوزه‌های دانش کلینیک */
+    knowsAbout: [
+      ...SERVICE_LIST,
+      "طراحی لبخند دیجیتال",
+      "دندانپزشکی بدون درد",
+      "اقساط درمان دندانپزشکی",
+      "دندانپزشکی کودکان",
+      "هزینه ایمپلنت دندان در تهران",
+    ],
     /** امتیاز واقعی گوگل‌مپ — همان اعداد نمایش‌داده‌شده در صفحه (منبع: CLINIC.reviews) */
     aggregateRating: {
       "@type": "AggregateRating",
@@ -163,6 +203,25 @@ function dentistSchema() {
     },
     hasMap: CLINIC.mapsPlaceUrl,
     openingHoursSpecification: OPENING_HOURS_SPEC,
+    /** کانال‌های تماس رسمی — برای پاسخ دقیق دستیارهای هوشمند */
+    contactPoint: [
+      {
+        "@type": "ContactPoint",
+        telephone: CLINIC.phone,
+        contactType: "reservations",
+        areaServed: "IR",
+        availableLanguage: ["fa"],
+      },
+    ],
+    /** کاتالوگ خدمات با ساختار Offer — سیگنال قوی سئو برای «خدمات + محله» */
+    hasOfferCatalog: {
+      "@type": "OfferCatalog",
+      name: "خدمات دندانپزشکی کلینیک",
+      itemListElement: SERVICE_LIST.map((s) => ({
+        "@type": "Offer",
+        itemOffered: { "@type": "MedicalProcedure", name: s },
+      })),
+    },
     availableService: SERVICE_LIST.map((s) => ({
       "@type": "MedicalProcedure",
       name: s,
@@ -249,7 +308,76 @@ function websiteSchema() {
   ];
 }
 
-const allJsonLd = [dentistSchema(), faqSchema(), ...websiteSchema()];
+/** VideoObject schema — ویدیوی معرفی کلینیک (سئوی ویدیو + رندر در SERP) */
+function videoSchema() {
+  const v = VIDEOS[0];
+  return {
+    "@context": "https://schema.org",
+    "@type": "VideoObject",
+    "@id": `${SITE}/#video-intro`,
+    name: v.title,
+    description: v.description,
+    thumbnailUrl: [`${SITE}${v.poster}`],
+    uploadDate: `${v.uploadDate}T09:00:00+03:30`,
+    contentUrl: `${SITE}${v.src}`,
+    embedUrl: `${SITE}/#video`,
+    duration: v.durationISO,
+    inLanguage: "fa-IR",
+    isFamilyFriendly: true,
+    publisher: { "@id": `${SITE}/#dentist` },
+    potentialAction: {
+      "@type": "WatchAction",
+      target: `${SITE}/#video`,
+    },
+  };
+}
+
+/** WebPage schema — speakable برای دستیارهای صوتی + اتصال گراف دانش */
+function webpageSchema() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "@id": `${SITE}/#webpage`,
+    url: SITE,
+    name: "دندانپزشکی دکتر مینا مازندرانی | لبخند زیبا، اعتماد به نفس بیشتر",
+    inLanguage: "fa-IR",
+    isPartOf: { "@id": `${SITE}/#website` },
+    about: { "@id": `${SITE}/#dentist` },
+    primaryImageOfPage: `${SITE}/images/hero-doctor.webp`,
+    dateModified: "2026-12-04",
+    /** بخش‌های خوانا برای Google Assistant / جستجوی صوتی فارسی */
+    speakable: {
+      "@type": "SpeakableSpecification",
+      cssSelector: ["h1", "#faq", "#video", "main p"],
+    },
+    significantLink: SERVICE_LIST.map(
+      (s) => `${SITE}/services/${slugOfService(s)}`
+    ),
+  };
+}
+
+/** نگاشت نام خدمت به slug صفحات لندینگ — هم‌راستا با service-pages.ts */
+function slugOfService(name: string): string {
+  const map: Record<string, string> = {
+    "ایمپلنت دندان": "implant",
+    "ارتودنسی ثابت و متحرک": "orthodontics",
+    "لمینت و ونیر سرامیکی": "veneer",
+    "بلیچینگ و سفید کردن دندان": "bleaching",
+    "عصب‌کشی و درمان ریشه": "root-canal",
+    "دندانپزشکی کودکان": "kids",
+    "درمان بیماری‌های لثه": "gum",
+    "معاینه و پاکسازی تخصصی": "checkup",
+  };
+  return map[name] ?? "implant";
+}
+
+const allJsonLd = [
+  dentistSchema(),
+  faqSchema(),
+  videoSchema(),
+  webpageSchema(),
+  ...websiteSchema(),
+];
 
 export default function RootLayout({
   children,

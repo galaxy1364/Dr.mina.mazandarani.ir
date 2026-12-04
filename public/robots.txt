@@ -43,6 +43,24 @@ Allow: /
 User-agent: PerplexityBot
 Allow: /
 
+User-agent: Perplexity-User
+Allow: /
+
+User-agent: MistralAI-User
+Allow: /
+
+User-agent: YouBot
+Allow: /
+
+User-agent: Amazonbot
+Allow: /
+
+User-agent: Meta-ExternalAgent
+Allow: /
+
+User-agent: Diffbot
+Allow: /
+
 User-agent: Google-Extended
 Allow: /
 
@@ -54,6 +72,7 @@ Allow: /
 
 # خلاصهٔ ساخت‌یافتهٔ کلینیک برای مدل‌های زبانی
 # https://drmina-dental.ir/llms.txt
+# نسخهٔ کامل: https://drmina-dental.ir/llms-full.txt
 
 # Local SEO
 Sitemap: https://drmina-dental.ir/sitemap.xml

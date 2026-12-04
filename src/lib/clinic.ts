@@ -209,3 +209,30 @@ export const STATUS_LABELS: Record<string, { label: string; color: string }> = {
   cancelled: { label: "لغو شده", color: "red" },
   completed: { label: "انجام شده", color: "gray" },
 };
+
+/**
+ * ─── ویدیوهای کلینیک ───
+ * راهنمای جایگزینی با ویدیوی اصلی (وقتی صاحب کلینیک فایل نهایی را داد):
+ *   ۱) فایل mp4 جدید را با همین نام در public/videos/clinic-intro.mp4 بگذارید
+ *      (یا نام جدید + به‌روزرسانی src در همین‌جا).
+ *   ۲) پوستر را با ffmpeg بسازید: ffmpeg -ss 8 -i ویدیو.mp4 -frames:v 1
+ *      -c:v libwebp -quality 90 public/videos/clinic-intro-poster.webp
+ *   ۳) durationISO و uploadDate را مطابق ویدیوی واقعی به‌روز کنید.
+ * همان اطلاعات به‌صورت خودکار در VideoObject (JSON-LD)، OG video و
+ * بخش «ویدیوی معرفی» صفحهٔ اصلی استفاده می‌شود — همه‌جا هم‌گام می‌ماند.
+ */
+export const VIDEOS = [
+  {
+    id: "clinic-intro",
+    src: "/videos/clinic-intro.mp4",
+    poster: "/videos/clinic-intro-poster.webp",
+    title: "ویدیوی معرفی کلینیک دندانپزشکی دکتر مینا مازندرانی",
+    shortTitle: "تور مجازی کلینیک",
+    description:
+      "ویدیوی معرفی کلینیک دندانپزشکی دکتر مینا مازندرانی در شهرک چیتگر، منطقه ۲۲ تهران؛ محیط کلینیک، خدمات تخصصی (ایمپلنت، ارتودنسی، لمینت و زیبایی لبخند) و روش رزرو نوبت آنلاین با تلفن ۰۹۱۰ ۵۳۰ ۶۱۴۲.",
+    durationISO: "PT16S",
+    uploadDate: "2026-12-04",
+    isPreview: true,
+  },
+] as const;
+
