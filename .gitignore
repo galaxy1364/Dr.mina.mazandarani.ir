@@ -67,3 +67,7 @@ server.log
 .zcode-site/
 /upload/
 scripts/report/
+
+# ابزارهای کاری موقت محلی
+.work/
+download/
