@@ -63,4 +63,4 @@ server.log
 /examples/
 /tests/
 /download/
-/Caddyfile
+/Caddyfile.zcode-site/
