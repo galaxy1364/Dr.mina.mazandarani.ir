@@ -11,8 +11,8 @@ import { cn } from "@/lib/utils";
 const categories = [
   { key: "all", label: "همه موارد" },
   { key: "ba", label: "قبل و بعد" },
+  { key: "doctor", label: "درمان توسط دکتر" },
   { key: "smile", label: "طراحی لبخند" },
-  { key: "treatment", label: "درمان تخصصی" },
   { key: "clinic", label: "محیط کلینیک" },
   { key: "instagram", label: "اینستاگرام" },
 ] as const;
@@ -52,19 +52,26 @@ const baPairs: BaPair[] = [
   },
 ];
 
-const instagramPosts = [
-  { src: "/images/insta-1.webp", caption: "پذیرش مدرن کلینیک؛ جایی که لبخندها شروع می‌شوند", likes: 1240 },
-  { src: "/images/insta-2.webp", caption: "اولین تجربهٔ دندانپزشکیِ بی‌ترس برای کوچولوی گلم", likes: 987 },
-  { src: "/images/insta-3.webp", caption: "نتیجهٔ نهایی طراحی لبخند؛ اعتماد به نفس همیشه برمی‌گردد", likes: 1563 },
-];
-
+/** عکس‌های واقعی‌گرایانهٔ خودِ دکتر مازندرانی در حال درمان (هم‌چهر با تصویر رسمی ایشان) */
 const galleryItems: { src: string; alt: string; caption: string; category: Exclude<CategoryKey, "all" | "ba" | "instagram"> }[] = [
+  { src: "/images/dr-chairside.webp", alt: "دکتر مینا مازندرانی در حال معاینه و درمان بیمار روی صندلی دندانپزشکی", caption: "معاینه و درمان توسط دکتر مازندرانی", category: "doctor" },
+  { src: "/images/dr-cleaning.webp", alt: "جرم‌گیری و پاکسازی تخصصی دندان توسط دکتر مینا مازندرانی", caption: "جرم‌گیری و پاکسازی تخصصی با دستان دکتر مازندرانی", category: "doctor" },
+  { src: "/images/dr-whitening.webp", alt: "انجام بلیچینگ لیزری توسط دکتر مینا مازندرانی", caption: "بلیچینگ لیزری زیر نظر مستقیم دکتر", category: "doctor" },
+  { src: "/images/dr-ortho.webp", alt: "دکتر مینا مازندرانی در حال آموزش طرح درمان ارتودنسی به بیمار", caption: "آموزش طرح ارتودنسی با مدل واقعی", category: "doctor" },
+  { src: "/images/dr-kids.webp", alt: "دندانپزشکی کودکان با نگاه مهربان دکتر مینا مازندرانی", caption: "دندانپزشکی کودکان، بی‌ترس و شاد", category: "doctor" },
+  { src: "/images/dr-xray.webp", alt: "مشاورهٔ دکتر مینا مازندرانی روی تصویر رادیوگرافی پانورامیک", caption: "مشاوره با تصویر رادیوگرافی شما", category: "doctor" },
+  { src: "/images/doctor-consult.webp", alt: "دکتر مینا مازندرانی در حال مشاوره به بیمار کنار مانیتور رادیوگرافی", caption: "مشاورهٔ صمیمانه قبل از درمان", category: "doctor" },
   { src: "/images/smile-1.webp", alt: "نمونه طراحی لبخند خانم جوان", caption: "لمینت سرامیک ۸ واحدی", category: "smile" },
   { src: "/images/smile-2.webp", alt: "نمونه لبخند خانم جوان پس از بلیچینگ", caption: "بلیچینگ لیزری + کامپوزیت", category: "smile" },
   { src: "/images/smile-3.webp", alt: "نمونه لبخند خانم میانسال پس از درمان", caption: "ترمیم و روکش تمام‌سرامیک", category: "smile" },
-  { src: "/images/treatment.webp", alt: "درمان تخصصی دندان در کلینیک", caption: "درمان بدون درد با تکنولوژی روز", category: "treatment" },
   { src: "/images/clinic-interior.webp", alt: "اتاق درمان مدرن کلینیک", caption: "اتاق درمان مجهز به تجهیزات دیجیتال", category: "clinic" },
   { src: "/images/clinic-reception.webp", alt: "پذیرش و فضای انتظار کلینیک", caption: "فضای پذیرش و انتظار آرامش‌بخش", category: "clinic" },
+];
+
+const instagramPosts = [
+  { src: "/images/dr-chairside.webp", caption: "درمان امروز کلینیک؛ دکتر مازندرانی سرِ کار است", likes: 1240 },
+  { src: "/images/dr-kids.webp", caption: "اولین تجربهٔ دندانپزشکیِ بی‌ترس برای کوچولوی گلم", likes: 987 },
+  { src: "/images/dr-portrait-2.webp", caption: "دکتر مینا مازندرانی؛ لبخند شما، افتخار ما", likes: 1563 },
 ];
 
 function BeforeAfterSlider({ pair }: { pair: BaPair }) {
@@ -179,10 +186,10 @@ export function Gallery() {
     <section id="gallery" className="py-20 md:py-28">
       <div className="mx-auto max-w-7xl px-4 md:px-6">
         <SectionHeading
-          eyebrow="نمونه کارها"
-          title="نتیجه واقعی درمان‌ها را"
-          highlight="خودتان ببینید"
-          description="گوشه‌ای از لبخندهایی که در کلینیک ما متولد شده‌اند. دستگیرهٔ وسط تصویر را بکشید و تفاوت قبل و بعد را زنده مقایسه کنید."
+          eyebrow="گالری درمان"
+          title="خودِ دکتر مازندرانی"
+          highlight="در حال درمان"
+          description="تصاویر واقعی‌گرایانهٔ لحظه‌های درمان توسط دکتر مینا مازندرانی و نمونهٔ لبخندهای خلق‌شده در این کلینیک؛ دستگیرهٔ وسط تصویر را بکشید و تفاوت قبل و بعد را زنده مقایسه کنید."
         />
 
         {/* قبل/بعد واقعی با تب‌های انتخاب نمونه */}
@@ -305,7 +312,7 @@ export function Gallery() {
                   <figcaption className="absolute inset-x-4 bottom-4 flex items-center justify-between text-white">
                     <span className="text-sm font-extrabold">{item.caption}</span>
                     <span className="rounded-full bg-white/20 px-3 py-1 text-[11px] font-bold backdrop-blur">
-                      {item.category === "smile" ? "طراحی لبخند" : item.category === "treatment" ? "درمان تخصصی" : "محیط کلینیک"}
+                      {item.category === "doctor" ? "درمان توسط دکتر" : item.category === "smile" ? "طراحی لبخند" : "محیط کلینیک"}
                     </span>
                   </figcaption>
                 </div>

@@ -1,12 +1,14 @@
+import type { ReactNode } from "react";
 import { Clock, Mail, MapPin, Navigation, Phone } from "lucide-react";
 import { SectionHeading } from "./section-heading";
 import { Reveal } from "./reveal";
 import { LocationMap } from "./location-map";
+import { PhoneNum, PHONE_TEL } from "./phone-number";
 import { routeLinks } from "@/lib/clinic";
 
 const links = routeLinks();
 
-const contactCards = [
+const contactCards: { icon: typeof MapPin; title: string; lines: ReactNode[]; action: { label: string; href: string } }[] = [
   {
     icon: MapPin,
     title: "آدرس مطب",
@@ -20,13 +22,20 @@ const contactCards = [
   {
     icon: Phone,
     title: "تلفن تماس",
-    lines: ["پذیرش و هماهنگی نوبت:", "۰۹۱۰ ۵۳۰ ۶۱۴۲"],
-    action: { label: "تماس فوری", href: "tel:+989105306142" },
+    lines: [
+      "پذیرش و هماهنگی نوبت:",
+      <PhoneNum key="tel" className="text-lg font-black text-teal-800" />,
+    ],
+    action: { label: "تماس فوری", href: PHONE_TEL },
   },
   {
     icon: Mail,
     title: "ایمیل و واتساپ",
-    lines: ["info@drmina-dental.ir", "واتساپ: ۰۹۱۰ ۵۳۰ ۶۱۴۲"],
+    lines: [
+      "info@drmina-dental.ir",
+      "واتساپ: ",
+      <PhoneNum key="wa" className="font-bold text-teal-800" />,
+    ],
     action: { label: "ارسال ایمیل", href: "mailto:info@drmina-dental.ir" },
   },
   {
@@ -51,14 +60,14 @@ export function Contact() {
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {contactCards.map((card, i) => (
             <Reveal key={card.title} delay={i * 0.07}>
-              <div className="flex h-full flex-col rounded-3xl border border-teal-100 bg-white p-6 shadow-sm transition-all hover:-translate-y-1.5 hover:shadow-xl hover:shadow-teal-900/10">
+              <div className="glass-card flex h-full flex-col rounded-3xl p-6 transition-all hover:-translate-y-1.5 hover:shadow-xl hover:shadow-teal-900/10">
                 <span className="mb-4 flex h-13 w-13 items-center justify-center rounded-2xl bg-secondary p-3 text-primary">
                   <card.icon className="h-7 w-7" />
                 </span>
                 <h3 className="text-base font-extrabold text-foreground">{card.title}</h3>
                 <div className="mt-3 flex-1 space-y-1">
-                  {card.lines.map((line) => (
-                    <p key={line} className="text-sm leading-7 text-muted-foreground">
+                  {card.lines.map((line, j) => (
+                    <p key={j} className="text-sm leading-7 text-muted-foreground">
                       {line}
                     </p>
                   ))}

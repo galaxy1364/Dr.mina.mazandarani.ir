@@ -27,7 +27,7 @@ export function About() {
           eyebrow="درباره دکتر"
           title="آشنایی با"
           highlight="دکتر مینا مازندرانی"
-          description="متخصص ترمیمی و زیبایی دندان با بیش از یک دهه تجربه در طراحی هزاران لبخند زیبا"
+          description="متخصص ترمیمی و زیبایی دندان با بیش از یک دهه تجربه؛ هر درمان در این کلینیک شخصاً توسط دکتر مازندرانی انجام و پایش می‌شود"
         />
 
         <div className="grid items-center gap-12 lg:grid-cols-2">
@@ -45,12 +45,15 @@ export function About() {
               </div>
               <div className="absolute -bottom-8 -start-3 hidden w-52 overflow-hidden rounded-3xl border-8 border-white shadow-xl sm:block md:-start-8">
                 <Image
-                  src="/images/clinic-interior.webp"
-                  alt="محیط کلینیک دندانپزشکی"
-                  width={640}
-                  height={480}
+                  src="/images/dr-chairside.webp"
+                  alt="دکتر مینا مازندرانی در حال درمان بیمار روی صندلی دندانپزشکی"
+                  width={1344}
+                  height={768}
                   className="h-auto w-full object-cover"
                 />
+                <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-teal-950/85 to-transparent px-3 pb-2 pt-6 text-[10px] font-black text-white">
+                  خودِ دکتر مازندرانی درمان می‌کند
+                </span>
               </div>
               <div className="absolute -top-6 -end-3 rounded-3xl bg-gradient-to-br from-teal-600 to-teal-800 px-6 py-4 text-center text-white shadow-xl shadow-teal-900/25 md:-end-6">
                 <p className="text-3xl font-black">۱۵+</p>

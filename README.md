@@ -112,3 +112,22 @@ pm2 start "bun run start" --name clinic-site
 git remote add origin https://github.com/<USERNAME>/<REPO>.git
 git push -u origin main
 ```
+
+## بازسازی کامل مخزن (assetهای باینری)
+مخزن سورس‌محور است؛ فایل‌های باینری (تصاویر، ویدیو، فونت، لفتلت) در گیت نگه‌داری نمی‌شوند تا مخزن سبز بماند. برای بازسازی کامل:
+
+```bash
+bash scripts/fetch-assets.sh   # دانلود همهٔ assetها از سایت زنده + CDN وزیرمتن
+bun install                    # بازسازی bun.lock
+cp .env.example .env           # و مقادیر را تنظیم کنید
+bunx prisma generate && bunx prisma db push
+bun run build && bun run start
+```
+
+## سیستم کد تخفیف قابل راستی‌آزمایی
+- صدور: `POST /api/promo` { phone } → کد `MINA-XXXX`
+- راستی‌آزمایی نصب: `POST /api/promo/verify` { code, kind:"install", standalone:true } — فقط از خود اپ نصب‌شده
+- راستی‌آزمایی اعلان: `POST /api/promo/verify` { code, kind:"push", endpoint } — endpoint باید در `PushSubscriber` ثبت باشد
+- پیگیری عمومی: `GET /api/promo?code=MINA-XXXX` → وضعیت + تایم‌لاین کامل
+- ثبت استفاده در پذیرش: `POST /api/promo/redeem` با هدر `x-admin-key`
+- UI پیگیری: بخش «پیگیری کد تخفیف» صفحهٔ اصلی (#discount)

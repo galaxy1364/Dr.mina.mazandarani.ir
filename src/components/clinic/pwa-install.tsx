@@ -46,6 +46,27 @@ function urlBase64ToUint8Array(base64: string): Uint8Array<ArrayBuffer> {
 
 type Step = "install" | "phone" | "done";
 
+/** فرمت ارسال درخواست راستی‌آزمایی کد تخفیف به سرور */
+async function verifyPromo(payload: {
+  code: string;
+  kind: "install" | "push";
+  endpoint?: string;
+  standalone?: boolean;
+}): Promise<{ ok: boolean; status?: { installVerified: boolean; pushVerified: boolean; redeemed: boolean } } | null> {
+  try {
+    const res = await fetch("/api/promo/verify", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+    });
+    const data = await res.json();
+    if (res.ok && data.ok) return data;
+    return null;
+  } catch {
+    return null;
+  }
+}
+
 export function PwaInstall() {
   const [open, setOpen] = useState(false);
   const [step, setStep] = useState<Step>("install");
@@ -58,6 +79,7 @@ export function PwaInstall() {
   const [code, setCode] = useState<string | null>(null);
   const [discount, setDiscount] = useState<number | null>(null);
   const [pushState, setPushState] = useState<"off" | "on" | "loading">("off");
+  const [verified, setVerified] = useState({ install: false, push: false });
   const promptRef = useRef<BeforeInstallPromptEvent | null>(null);
   const openedOnce = useRef(false);
 
@@ -105,6 +127,12 @@ export function PwaInstall() {
       localStorage.setItem(LS.pushOn, "1");
       setPushState("on");
       toast.success("اعلان‌ها وصل شد! تخفیف‌ها و خبرهای کلینیک را همین‌جا می‌گیرید.");
+      // راستی‌آزمایی واقعی کد تخفیف: فعال‌شدن اعلان سمت سرور ثبت می‌شود
+      const savedCode = localStorage.getItem(LS.code);
+      if (savedCode) {
+        const v = await verifyPromo({ code: savedCode, kind: "push", endpoint: sub.endpoint });
+        if (v?.status) setVerified({ install: v.status.installVerified, push: v.status.pushVerified });
+      }
     } catch {
       setPushState("off");
       toast.error("اتصال اعلان انجام نشد؛ بعداً دوباره امتحان کنید.");
@@ -187,6 +215,26 @@ export function PwaInstall() {
     if (code && step === "install") setStep("done");
   }, [open, installed, code, step]);
 
+  // بازیابی وضعیت راستی‌آزمایی از سرور — وقتی پاپ‌آپ باز می‌شود
+  useEffect(() => {
+    if (!open || !code) return;
+    void (async () => {
+      try {
+        const res = await fetch(`/api/promo?code=${encodeURIComponent(code)}`);
+        const data = await res.json();
+        if (res.ok && data.ok) {
+          setVerified({
+            install: !!data.status?.installVerified,
+            push: !!data.status?.pushVerified,
+          });
+          setDiscount(Number(data.discount) || discount);
+        }
+      } catch {
+        /* بی‌صدا */
+      }
+    })();
+  }, [open, code]);
+
   function dismiss() {
     setOpen(false);
     localStorage.setItem(LS.dismissedAt, String(Date.now()));
@@ -242,6 +290,32 @@ export function PwaInstall() {
       setDiscount(data.discount);
       setStep("done");
       toast.success(data.already ? "کد تخفیف شما از قبل فعال بود." : "کد تخفیف صادر شد و پیامک می‌شود!");
+
+      // راستی‌آزمایی نصب: فقط وقتی واقعاً در حالت اپِ نصب‌شده هستیم معتبر است
+      const standaloneNow =
+        window.matchMedia("(display-mode: standalone)").matches ||
+        (window.navigator as unknown as { standalone?: boolean }).standalone === true;
+      if (standaloneNow) {
+        const v = await verifyPromo({
+          code: data.code,
+          kind: "install",
+          standalone: true,
+        });
+        if (v?.status) setVerified({ install: v.status.installVerified, push: v.status.pushVerified });
+      }
+      // اگر اعلان‌ها از قبل وصل بوده‌اند، همین حالا ثبتشان کنیم
+      if (localStorage.getItem(LS.pushOn) === "1" && "serviceWorker" in navigator) {
+        try {
+          const reg = await navigator.serviceWorker.ready;
+          const sub = await reg.pushManager.getSubscription();
+          if (sub) {
+            const v2 = await verifyPromo({ code: data.code, kind: "push", endpoint: sub.endpoint });
+            if (v2?.status) setVerified({ install: v2.status.installVerified, push: v2.status.pushVerified });
+          }
+        } catch {
+          /* بی‌صدا */
+        }
+      }
     } catch {
       toast.error("ارتباط با سرور برقرار نشد.");
     } finally {
@@ -411,9 +485,35 @@ export function PwaInstall() {
                       <Copy className="h-5 w-5 shrink-0 text-amber-600" />
                     </button>
                     <p className="mt-2 text-[11px] text-muted-foreground">
-                      این کد در پذیرش کلینیک یا هنگام تماس قابل استفاده است؛ پیامک آن هم برای شما ارسال می‌شود.
+                      این کد در سیستم پذیرش کلینیک ثبت شده و قابل راستی‌آزمایی است؛ پیامک آن هم برای شما ارسال می‌شود.
                     </p>
                   </div>
+
+                  {/* راستی‌آزمایی نصب و اعلان — وضعیت واقعی سمت سرور */}
+                  <div className="mt-4 grid grid-cols-2 gap-2">
+                    <span
+                      className={`flex items-center justify-center gap-1.5 rounded-xl px-3 py-2.5 text-[12px] font-black ${
+                        verified.install ? "bg-teal-600 text-white" : "border border-amber-200 bg-amber-50 text-amber-700"
+                      }`}
+                    >
+                      {verified.install ? <Check className="h-4 w-4" /> : <Smartphone className="h-4 w-4" />}
+                      نصب اپ {verified.install ? "تأیید شد" : "در انتظار"}
+                    </span>
+                    <span
+                      className={`flex items-center justify-center gap-1.5 rounded-xl px-3 py-2.5 text-[12px] font-black ${
+                        verified.push ? "bg-teal-600 text-white" : "border border-amber-200 bg-amber-50 text-amber-700"
+                      }`}
+                    >
+                      {verified.push ? <Check className="h-4 w-4" /> : <Bell className="h-4 w-4" />}
+                      اعلان‌ها {verified.push ? "فعال شد" : "خاموش"}
+                    </span>
+                  </div>
+                  {!verified.install && (
+                    <p className="mt-2 text-[11px] leading-5 text-muted-foreground">
+                      برای قطعی‌شدن تخفیف، اپلیکیشن را نصب و از خودِ اپ وارد شوید تا «نصب» و «اعلان»
+                      هر دو در سیستم ثبت شوند؛ وضعیت کد را می‌توانید از بخش «پیگیری کد تخفیف» صفحهٔ اصلی دنبال کنید.
+                    </p>
+                  )}
 
                   <div className="mt-5 rounded-2xl bg-gradient-to-l from-teal-50 to-violet-50 p-4">
                     <p className="flex items-center gap-2 text-[13px] font-black text-foreground">

@@ -5,7 +5,7 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
 import { cn } from "@/lib/utils";
 import {
   JALALI_MONTHS, WEEKDAY_SHORT, faNum, formatGregorianFa, isoToJalali,
-  j2d, d2j, jalaliMonthMatrix, jalaliToIso, todayJalali,
+  j2d, d2j, jalaaliMonthLength, jalaliMonthMatrix, jalaliToIso, todayJalali,
 } from "@/lib/jalali";
 
 interface Props {
@@ -152,7 +152,7 @@ export function JalaliCalendar({ value, onChange, disableFriday = true, disableP
   const quickChips = useMemo(() => {
     const base = j2d(today.jy, today.jm, today.jd);
     const mk = (offset: number, label: string) => {
-      const j = d2j(base + offset);
+      const j = d2j(base + offset) as { jy: number; jm: number; jd: number; weekday?: number };
       const iso = jalaliToIso(j.jy, j.jm, j.jd);
       return { label, iso, weekday: j.weekday === undefined ? isoToJalali(iso).weekday : j.weekday };
     };

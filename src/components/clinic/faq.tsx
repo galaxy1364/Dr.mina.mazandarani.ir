@@ -55,7 +55,7 @@ export function Faq() {
                 href="tel:+989105306142"
                 className="mt-6 w-full rounded-2xl bg-white px-6 py-3.5 text-sm font-extrabold text-teal-800 shadow-lg transition-all hover:-translate-y-0.5 hover:bg-teal-50"
               >
-                ۰۹۱۰ ۵۳۰ ۶۱۴۲
+                <bdi dir="ltr">۰۹۱۰ ۵۳۰ ۶۱۴۲</bdi>
               </a>
               <a
                 href="#booking"

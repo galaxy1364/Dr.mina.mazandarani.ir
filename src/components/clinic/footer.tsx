@@ -171,7 +171,7 @@ export function Footer({ basePath = "" }: { basePath?: string }) {
               <li className="flex items-center gap-2.5">
                 <Phone className="h-4 w-4 shrink-0 text-teal-400" />
                 <a href="tel:+989105306142" className="transition-colors hover:text-white">
-                  ۰۹۱۰ ۵۳۰ ۶۱۴۲
+                  <bdi dir="ltr">۰۹۱۰ ۵۳۰ ۶۱۴۲</bdi>
                 </a>
               </li>
               <li className="flex items-center gap-2.5">
@@ -182,7 +182,7 @@ export function Footer({ basePath = "" }: { basePath?: string }) {
                   rel="noopener noreferrer"
                   className="transition-colors hover:text-white"
                 >
-                  واتساپ: ۰۹۱۰ ۵۳۰ ۶۱۴۲
+                  واتساپ: <bdi dir="ltr">۰۹۱۰ ۵۳۰ ۶۱۴۲</bdi>
                 </a>
               </li>
               <li className="flex items-center gap-2.5">

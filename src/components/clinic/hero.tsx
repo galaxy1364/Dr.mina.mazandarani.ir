@@ -6,6 +6,7 @@ import { Award, CalendarCheck, Phone, ShieldCheck, Sparkles, Star } from "lucide
 import { ToothIcon } from "./tooth-icon";
 import { Mascot } from "./mascot";
 import { JalaliClockCard } from "./jalali-clock";
+import { Tilt3D } from "./tilt";
 import { CLINIC, toFaDigits } from "@/lib/clinic";
 
 /** امتیاز واقعی گوگل — از منبع یگانه (CLINIC.reviews) خوانده می‌شود تا همه‌جا یکسان بماند */
@@ -78,9 +79,9 @@ export function Hero() {
             transition={{ duration: 0.7, delay: 0.2 }}
             className="mx-auto mt-6 max-w-xl text-base leading-8 text-muted-foreground md:text-lg md:leading-9 lg:mx-0"
           >
-            در کلینیک دندانپزشکی دکتر مینا مازندرانی، با بهره‌گیری از جدیدترین
-            تکنولوژی روز دنیا و تیمی مجرب، زیباترین لبخند را به شما هدیه می‌دهیم؛
-            از ایمپلنت و ارتودنسی تا طراحی لبخند هالیوودی.
+            <b className="text-foreground">دکتر مینا مازندرانی</b> شخصاً درمان شما را انجام
+            می‌دهد؛ از ایمپلنت و ارتودنسی تا طراحی لبخند هالیوودی — با جدیدترین تکنولوژی روز
+            دنیا، درمان بدون درد و تمرکز روی جزئیاتِ لبخند شما.
           </motion.p>
 
           <motion.div
@@ -143,7 +144,7 @@ export function Hero() {
           </motion.div>
         </div>
 
-        {/* Image */}
+        {/* Image — کارت سه‌بعدی با چرخش واقعی زیر نشانگر + پلاک نام دکتر */}
         <motion.div
           initial={{ opacity: 0, scale: 0.94 }}
           animate={{ opacity: 1, scale: 1 }}
@@ -151,16 +152,31 @@ export function Hero() {
           className="relative mx-auto w-full max-w-md lg:max-w-lg"
         >
           <div className="absolute -inset-4 -z-10 rounded-[3rem] bg-gradient-to-tl from-teal-200/70 via-teal-100/40 to-transparent" />
-          <div className="overflow-hidden rounded-[2.5rem] border-8 border-white shadow-2xl shadow-teal-900/15">
-            <Image
-              src="/images/hero-doctor.webp"
-              alt="دکتر مینا مازندرانی، متخصص دندانپزشکی"
-              width={864}
-              height={1152}
-              priority
-              className="h-auto w-full object-cover"
-            />
-          </div>
+          <Tilt3D intensity={7}>
+            <div className="overflow-hidden rounded-[2.5rem] border-8 border-white shadow-2xl shadow-teal-900/15">
+              <Image
+                src="/images/hero-doctor.webp"
+                alt="دکتر مینا مازندرانی، دندانپزشک و متخصص زیبایی و ترمیمی لبخند"
+                width={864}
+                height={1152}
+                priority
+                className="h-auto w-full object-cover"
+              />
+            </div>
+            {/* پلاک نام دکتر — تبلیغ شخصی پزشک */}
+            <div className="absolute inset-x-4 bottom-4 rounded-3xl bg-white/92 p-4 shadow-xl backdrop-blur-md md:inset-x-6">
+              <div className="flex items-center justify-between gap-3">
+                <div className="min-w-0">
+                  <p className="truncate text-lg font-black text-foreground">{CLINIC.doctor}</p>
+                  <p className="mt-0.5 truncate text-[11px] font-bold text-muted-foreground">{CLINIC.doctorTitle}</p>
+                </div>
+                <span className="flex shrink-0 items-center gap-1 rounded-full bg-amber-50 px-2.5 py-1 text-[11px] font-black text-amber-600">
+                  <Star className="h-3.5 w-3.5 fill-amber-400 text-amber-400" />
+                  {ratingFa}
+                </span>
+              </div>
+            </div>
+          </Tilt3D>
 
           {/* Floating card: satisfaction */}
           <div className="animate-float absolute -start-4 top-10 rounded-2xl border border-teal-100 bg-white/95 p-4 shadow-xl shadow-teal-900/10 backdrop-blur md:-start-10">

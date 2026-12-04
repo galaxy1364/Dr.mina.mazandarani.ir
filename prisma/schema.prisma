@@ -29,7 +29,17 @@ model PromoSignup {
   source     String   @default("install") // install | visit
   installed  Boolean  @default(false)
   pushSubscribed Boolean @default(false)
-  createdAt  DateTime @default(now())
+  /** راستی‌آزمایی واقعی: نصب اپ و اتصال اعلان باید سمت سرور ثابت شود */
+  verifiedInstallAt DateTime?
+  verifiedPushAt    DateTime?
+  pushEndpoint      String?
+  /** پیگیری: زمان استفادهٔ واقعی کد در پذیرش کلینیک */
+  redeemedAt   DateTime?
+  redeemedNote String?
+  /** گزارش رخدادها برای پیگیری کامل — JSON: [{t,ev,meta}] */
+  events    String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime? @updatedAt
 }
 
 /** اشتراک Web Push برای ارسال اعلان تخفیف‌ها و تبلیغات */

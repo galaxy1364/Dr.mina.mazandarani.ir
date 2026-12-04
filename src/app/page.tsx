@@ -2,6 +2,7 @@ import { Header } from "@/components/clinic/header";
 import { Hero } from "@/components/clinic/hero";
 import { TrustBar } from "@/components/clinic/trust-bar";
 import { Services } from "@/components/clinic/services";
+import { PromoBanner } from "@/components/clinic/promo-banner";
 import { About } from "@/components/clinic/about";
 import { Gallery } from "@/components/clinic/gallery";
 import { VideoShowcase } from "@/components/clinic/video-showcase";
@@ -10,6 +11,7 @@ import { Pricing } from "@/components/clinic/pricing";
 import { Education } from "@/components/clinic/education";
 import { Booking } from "@/components/clinic/booking";
 import { Faq } from "@/components/clinic/faq";
+import { LocationCinema } from "@/components/clinic/location-cinema";
 import { Contact } from "@/components/clinic/contact";
 import { Footer } from "@/components/clinic/footer";
 import { FloatingActions } from "@/components/clinic/floating-actions";
@@ -28,6 +30,7 @@ export default function Home() {
           <Hero />
           <TrustBar />
           <Services />
+          <PromoBanner />
           <About />
           <Gallery />
           <VideoShowcase />
@@ -36,6 +39,7 @@ export default function Home() {
           <Education />
           <Booking />
           <Faq />
+          <LocationCinema />
           <Contact />
         </main>
         <Footer />

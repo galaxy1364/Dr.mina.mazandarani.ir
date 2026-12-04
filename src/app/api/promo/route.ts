@@ -2,10 +2,12 @@ import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import { db } from "@/lib/db";
 import { sendSms, toEnDigits } from "@/lib/sms";
+import { appendEvent, findPromoByCode, maskPhone, normalizeCode, promoStatus, promoTimeline } from "@/lib/promo";
 
 /**
  * ثبت‌نام شماره موبایل برای دریافت کد تخفیف نصب اپلیکیشن (PWA) — تا ۱۵٪
  * POST { phone, source?: "install" | "visit", installed?: boolean }
+ * GET  ?code=MINA-XXXX → وضعیت کامل + تایم‌لاین پیگیری (شماره ماسک‌شده)
  */
 
 /** کد تخفیف خوانا و یکتا: MINA-ABCD */
@@ -57,6 +59,7 @@ export async function POST(req: NextRequest) {
         already: true,
         code: existing.code,
         discount: existing.discount,
+        status: promoStatus(existing),
         message: "این شماره قبلاً ثبت شده است؛ کد تخفیف شما همان کد قبلی است.",
       });
     }
@@ -69,22 +72,39 @@ export async function POST(req: NextRequest) {
       code = makeCode();
     }
 
-    await db.promoSignup.create({
-      data: { phone, code, discount, source: parsed.data.source, installed: parsed.data.installed },
+    const row = await db.promoSignup.create({
+      data: {
+        phone,
+        code,
+        discount,
+        source: parsed.data.source,
+        installed: parsed.data.installed,
+        events: appendEvent(null, "issued", { source: parsed.data.source }),
+      },
     });
 
     // ارسال پیامک کد تخفیف (در صورت تنظیم بودن KAVENEGAR_API_KEY در .env)
     const faCode = code.replace(/[0-9]/g, (d) => "۰۱۲۳۴۵۶۷۸۹"[Number(d)]);
     void sendSms(
       phone,
-      `دندانپزشکی دکتر مینا مازندرانی\nکد تخفیف ${discount}٪ شما: ${faCode}\nهمین امروز نوبت بگیرید!`
-    ).catch(() => {});
+      `دندانپزشکی دکتر مینا مازندرانی\nکد تخفیف ${discount}٪ شما: ${faCode}\nاین کد در پذیرش کلینیک قابل راستی‌آزمایی است؛ هم‌اکنون اعلان‌ها را نیز روشن کنید!`
+    )
+      .then(() =>
+        db.promoSignup
+          .update({
+            where: { code },
+            data: { events: appendEvent(row.events, "sms") },
+          })
+          .catch(() => {})
+      )
+      .catch(() => {});
 
     return NextResponse.json({
       ok: true,
       already: false,
       code,
       discount,
+      status: promoStatus(row),
       message: "ثبت‌نام شما انجام شد و کد تخفیف صادر گردید.",
     });
   } catch {
@@ -95,21 +115,37 @@ export async function POST(req: NextRequest) {
   }
 }
 
-/** بررسی وضعیت کد (برای پذیرش کلینیک) — GET /api/promo?code=MINA-XXXX */
+/** پیگیری کامل کد — GET /api/promo?code=MINA-XXXX */
 export async function GET(req: NextRequest) {
-  const code = req.nextUrl.searchParams.get("code");
-  if (!code) {
+  const raw = req.nextUrl.searchParams.get("code");
+  if (!raw) {
     return NextResponse.json({ ok: false, error: "کد ارسال نشده است." }, { status: 400 });
   }
-  const row = await db.promoSignup.findUnique({ where: { code: code.toUpperCase() } });
-  if (!row) {
-    return NextResponse.json({ ok: false, error: "کد تخفیف یافت نشد." }, { status: 404 });
+  const code = normalizeCode(raw);
+  if (!code) {
+    return NextResponse.json(
+      { ok: false, error: "قالب کد نامعتبر است؛ کد باید شبیه MINA-ABCD باشد." },
+      { status: 400 }
+    );
   }
-  return NextResponse.json({
-    ok: true,
-    code: row.code,
-    discount: row.discount,
-    phone: row.phone.replace(/^(\d{4})\d{4}(\d{3})$/, "$1****$2"),
-    createdAt: row.createdAt,
-  });
+  try {
+    const row = await findPromoByCode(code);
+    if (!row) {
+      return NextResponse.json({ ok: false, error: "کد تخفیف یافت نشد." }, { status: 404 });
+    }
+    return NextResponse.json({
+      ok: true,
+      code: row.code,
+      discount: row.discount,
+      phone: maskPhone(row.phone),
+      issuedAt: row.createdAt,
+      status: promoStatus(row),
+      timeline: promoTimeline(row),
+    });
+  } catch {
+    return NextResponse.json(
+      { ok: false, error: "خطا در بررسی کد؛ دوباره تلاش کنید." },
+      { status: 500 }
+    );
+  }
 }

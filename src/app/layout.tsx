@@ -13,6 +13,8 @@ import {
 /**
  * فونت وزیرمتن سلف‌هاست — بدون هیچ درخواست به fonts.googleapis.com
  * (گوگل فونت برای کاربران ایرانی تحریم/کند است؛ فونت از دامنهٔ خودمان سرو میشود)
+ * فایل متغیر [wght] پوشش کامل وزن‌های ۱۰۰ تا ۹۰۰ را می‌دهد؛ fallback سیستمی
+ * فقط برای لحظهٔ بارگذاری اولیه است تا پرش چیدمان (CLS) صفر بماند.
  */
 const vazir = localFont({
   src: "./fonts/Vazirmatn[wght].woff2",
@@ -20,6 +22,8 @@ const vazir = localFont({
   display: "swap",
   variable: "--font-vazir",
   preload: true,
+  fallback: ["Tahoma", "Segoe UI", "Arial", "sans-serif"],
+  adjustFontFallback: false,
 });
 
 const SITE = CLINIC.siteUrl;
