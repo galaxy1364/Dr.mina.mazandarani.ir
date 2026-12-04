@@ -64,7 +64,7 @@ for (const p of [
   chk("GET " + p, r.status === 200);
 }
 const sw = (await get("/sw.js")).t;
-chk("sw نسخهٔ v2 با کش آفلاین", sw.includes("mina-v2") && sw.includes('addEventListener("fetch"'));
+chk("sw نسخهٔ v3 با کش آفلاین + لوگوی جدید", sw.includes("mina-v3") && sw.includes('addEventListener("fetch"'));
 
 // 2-ب) صفحهٔ ۴۰۴ فارسی و راست‌چین
 const nf = await fetch(B + "/صفحه-موجود-نیست");
@@ -117,19 +117,20 @@ chk("promo تخفیف ۱۵٪", pr.j?.discount === 15);
 const pr2 = await post("/api/promo", { phone: ph, source: "visit", installed: false });
 chk("promo تکراری همان کد", pr2.j?.already === true && pr2.j?.code === pr.j?.code);
 
-// 5) رزرو نوبت
+// 5) رزرو نوبت — اولین اسلاتِ خالیِ فردا (به‌جای ساعت ثابت، تا تست به‌دلیل پرشدن ظرفیت شکست نخورد)
+const freeSlot = avj.slots.find((s) => s.full !== true) ?? avj.slots[0];
 const bk = await post("/api/appointments", {
   fullName: "تست ممیزی سایت",
   phone: ph,
   service: "معاینه و مشاوره (رایگان)",
   preferredDate: tmr,
-  preferredTime: "10:00",
+  preferredTime: freeSlot.time,
 });
 chk("booking ثبت", bk.r.status === 200 && bk.j?.ok === true, "code=" + (bk.j?.trackingCode ?? ""));
 const trk = bk.j?.trackingCode ?? "";
 const bk2 = await post("/api/appointments", {
   fullName: "تست تکراری", phone: ph, service: "معاینه و مشاوره (رایگان)",
-  preferredDate: tmr, preferredTime: "11:00",
+  preferredDate: tmr, preferredTime: avj.slots[avj.slots.length - 1].time,
 });
 chk("booking تکراری همان شماره/روز → 409", bk2.r.status === 409);
 const today = new Date(Date.now() + 3.5 * 3600 * 1000).toISOString().slice(0, 10);

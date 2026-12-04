@@ -1,15 +1,21 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { ArrowUp, MapPin, MessageCircle, Phone } from "lucide-react";
+import { useCallback, useEffect, useState } from "react";
+import { ArrowUp, BellRing, Loader2, MapPin, MessageCircle, Phone } from "lucide-react";
 import { toast } from "sonner";
 import { cn } from "@/lib/utils";
 import { CLINIC } from "@/lib/clinic";
+import { connectPush, pushSupported } from "@/lib/push-client";
 
-/** Floating action stack: scroll-progress back-to-top, map, WhatsApp, Telegram, call */
+const BELL_DENIED_AT = "minaBellDeniedAt";
+const BELL_HIDE_MS = 3 * 24 * 60 * 60 * 1000; // پس از ردِ مجوز، ۳ روز سکوت
+
+/** Floating action stack: notifications bell, WhatsApp, map, call, scroll-progress back-to-top */
 export function FloatingActions() {
   const [visible, setVisible] = useState(false);
   const [progress, setProgress] = useState(0);
+  const [bell, setBell] = useState(false);
+  const [busy, setBusy] = useState(false);
 
   useEffect(() => {
     let raf = 0;
@@ -30,6 +36,41 @@ export function FloatingActions() {
     };
   }, []);
 
+  /** دکمهٔ اعلان‌ها — تا وقتی کاربر اعلان‌ها را وصل نکرده، با آرامش همراهش هستیم */
+  useEffect(() => {
+    if (!pushSupported()) return;
+    const raf = requestAnimationFrame(() => {
+      const on = localStorage.getItem("minaPushOn") === "1";
+      const deniedAt = Number(localStorage.getItem(BELL_DENIED_AT) ?? 0);
+      setBell(!on && Date.now() - deniedAt > BELL_HIDE_MS);
+    });
+    return () => cancelAnimationFrame(raf);
+  }, []);
+
+  const handleBell = useCallback(async () => {
+    if (busy) return;
+    setBusy(true);
+    const result = await connectPush();
+    setBusy(false);
+    if (result === "subscribed") {
+      setBell(false);
+      toast.success("اعلان‌ها وصل شد! تخفیف‌ها و یادآوری نوبت را روی گوشی می‌گیرید.");
+    } else if (result === "already") {
+      setBell(false);
+      localStorage.setItem("minaPushOn", "1");
+      toast.success("اعلان‌ها از قبل وصل بود — همه‌چیز آماده است.");
+    } else if (result === "denied") {
+      localStorage.setItem(BELL_DENIED_AT, String(Date.now()));
+      setBell(false);
+      toast.info("مجوز اعلان داده نشد؛ هر وقت خواستید از قفل کنار آدرس مرورگر فعال کنید.");
+    } else if (result === "unsupported") {
+      setBell(false);
+      toast.info("مرورگر شما از اعلان وب پشتیبانی نمی‌کند.");
+    } else {
+      toast.error("اتصال اعلان انجام نشد؛ لطفاً دوباره تلاش کنید.");
+    }
+  }, [busy]);
+
   function shareWhatsApp() {
     toast.success("واتساپ کلینیک: پاسخگوی شما هستیم!");
   }
@@ -40,6 +81,22 @@ export function FloatingActions() {
 
   return (
     <div className="fixed bottom-5 start-5 z-40 flex flex-col items-start gap-3">
+      {/* فعال‌سازی اعلان‌های تخفیف — تبلیغات و یادآوری نوبت، دائمی روی گوشی کاربر */}
+      {bell && (
+        <button
+          type="button"
+          onClick={() => void handleBell()}
+          disabled={busy}
+          aria-label="فعال‌سازی اعلان‌های تخفیف و یادآوری نوبت"
+          className="group relative flex h-12 w-12 animate-ring-pulse items-center justify-center rounded-full border border-amber-200 bg-gradient-to-bl from-amber-400 to-amber-600 text-white shadow-xl shadow-amber-700/30 transition-all duration-300 hover:-translate-y-1 hover:brightness-110 disabled:opacity-60"
+        >
+          {busy ? <Loader2 className="h-5 w-5 animate-spin" /> : <BellRing className="h-5 w-5" />}
+          <span className="pointer-events-none absolute start-full ms-2 whitespace-nowrap rounded-lg bg-teal-950 px-2.5 py-1.5 text-[11px] font-bold text-white opacity-0 shadow-lg transition-all group-hover:opacity-100">
+            اعلان تخفیف‌ها و یادآوری نوبت
+          </span>
+        </button>
+      )}
+
       {/* WhatsApp — Iranian-site standard (clinic's real number) */}
       <a
         href={CLINIC.whatsapp}
