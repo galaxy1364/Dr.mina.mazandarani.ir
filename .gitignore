@@ -64,3 +64,6 @@ server.log
 /tests/
 /download/
 /Caddyfile.zcode-site/
+.zcode-site/
+/upload/
+scripts/report/
