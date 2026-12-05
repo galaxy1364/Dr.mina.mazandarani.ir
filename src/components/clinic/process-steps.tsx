@@ -46,7 +46,7 @@ export function ProcessSteps() {
     <section id="process" className="relative overflow-hidden py-20 md:py-28">
       {/* پس‌زمینهٔ ملایم — ریتم بصری بین بخش‌های سفید */}
       <div className="absolute inset-0 -z-10 bg-gradient-to-b from-white via-teal-50/40 to-white" />
-      <div className="dot-pattern absolute inset-0 -z-10 opacity-40 [mask-image:radial-gradient(ellipse_at_center,black_30%,transparent_70%)]" />
+      <div className="dot-pattern absolute inset-0 -z-10 opacity-40 [mask-image:radial-gradient(ellipse_at_center,black_30%,transparent_70%)] [-webkit-mask-image:radial-gradient(ellipse_at_center,black_30%,transparent_70%)]" />
 
       <div className="mx-auto max-w-7xl px-4 md:px-6">
         <SectionHeading

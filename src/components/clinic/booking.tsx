@@ -272,7 +272,7 @@ export function Booking() {
   return (
     <section id="booking" className="relative overflow-hidden py-20 md:py-28">
       <div className="absolute inset-0 -z-10 bg-gradient-to-b from-teal-50/80 via-white to-white" />
-      <div className="dot-pattern absolute inset-0 -z-10 opacity-40 [mask-image:radial-gradient(ellipse_at_center,black_30%,transparent_75%)]" />
+      <div className="dot-pattern absolute inset-0 -z-10 opacity-40 [mask-image:radial-gradient(ellipse_at_center,black_30%,transparent_75%)] [-webkit-mask-image:radial-gradient(ellipse_at_center,black_30%,transparent_75%)]" />
 
       <div className="mx-auto max-w-7xl px-4 md:px-6">
         <SectionHeading

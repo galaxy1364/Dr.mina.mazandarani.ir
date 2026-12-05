@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { motion } from "framer-motion";
-import { Award, CalendarCheck, Phone, ShieldCheck, Sparkles, Star } from "lucide-react";
+import { Award, CalendarCheck, Clock, Phone, ShieldCheck, Sparkles, Star } from "lucide-react";
 import { ToothIcon } from "./tooth-icon";
 import { Mascot } from "./mascot";
 import { JalaliClockCard } from "./jalali-clock";
@@ -23,7 +23,7 @@ export function Hero() {
     <section id="home" className="relative overflow-hidden pt-[112px] md:pt-[152px]">
       {/* Background */}
       <div className="absolute inset-0 -z-10 bg-gradient-to-b from-teal-50 via-white to-white" />
-      <div className="dot-pattern absolute inset-0 -z-10 opacity-60 [mask-image:radial-gradient(ellipse_at_top,black_35%,transparent_75%)]" />
+      <div className="dot-pattern absolute inset-0 -z-10 opacity-60 [mask-image:radial-gradient(ellipse_at_top,black_35%,transparent_75%)] [-webkit-mask-image:radial-gradient(ellipse_at_top,black_35%,transparent_75%)]" />
       <div className="animate-blob absolute -start-32 top-24 -z-10 h-96 w-96 rounded-full bg-teal-200/40 blur-3xl" />
       <div className="animate-blob-slow absolute -end-24 bottom-0 -z-10 h-80 w-80 rounded-full bg-teal-100/60 blur-3xl" />
       {/* Floating decorative teeth */}
@@ -46,13 +46,13 @@ export function Hero() {
             className="inline-flex items-center gap-2 rounded-full border border-teal-200 bg-white px-4 py-2 text-sm font-semibold text-teal-700 shadow-sm"
           >
             <ShieldCheck className="h-4 w-4 text-primary" />
-            پذیرش فقط با نوبت قبلی | بدون معطلی
+            پذیرش فقط با نوبت قبلی | بدون قضاوت، بدون معطلی
           </motion.span>
 
           <motion.h1
             {...fadeUp}
             transition={{ duration: 0.7, delay: 0.1 }}
-            className="mt-6 text-4xl font-black leading-[1.35] text-foreground md:text-[52px] md:leading-[1.3]"
+            className="mt-6 text-pretty text-4xl font-black leading-[1.35] text-foreground md:text-[52px] md:leading-[1.3] xl:text-[58px] xl:leading-[1.25]"
           >
             لبخند سالم و درخشان،
             <br />
@@ -81,7 +81,8 @@ export function Hero() {
           >
             <b className="text-foreground">دکتر مینا مازندرانی</b> شخصاً درمان شما را انجام
             می‌دهد؛ از ایمپلنت و ارتودنسی تا طراحی لبخند هالیوودی — با جدیدترین تکنولوژی روز
-            دنیا، درمان بدون درد و تمرکز روی جزئیاتِ لبخند شما.
+            دنیا، درمان بدون درد و تمرکز روی جزئیاتِ لبخند شما. بدون قضاوت؛ هر وضعیتی که
+            دهان شما امروز دارد، نقطهٔ شروعِ طراحی لبخندتان است.
           </motion.p>
 
           <motion.div
@@ -104,6 +105,16 @@ export function Hero() {
               مشاوره تلفنی رایگان
             </a>
           </motion.div>
+
+          {/* ساعات پاسخگویی واقعی — الگوی سایت‌های برتر جهان: اطمینان درست کنار دکمهٔ رزرو */}
+          <motion.p
+            {...fadeUp}
+            transition={{ duration: 0.6, delay: 0.34 }}
+            className="mt-4 flex items-center justify-center gap-2 text-xs font-semibold text-muted-foreground lg:justify-start"
+          >
+            <Clock className="h-3.5 w-3.5 text-primary" aria-hidden="true" />
+            شنبه تا چهارشنبه ۹ تا ۲۰ | پنجشنبه ۹ تا ۱۴ | جمعه تعطیل
+          </motion.p>
 
           {/* ساعت و تقویم زندهٔ شمسی */}
           <motion.div {...fadeUp} transition={{ duration: 0.7, delay: 0.35 }} className="mt-5 flex justify-center lg:justify-start">

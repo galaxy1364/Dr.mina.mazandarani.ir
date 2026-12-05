@@ -97,7 +97,7 @@ export default async function ServicePage({
         {/* Hero */}
         <section className="relative overflow-hidden pt-[112px] md:pt-[152px]">
           <div className="absolute inset-0 -z-10 bg-gradient-to-b from-teal-50 via-white to-white" />
-          <div className="dot-pattern absolute inset-0 -z-10 opacity-60 [mask-image:radial-gradient(ellipse_at_top,black_35%,transparent_75%)]" />
+          <div className="dot-pattern absolute inset-0 -z-10 opacity-60 [mask-image:radial-gradient(ellipse_at_top,black_35%,transparent_75%)] [-webkit-mask-image:radial-gradient(ellipse_at_top,black_35%,transparent_75%)]" />
           <div className="mx-auto max-w-4xl px-4 pb-14 md:px-6">
             {/* Breadcrumb */}
             <nav aria-label="مسیر صفحه" className="flex flex-wrap items-center gap-2 text-xs font-bold text-muted-foreground">

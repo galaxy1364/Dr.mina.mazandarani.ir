@@ -68,7 +68,7 @@ export function TrustNarrative() {
 
   return (
     <section id="trust" className="relative overflow-hidden bg-gradient-to-b from-white to-teal-50/50 py-20 md:py-28">
-      <div className="dot-pattern absolute inset-0 opacity-40 [mask-image:radial-gradient(ellipse_at_center,black_30%,transparent_70%)]" />
+      <div className="dot-pattern absolute inset-0 opacity-40 [mask-image:radial-gradient(ellipse_at_center,black_30%,transparent_70%)] [-webkit-mask-image:radial-gradient(ellipse_at_center,black_30%,transparent_70%)]" />
 
       <div className="relative mx-auto max-w-7xl px-4 md:px-6">
         <SectionHeading
