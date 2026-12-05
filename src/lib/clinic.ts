@@ -53,6 +53,11 @@ export const CLINIC = {
   /** Canonical Google Maps place link (opens the actual business listing) */
   mapsPlaceUrl: "https://maps.google.com/?cid=18257097857608068688",
   /**
+   * لینک اشتراک‌گذاری رسمی Google Maps (همان لینکی که صاحب کلینیک ارسال کرده)
+   * — دکمهٔ اصلی «گوگل مپ» در بخش لوکیشن به همین لینک وصل است.
+   */
+  mapsShareUrl: "https://maps.app.goo.gl/iW52c733hRMEUu568?g_st=ac",
+  /**
    * امتیاز واقعی ثبت‌شده در پروفایل Google Maps کلینیک — منبع یگانهٔ اعداد اثبات اجتماعی.
    * مهم: این اعداد در هیرو، بخش نظرات و JSON-LD باید همیشه یکسان باشند تا اعتماد و شفافیت
    * (قانون اطلا‌ع‌رسانی آگهی‌های پزشکی) حفظ شود.

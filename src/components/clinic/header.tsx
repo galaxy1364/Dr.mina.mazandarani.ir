@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { CalendarCheck, Clock, MapPin, Menu, Phone, X } from "lucide-react";
+import { CalendarCheck, Clock, Globe, MapPin, Menu, Phone, X } from "lucide-react";
 import { Logo3D } from "./logo-3d";
 import { JalaliClockCompact } from "./jalali-clock";
 import { cn } from "@/lib/utils";
@@ -75,6 +75,14 @@ export function Header({ basePath = "" }: { basePath?: string }) {
           <div className="flex items-center gap-1.5 text-teal-200">
             <MapPin className="h-3.5 w-3.5" />
             <span>تهران، منطقه ۲۲، شهرک چیتگر</span>
+            {/* نسخهٔ انگلیسی — آماده‌سازی چندزبانه (سند الگوبرداری، ردیف ۵) */}
+            <a
+              href="/en"
+              hrefLang="en"
+              className="ms-3 inline-flex items-center gap-1 rounded-full bg-white/10 px-2.5 py-0.5 text-[11px] font-black text-teal-50 transition-colors hover:bg-white/20 hover:text-white"
+            >
+              EN
+            </a>
           </div>
         </div>
       </div>
@@ -184,6 +192,15 @@ export function Header({ basePath = "" }: { basePath?: string }) {
               >
                 <Phone className="h-4 w-4 text-primary" />
                 تماس با کلینیک
+              </a>
+              <a
+                href="/en"
+                hrefLang="en"
+                onClick={() => setMenuOpen(false)}
+                className="mt-2 flex w-full items-center justify-center gap-2 rounded-xl border border-border px-5 py-3 text-sm font-bold text-foreground"
+              >
+                <Globe className="h-4 w-4 text-primary" />
+                English
               </a>
             </div>
           </div>

@@ -4,9 +4,7 @@ import { SectionHeading } from "./section-heading";
 import { Reveal } from "./reveal";
 import { LocationMap } from "./location-map";
 import { PhoneNum, PHONE_TEL } from "./phone-number";
-import { routeLinks } from "@/lib/clinic";
-
-const links = routeLinks();
+import { CLINIC } from "@/lib/clinic";
 
 const contactCards: { icon: typeof MapPin; title: string; lines: ReactNode[]; action: { label: string; href: string } }[] = [
   {
@@ -17,7 +15,7 @@ const contactCards: { icon: typeof MapPin; title: string; lines: ReactNode[]; ac
       "ثبت‌شده در گوگل‌مپ با نام «دندانپزشکی تخصصی صدف»",
       "کد پلاس: P6XX+G5J",
     ],
-    action: { label: "دریافت مسیر", href: links.googlePlace },
+    action: { label: "دریافت مسیر", href: CLINIC.mapsShareUrl },
   },
   {
     icon: Phone,

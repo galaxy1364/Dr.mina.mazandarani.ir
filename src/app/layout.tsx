@@ -58,8 +58,15 @@ export const metadata: Metadata = {
   publisher: CLINIC.name,
   alternates: {
     canonical: "/",
-    /** hreflang — سایت تک‌زبانهٔ فارسی؛ سیگنال بین‌المللی برای ربات‌های چندمنطقه‌ای */
-    languages: { "fa-IR": SITE },
+    /**
+     * hreflang — نسخهٔ فارسی (اصلی) + نسخهٔ انگلیسی فشرده /en
+     * (ردیف ۵ نقشهٔ اقدام سند الگوبرداری: آماده‌سازی چندزبانه)
+     */
+    languages: {
+      "fa-IR": SITE,
+      en: `${SITE}/en`,
+      "x-default": SITE,
+    },
   },
   robots: {
     index: true,
@@ -348,7 +355,7 @@ function webpageSchema() {
     isPartOf: { "@id": `${SITE}/#website` },
     about: { "@id": `${SITE}/#dentist` },
     primaryImageOfPage: `${SITE}/images/hero-doctor.webp`,
-    dateModified: "2026-12-04",
+    dateModified: "2026-12-06",
     /** بخش‌های خوانا برای Google Assistant / جستجوی صوتی فارسی */
     speakable: {
       "@type": "SpeakableSpecification",

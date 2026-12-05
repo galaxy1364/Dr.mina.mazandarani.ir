@@ -7,6 +7,8 @@ import { About } from "@/components/clinic/about";
 import { Gallery } from "@/components/clinic/gallery";
 import { VideoShowcase } from "@/components/clinic/video-showcase";
 import { Testimonials } from "@/components/clinic/testimonials";
+import { ProcessSteps } from "@/components/clinic/process-steps";
+import { TrustNarrative } from "@/components/clinic/trust-narrative";
 import { Pricing } from "@/components/clinic/pricing";
 import { Education } from "@/components/clinic/education";
 import { Booking } from "@/components/clinic/booking";
@@ -35,6 +37,8 @@ export default function Home() {
           <Gallery />
           <VideoShowcase />
           <Testimonials />
+          <ProcessSteps />
+          <TrustNarrative />
           <Pricing />
           <Education />
           <Booking />

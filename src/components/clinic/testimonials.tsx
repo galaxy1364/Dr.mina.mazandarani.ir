@@ -131,7 +131,7 @@ export function Testimonials() {
         <p className="text-sm text-muted-foreground">
           شما هم تجربه درمان خود را با ما به اشتراک بگذارید؛ نظر شما در{" "}
           <a
-            href={CLINIC.mapsPlaceUrl}
+            href={CLINIC.mapsShareUrl}
             target="_blank"
             rel="noopener noreferrer"
             className="font-extrabold text-primary underline decoration-teal-300 underline-offset-4 transition-colors hover:decoration-primary"
