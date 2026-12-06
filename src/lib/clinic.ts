@@ -18,8 +18,12 @@ export const CLINIC = {
   phoneDisplay: "09105306142",
   whatsapp: "https://wa.me/989105306142",
   email: "info@drmina-dental.ir",
-  /** Instagram handle pending confirmation — UI renders socials only when non-empty */
-  instagram: "",
+  /**
+   * پیج رسمی اینستاگرام — صحت‌سنجی‌شده: پست ژانویه ۲۰۲۵ همین پیج شمارهٔ
+   * 0910 530 6142 و نام «صدف» را دارد (مشخصات رسمی کلینیک).
+   */
+  instagram: "https://www.instagram.com/dental.dr.mazandarani",
+  instagramHandle: "dental.dr.mazandarani",
   /**
    * آدرس رسمی — دقیقاً همان که در لینک Google Maps ارسال‌شده ثبت شده است:
    * «دندانپزشکی تخصصی صدف، District 22, Tehran, Tehran Province, Iran»

@@ -161,6 +161,7 @@ function dentistSchema() {
     telephone: CLINIC.phone,
     email: CLINIC.email,
     image: [
+      `${SITE}/images/clinic-reception-real.webp`,
       `${SITE}/images/clinic-interior.webp`,
       `${SITE}/images/clinic-reception.webp`,
       `${SITE}/images/hero-doctor.webp`,
@@ -346,8 +347,9 @@ function webpageSchema() {
     inLanguage: "fa-IR",
     isPartOf: { "@id": `${SITE}/#website` },
     about: { "@id": `${SITE}/#dentist` },
-    primaryImageOfPage: `${SITE}/images/hero-doctor.webp`,
-    dateModified: "2026-12-06",
+    primaryImageOfPage: `${SITE}/images/clinic-reception-real.webp`,
+    /** لحظهٔ بیلد — خودکار به‌روز می‌شود، نه تاریخ ثابت */
+    dateModified: new Date().toISOString().slice(0, 10),
     /** بخش‌های خوانا برای Google Assistant / جستجوی صوتی فارسی */
     speakable: {
       "@type": "SpeakableSpecification",

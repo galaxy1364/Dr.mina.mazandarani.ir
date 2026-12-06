@@ -67,12 +67,17 @@ const galleryItems: { src: string; alt: string; caption: string; category: Exclu
   { src: "/images/smile-3.webp", alt: "نمونه لبخند خانم میانسال پس از درمان", caption: "ترمیم و روکش تمام‌سرامیک", category: "smile" },
   { src: "/images/clinic-interior.webp", alt: "اتاق درمان مدرن کلینیک", caption: "اتاق درمان مجهز به تجهیزات دیجیتال", category: "clinic" },
   { src: "/images/clinic-reception.webp", alt: "پذیرش و فضای انتظار کلینیک", caption: "فضای پذیرش و انتظار آرامش‌بخش", category: "clinic" },
+  { src: "/images/clinic-reception-real.webp", alt: "عکس واقعی پذیرش کلینیک با تابلوی رسمی دفتر دندانپزشکی دکتر مازندرانی و دکتر تالی", caption: "عکس واقعی پذیرش کلینیک", category: "clinic" },
 ];
 
+/**
+ * پیش‌نمایش محتوای اینستاگرام — اولی عکس واقعی پذیرش کلینیک است؛
+ * باقی با کپشن صادقانه «پیش‌نمایش محتوای شبکهٔ اجتماعی» برچسب می‌خورند.
+ */
 const instagramPosts = [
-  { src: "/images/dr-chairside.webp", caption: "درمان امروز کلینیک؛ دکتر مازندرانی سرِ کار است" },
-  { src: "/images/dr-kids.webp", caption: "اولین تجربهٔ دندانپزشکیِ بی‌ترس برای کوچولوی گلم" },
-  { src: "/images/dr-portrait-2.webp", caption: "دکتر مینا مازندرانی؛ لبخند شما، افتخار ما" },
+  { src: "/images/clinic-reception-real.webp", caption: "عکس واقعی پذیرش کلینیک — تابلوی رسمی دکتر مازندرانی و دکتر تالی" },
+  { src: "/images/dr-kids.webp", caption: "پیش‌نمایش محتوای شبکهٔ اجتماعی — دندانپزشکی کودکان بی‌ترس" },
+  { src: "/images/smile-1.webp", caption: "پیش‌نمایش محتوای شبکهٔ اجتماعی — نمونهٔ طراحی لبخند" },
 ];
 
 function BeforeAfterSlider({ pair }: { pair: BaPair }) {

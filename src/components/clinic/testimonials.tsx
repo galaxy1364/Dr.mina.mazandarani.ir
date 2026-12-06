@@ -82,6 +82,33 @@ export function Testimonials() {
           description={`امتیاز واقعی ${toFaDigits(String(CLINIC.reviews.rating).replace(".", "٫"))} از ۵ بر اساس ${toFaDigits(String(CLINIC.reviews.count))} نظر ثبت‌شده در پروفایل گوگل‌مپ کلینیک`}
         />
 
+        {/* نشان امتیاز واقعی گوگل‌مپ — همان اعداد schema.org aggregateRating */}
+        <Reveal className="mx-auto mt-2 max-w-md">
+          <a
+            href={CLINIC.mapsPlaceUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center justify-between gap-4 rounded-2xl border border-teal-100 bg-white px-5 py-4 shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-lg hover:shadow-teal-900/10"
+            aria-label={`مشاهده پروفایل گوگل‌مپ کلینیک؛ امتیاز ${toFaDigits(String(CLINIC.reviews.rating).replace(".", "٫"))} از ۵`}
+          >
+            <div className="flex items-center gap-4">
+              <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-amber-400 to-amber-500 text-white shadow-md">
+                <Star className="h-6 w-6 fill-current" />
+              </span>
+              <div className="text-start">
+                <p className="text-2xl font-black leading-7 text-foreground" dir="ltr">
+                  {toFaDigits(String(CLINIC.reviews.rating).replace(".", "٫"))}
+                  <span className="text-sm font-bold text-muted-foreground"> / ۵</span>
+                </p>
+                <p className="text-xs font-bold text-muted-foreground">
+                  {toFaDigits(String(CLINIC.reviews.count))} نظر واقعی در گوگل‌مپ
+                </p>
+              </div>
+            </div>
+            <Stars />
+          </a>
+        </Reveal>
+
         <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
           {testimonials.map((t, index) => (
             <Reveal key={t.name} delay={(index % 3) * 0.08}>
