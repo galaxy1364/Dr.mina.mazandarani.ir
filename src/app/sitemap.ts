@@ -5,8 +5,9 @@ import { articles } from "@/lib/articles";
 
 /**
  * نقشهٔ سایت — تمام مسیرهای قابل ایندکس:
- * صفحهٔ اصلی فارسی، نسخهٔ انگلیسی /en، صفحات حقوقی، هشت لندینگ سئو خدمات
+ * صفحهٔ اصلی فارسی، صفحات حقوقی، هشت لندینگ سئو خدمات
  * و شش مقالهٔ مجلهٔ آموزشی (/education/[id]).
+ * سایت فقط فارسی است (تصمیم مالک) — /en حذف و به «/» ریدایرکت شده است.
  * توجه: فایل public/sitemap.xml (نسخهٔ دستی با بلوک video) در ارائهٔ نهایی
  * بر این روتر اولویت دارد؛ هر دو هم‌زمان به‌روز می‌شوند.
  */
@@ -16,7 +17,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const staticRoutes: MetadataRoute.Sitemap = [
     { url: SITE, lastModified, changeFrequency: "weekly", priority: 1 },
-    { url: `${SITE}/en`, lastModified, changeFrequency: "weekly", priority: 0.8 },
     { url: `${SITE}/privacy`, lastModified, changeFrequency: "yearly", priority: 0.2 },
     { url: `${SITE}/terms`, lastModified, changeFrequency: "yearly", priority: 0.2 },
   ];

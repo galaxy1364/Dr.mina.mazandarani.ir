@@ -58,15 +58,7 @@ export const metadata: Metadata = {
   publisher: CLINIC.name,
   alternates: {
     canonical: "/",
-    /**
-     * hreflang — نسخهٔ فارسی (اصلی) + نسخهٔ انگلیسی فشرده /en
-     * (ردیف ۵ نقشهٔ اقدام سند الگوبرداری: آماده‌سازی چندزبانه)
-     */
-    languages: {
-      "fa-IR": SITE,
-      en: `${SITE}/en`,
-      "x-default": SITE,
-    },
+    /** سایت فقط فارسی است (تصمیم مالک) — نسخهٔ انگلیسی حذف و به «/» ریدایرکت شد */
   },
   robots: {
     index: true,
@@ -263,7 +255,7 @@ function dentistSchema() {
       },
     },
     sameAs: [CLINIC.instagram].filter(Boolean),
-    knowsLanguage: ["fa", "en"],
+    knowsLanguage: ["fa"],
   };
 }
 

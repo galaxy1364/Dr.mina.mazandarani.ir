@@ -1,5 +1,5 @@
 import type { ComponentType } from "react";
-import { ClipboardList, Globe, Instagram, Mail, MapPin, MessageCircle, Phone, ShieldCheck, Stethoscope } from "lucide-react";
+import { ClipboardList, Instagram, Mail, MapPin, MessageCircle, Phone, ShieldCheck, Stethoscope } from "lucide-react";
 import { Logo3D } from "./logo-3d";
 import { InstallAppButton } from "./install-app-button";
 import { CLINIC } from "@/lib/clinic";
@@ -242,11 +242,6 @@ export function Footer({ basePath = "" }: { basePath?: string }) {
             </a>
             <a href="/terms" className="transition-colors hover:text-white">
               قوانین استفاده
-            </a>
-            {/* نسخهٔ انگلیسی — آماده‌سازی چندزبانه (سند الگوبرداری، ردیف ۵) */}
-            <a href="/en" hrefLang="en" className="inline-flex items-center gap-1 transition-colors hover:text-white">
-              <Globe className="h-3.5 w-3.5" />
-              English
             </a>
             <a
               href="#admin"

@@ -1,8 +1,9 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { AlertTriangle, BookOpen, CheckCircle2, Clock3, Lightbulb, X } from "lucide-react";
+import { AlertTriangle, BookOpen, CheckCircle2, Clock3, Lightbulb, Link2, X } from "lucide-react";
 import { SectionHeading } from "./section-heading";
 import { Reveal } from "./reveal";
 import { articles, type Article } from "@/lib/articles";
@@ -100,6 +101,13 @@ function ArticleReader({ article, onClose }: { article: Article; onClose: () => 
           <p className="flex items-center gap-1.5 text-xs font-bold text-muted-foreground">
             <Clock3 className="h-3.5 w-3.5 text-primary" />
             زمان مطالعه: {toFaDigits(String(article.readMinutes))} دقیقه — به‌روزرسانی: آذر ۱۴۰۵
+            <Link
+              href={`/education/${article.id}`}
+              className="ms-auto inline-flex items-center gap-1 font-bold text-primary transition-colors hover:underline"
+            >
+              <Link2 className="h-3.5 w-3.5" />
+              صفحهٔ مقاله
+            </Link>
           </p>
           <p className="mt-4 text-sm font-medium leading-8 text-foreground/90">{article.intro}</p>
 
