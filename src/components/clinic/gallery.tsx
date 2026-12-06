@@ -1,8 +1,9 @@
 "use client";
 
 import Image from "next/image";
+import { Instagram } from "lucide-react";
 import { useCallback, useRef, useState } from "react";
-import { Heart, Instagram, MessageCircle, MoveHorizontal, Send } from "lucide-react";
+import { MoveHorizontal } from "lucide-react";
 import { SectionHeading } from "./section-heading";
 import { Reveal } from "./reveal";
 import { CLINIC } from "@/lib/clinic";
@@ -69,9 +70,9 @@ const galleryItems: { src: string; alt: string; caption: string; category: Exclu
 ];
 
 const instagramPosts = [
-  { src: "/images/dr-chairside.webp", caption: "درمان امروز کلینیک؛ دکتر مازندرانی سرِ کار است", likes: 1240 },
-  { src: "/images/dr-kids.webp", caption: "اولین تجربهٔ دندانپزشکیِ بی‌ترس برای کوچولوی گلم", likes: 987 },
-  { src: "/images/dr-portrait-2.webp", caption: "دکتر مینا مازندرانی؛ لبخند شما، افتخار ما", likes: 1563 },
+  { src: "/images/dr-chairside.webp", caption: "درمان امروز کلینیک؛ دکتر مازندرانی سرِ کار است" },
+  { src: "/images/dr-kids.webp", caption: "اولین تجربهٔ دندانپزشکیِ بی‌ترس برای کوچولوی گلم" },
+  { src: "/images/dr-portrait-2.webp", caption: "دکتر مینا مازندرانی؛ لبخند شما، افتخار ما" },
 ];
 
 function BeforeAfterSlider({ pair }: { pair: BaPair }) {
@@ -194,6 +195,7 @@ export function Gallery() {
 
         {/* قبل/بعد واقعی با تب‌های انتخاب نمونه */}
         <Reveal className="mx-auto mt-2 max-w-xl">
+          <div id="before-after" className="scroll-mt-32">
           <div
             className="mb-5 flex flex-wrap justify-center gap-2"
             role="tablist"
@@ -230,6 +232,7 @@ export function Gallery() {
           <p className="mt-3 text-center text-xs text-muted-foreground">
             * تصاویر قبل/بعد به‌صورت نمونه‌سازی واقع‌گرایانه با هوش مصنوعی بر اساس پروتکل درمانی کلینیک تولید شده‌اند.
           </p>
+          </div>
         </Reveal>
 
         {/* فیلترها */}
@@ -238,7 +241,13 @@ export function Gallery() {
             <button
               key={cat.key}
               type="button"
-              onClick={() => setActive(cat.key)}
+              onClick={() => {
+                setActive(cat.key);
+                // «قبل و بعد» خودش اسلایدر بالای همین بخش است؛ اسکرول خودکار به آن (رفع حالت خالی)
+                if (cat.key === "ba") {
+                  document.getElementById("before-after")?.scrollIntoView({ behavior: "smooth", block: "center" });
+                }
+              }}
               className={`rounded-full px-5 py-2.5 text-sm font-bold transition-all ${
                 active === cat.key
                   ? "bg-primary text-primary-foreground shadow-lg shadow-teal-600/25"
@@ -250,6 +259,20 @@ export function Gallery() {
             </button>
           ))}
         </Reveal>
+
+        {/* راهنمای فیلتر «قبل و بعد» — به‌جای گرید خالی */}
+        {active === "ba" && (
+          <p className="mt-6 text-center text-sm font-bold text-muted-foreground">
+            نمونه‌های قبل و بعد، همان اسلایدر مقایسهٔ زنده در ابتدای همین بخش است؛
+            <button
+              type="button"
+              onClick={() => document.getElementById("before-after")?.scrollIntoView({ behavior: "smooth", block: "center" })}
+              className="mx-1 font-extrabold text-primary underline decoration-teal-300 underline-offset-4 hover:decoration-primary"
+            >
+              رفتن به اسلایدر قبل و بعد
+            </button>
+          </p>
+        )}
 
         {/* بخش اینستاگرام */}
         {active === "instagram" && (
@@ -268,11 +291,10 @@ export function Gallery() {
                   </div>
                   <figcaption className="p-4">
                     <p className="text-[13px] font-bold leading-6 text-foreground">{post.caption}</p>
-                    <div className="mt-3 flex items-center gap-4 text-xs font-bold text-muted-foreground">
-                      <span className="flex items-center gap-1 text-rose-500"><Heart className="h-4 w-4 fill-rose-500" />{post.likes.toLocaleString("fa-IR")}</span>
-                      <span className="flex items-center gap-1"><MessageCircle className="h-4 w-4" />{["۲۱۴", "۹۸", "۳۴۶"][i]}</span>
-                      <span className="flex items-center gap-1"><Send className="h-4 w-4" />اشتراک</span>
-                    </div>
+                    <p className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-secondary px-3 py-1 text-[11px] font-bold text-secondary-foreground">
+                      <Instagram className="h-3.5 w-3.5" />
+                      پیش‌نمایش محتوای شبکهٔ اجتماعی
+                    </p>
                   </figcaption>
                 </figure>
               ))}

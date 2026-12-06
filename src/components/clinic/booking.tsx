@@ -486,6 +486,7 @@ export function Booking() {
                         id="fullName"
                         type="text"
                         required
+                        autoComplete="name"
                         value={form.fullName}
                         onChange={update("fullName")}
                         placeholder="مثلاً: زهرا حسینی"

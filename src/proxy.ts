@@ -13,6 +13,12 @@ const VALID_SLUGS = new Set(SERVICE_PAGES.map((p) => p.slug));
 
 export default function proxy(req: NextRequest) {
   const { pathname } = req.nextUrl;
+
+  /** نسخهٔ انگلیسی حذف شده — ریدایرکت واقعی ۳۰۸ (به‌جای صفحهٔ ۲۰۰ با meta refresh) برای سئوی تمیز */
+  if (pathname === "/en" || pathname === "/en/") {
+    return NextResponse.redirect(new URL("/", req.url), 308);
+  }
+
   const match = pathname.match(/^\/services\/([^/]+)$/);
 
   if (match) {
@@ -31,5 +37,5 @@ export default function proxy(req: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/services/:path*"],
+  matcher: ["/services/:path*", "/en", "/en/"],
 };

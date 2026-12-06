@@ -114,7 +114,7 @@ export function Testimonials() {
           <div className="pointer-events-none absolute inset-y-0 start-0 z-10 w-16 bg-gradient-to-l from-teal-50/90 to-transparent" />
           <div className="pointer-events-none absolute inset-y-0 end-0 z-10 w-16 bg-gradient-to-r from-teal-50/90 to-transparent" />
           <div className="flex overflow-hidden" aria-hidden="true">
-            <div className="animate-marquee flex w-max gap-4 pe-4">
+            <div className="animate-marquee flex w-max gap-4 pe-4 hover:[animation-play-state:paused] focus-within:[animation-play-state:paused]">
               {marqueeQuotes.map((q, i) => (
                 <MarqueeCard key={i} text={q} name={testimonials[i % testimonials.length].name} service={testimonials[i % testimonials.length].service} />
               ))}

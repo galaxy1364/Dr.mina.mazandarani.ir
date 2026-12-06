@@ -6,7 +6,7 @@ import { LocationMap } from "./location-map";
 import { PhoneNum, PHONE_TEL } from "./phone-number";
 import { CLINIC } from "@/lib/clinic";
 
-const contactCards: { icon: typeof MapPin; title: string; lines: ReactNode[]; action: { label: string; href: string } }[] = [
+const contactCards: { icon: typeof MapPin; title: string; lines: ReactNode[]; actions: { label: string; href: string }[] }[] = [
   {
     icon: MapPin,
     title: "آدرس مطب",
@@ -15,7 +15,7 @@ const contactCards: { icon: typeof MapPin; title: string; lines: ReactNode[]; ac
       "ثبت‌شده در گوگل‌مپ با نام «دندانپزشکی تخصصی صدف»",
       "کد پلاس: P6XX+G5J",
     ],
-    action: { label: "دریافت مسیر", href: CLINIC.mapsShareUrl },
+    actions: [{ label: "دریافت مسیر", href: CLINIC.mapsShareUrl }],
   },
   {
     icon: Phone,
@@ -24,7 +24,7 @@ const contactCards: { icon: typeof MapPin; title: string; lines: ReactNode[]; ac
       "پذیرش و هماهنگی نوبت:",
       <PhoneNum key="tel" className="text-lg font-black text-teal-800" />,
     ],
-    action: { label: "تماس فوری", href: PHONE_TEL },
+    actions: [{ label: "تماس فوری", href: PHONE_TEL }],
   },
   {
     icon: Mail,
@@ -34,13 +34,16 @@ const contactCards: { icon: typeof MapPin; title: string; lines: ReactNode[]; ac
       "واتساپ: ",
       <PhoneNum key="wa" className="font-bold text-teal-800" />,
     ],
-    action: { label: "ارسال ایمیل", href: "mailto:info@drmina-dental.ir" },
+    actions: [
+      { label: "ارسال ایمیل", href: "mailto:info@drmina-dental.ir" },
+      { label: "گفتگو در واتساپ", href: CLINIC.whatsapp },
+    ],
   },
   {
     icon: Clock,
     title: "ساعات پذیرش",
     lines: ["شنبه تا چهارشنبه: ۹ الی ۲۰", "پنجشنبه: ۹ الی ۱۴ — جمعه: تعطیل"],
-    action: { label: "رزرو آنلاین", href: "#booking" },
+    actions: [{ label: "رزرو آنلاین", href: "#booking" }],
   },
 ];
 
@@ -70,15 +73,20 @@ export function Contact() {
                     </p>
                   ))}
                 </div>
-                <a
-                  href={card.action.href}
-                  target={card.action.href.startsWith("http") ? "_blank" : undefined}
-                  rel={card.action.href.startsWith("http") ? "noopener noreferrer" : undefined}
-                  className="mt-5 inline-flex items-center gap-1.5 text-sm font-bold text-primary transition-all hover:gap-2.5"
-                >
-                  <Navigation className="h-3.5 w-3.5" />
-                  {card.action.label}
-                </a>
+                <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2">
+                  {card.actions.map((action, j) => (
+                    <a
+                      key={action.href + action.label}
+                      href={action.href}
+                      target={action.href.startsWith("http") ? "_blank" : undefined}
+                      rel={action.href.startsWith("http") ? "noopener noreferrer" : undefined}
+                      className="inline-flex items-center gap-1.5 text-sm font-bold text-primary transition-all hover:gap-2.5"
+                    >
+                      <Navigation className="h-3.5 w-3.5" />
+                      {action.label}
+                    </a>
+                  ))}
+                </div>
               </div>
             </Reveal>
           ))}
