@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { CalendarCheck, Phone, Sparkles } from "lucide-react";
+import { CalendarCheck, Car, MapPin, Phone, Sparkles } from "lucide-react";
 import { SERVICE_PAGES, getServicePage, type ServicePage } from "@/lib/service-pages";
-import { CLINIC } from "@/lib/clinic";
+import { CLINIC, rideLinks, routeLinks } from "@/lib/clinic";
 import { Header } from "@/components/clinic/header";
 import { Footer } from "@/components/clinic/footer";
 import { Reveal } from "@/components/clinic/reveal";
@@ -67,6 +68,55 @@ function serviceSchema(page: ServicePage) {
   };
 }
 
+/** FAQPage اختصاصی همین خدمت — فرصت rich-result مستقل از FAQ کلی صفحهٔ اصلی */
+function serviceFaqSchema(page: ServicePage) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: page.faq.map((f) => ({
+      "@type": "Question",
+      name: f.q,
+      acceptedAnswer: { "@type": "Answer", text: f.a },
+    })),
+  };
+}
+
+/** تصویر اختصاصی هر لندینگ خدمت — از بانک تصاویر واقعی‌گرایانهٔ کلینیک */
+const SERVICE_IMAGES: Record<string, { src: string; alt: string }> = {
+  implant: {
+    src: "/images/treatment.webp",
+    alt: "درمان ایمپلنت دندان در کلینیک دکتر مینا مازندرانی",
+  },
+  orthodontics: {
+    src: "/images/dr-ortho.webp",
+    alt: "دکتر مینا مازندرانی در حال آموزش طرح درمان ارتودنسی به بیمار",
+  },
+  veneer: {
+    src: "/images/smile-1.webp",
+    alt: "نمونهٔ طراحی لبخند با لمینت سرامیک e.max",
+  },
+  bleaching: {
+    src: "/images/dr-whitening.webp",
+    alt: "انجام بلیچینگ لیزری دندان توسط دکتر مینا مازندرانی",
+  },
+  "root-canal": {
+    src: "/images/dr-xray.webp",
+    alt: "مشاورهٔ دکتر مینا مازندرانی روی تصویر رادیوگرافی دیجیتال",
+  },
+  kids: {
+    src: "/images/dr-kids.webp",
+    alt: "دندانپزشکی کودکان با نگاه مهربان دکتر مینا مازندرانی",
+  },
+  gum: {
+    src: "/images/dr-cleaning.webp",
+    alt: "جرم‌گیری و درمان بیماری‌های لثه توسط دکتر مینا مازندرانی",
+  },
+  checkup: {
+    src: "/images/clinic-interior.webp",
+    alt: "اتاق درمان مدرن کلینیک دندانپزشکی با تجهیزات دیجیتال",
+  },
+};
+
 function breadcrumbSchema(page: ServicePage) {
   return {
     "@context": "https://schema.org",
@@ -89,6 +139,9 @@ export default async function ServicePage({
   if (!page) notFound();
 
   const related = SERVICE_PAGES.filter((p) => p.slug !== page.slug);
+  const image = SERVICE_IMAGES[page.slug];
+  const routes = routeLinks();
+  const rides = rideLinks();
 
   return (
     <div className="flex min-h-screen flex-col">
@@ -131,6 +184,21 @@ export default async function ServicePage({
                 مشاوره تلفنی رایگان
               </a>
             </div>
+
+            {/* تصویر اختصاصی خدمت — استاندارد لندینگ‌های جهانی: هر صفحهٔ خدمت تصویر دارد */}
+            {image && (
+              <div className="mt-10 overflow-hidden rounded-[2rem] border-8 border-white shadow-2xl shadow-teal-900/10">
+                <Image
+                  src={image.src}
+                  alt={image.alt}
+                  width={1344}
+                  height={768}
+                  priority
+                  sizes="(max-width: 896px) 100vw, 896px"
+                  className="h-auto w-full object-cover"
+                />
+              </div>
+            )}
           </div>
         </section>
 
@@ -220,6 +288,49 @@ export default async function ServicePage({
               </div>
             </Reveal>
 
+            {/* نوار اطلاعات محلی — سیگنال سئوی محلی + دسترسی مسیریابی در همان صفحه */}
+            <Reveal>
+              <div className="flex flex-col gap-4 rounded-3xl border border-teal-100 bg-white p-6 shadow-sm md:flex-row md:items-center md:justify-between">
+                <div className="flex items-start gap-3">
+                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-secondary text-primary">
+                    <MapPin className="h-5 w-5" />
+                  </span>
+                  <div>
+                    <p className="text-sm font-extrabold text-foreground">موقعیت کلینیک</p>
+                    <p className="mt-1 text-xs leading-6 text-muted-foreground">
+                      {CLINIC.address}
+                      <span className="block">کد پلاس: {CLINIC.plusCode}</span>
+                    </p>
+                  </div>
+                </div>
+                <div className="flex flex-wrap gap-2">
+                  <a
+                    href={routes.googleDir}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 rounded-full bg-primary px-4 py-2.5 text-xs font-bold text-primary-foreground transition-all hover:-translate-y-0.5 hover:bg-teal-700"
+                  >
+                    <MapPin className="h-3.5 w-3.5" />
+                    دریافت مسیر
+                  </a>
+                  <a
+                    href={rides.snapp}
+                    className="inline-flex items-center gap-1.5 rounded-full border border-teal-200 bg-white px-4 py-2.5 text-xs font-bold text-teal-800 transition-colors hover:border-primary hover:text-primary"
+                  >
+                    <Car className="h-3.5 w-3.5" />
+                    اسنپ
+                  </a>
+                  <a
+                    href={rides.tapsi}
+                    className="inline-flex items-center gap-1.5 rounded-full border border-teal-200 bg-white px-4 py-2.5 text-xs font-bold text-teal-800 transition-colors hover:border-primary hover:text-primary"
+                  >
+                    <Car className="h-3.5 w-3.5" />
+                    تپسی
+                  </a>
+                </div>
+              </div>
+            </Reveal>
+
             {/* Related services — پیوند داخلی برای سئو */}
             <Reveal>
               <div className="rounded-3xl border border-teal-100 bg-white p-6 md:p-8">
@@ -250,6 +361,10 @@ export default async function ServicePage({
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema(page)) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceFaqSchema(page)) }}
       />
     </div>
   );

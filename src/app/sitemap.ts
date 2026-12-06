@@ -1,11 +1,14 @@
 import type { MetadataRoute } from "next";
 import { CLINIC } from "@/lib/clinic";
 import { SERVICE_PAGES } from "@/lib/service-pages";
+import { articles } from "@/lib/articles";
 
 /**
  * نقشهٔ سایت — تمام مسیرهای قابل ایندکس:
- * صفحهٔ اصلی فارسی، نسخهٔ انگلیسی /en، صفحات حقوقی و هشت لندینگ سئو خدمات.
- * (گام «ممیزی سئو» بخش ۷ سند الگوبرداری — تا امروز نقشهٔ سایت وجود نداشت)
+ * صفحهٔ اصلی فارسی، نسخهٔ انگلیسی /en، صفحات حقوقی، هشت لندینگ سئو خدمات
+ * و شش مقالهٔ مجلهٔ آموزشی (/education/[id]).
+ * توجه: فایل public/sitemap.xml (نسخهٔ دستی با بلوک video) در ارائهٔ نهایی
+ * بر این روتر اولویت دارد؛ هر دو هم‌زمان به‌روز می‌شوند.
  */
 export default function sitemap(): MetadataRoute.Sitemap {
   const SITE = CLINIC.siteUrl;
@@ -25,5 +28,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.7,
   }));
 
-  return [...staticRoutes, ...serviceRoutes];
+  /** مقالات مجلهٔ آموزشی — URL اختصاصی هر مقاله برای ایندکس و اشتراک‌گذاری */
+  const educationRoutes: MetadataRoute.Sitemap = articles.map((a) => ({
+    url: `${SITE}/education/${a.id}`,
+    lastModified,
+    changeFrequency: "monthly" as const,
+    priority: 0.6,
+  }));
+
+  return [...staticRoutes, ...serviceRoutes, ...educationRoutes];
 }

@@ -47,6 +47,21 @@ export const metadata: Metadata = {
     locale: "en_US",
     url: "/en",
     siteName: "Dr. Mina Mazandarani Dental Clinic",
+    images: [
+      {
+        url: "/images/og-cover.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Dr. Mina Mazandarani Dental Clinic — Chitgar, Tehran",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Dr. Mina Mazandarani Dental Clinic — Tehran",
+    description:
+      "Cosmetic, implant and restorative dentistry in Chitgar, Tehran. Online booking, transparent pricing.",
+    images: ["/images/og-cover.jpg"],
   },
   robots: { index: true, follow: true },
 };
