@@ -75,7 +75,7 @@ function ArticleReader({ article, onClose }: { article: Article; onClose: () => 
             alt={article.title}
             fill
             sizes="(max-width: 768px) 100vw, 768px"
-            className="object-cover"
+            className="animate-kenburns object-cover"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-teal-950/85 via-teal-950/30 to-transparent" />
           <button
@@ -194,7 +194,7 @@ export function Education() {
                     alt={article.title}
                     fill
                     sizes="(max-width: 768px) 100vw, 400px"
-                    className="object-cover transition-transform duration-700 group-hover:scale-110"
+                    className="animate-kenburns object-cover transition-transform duration-700 group-hover:scale-110"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-teal-950/60 via-transparent to-transparent" />
                   <span

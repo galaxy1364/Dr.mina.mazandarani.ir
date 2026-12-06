@@ -1,7 +1,8 @@
-import Image from "next/image";
 import { BadgeCheck, GraduationCap, Quote, Stethoscope } from "lucide-react";
 import { Reveal } from "./reveal";
 import { SectionHeading } from "./section-heading";
+import { Tilt3D } from "./tilt";
+import { ParallaxImage } from "./parallax-image";
 
 const credentials = [
   "دارای بورد تخصصی دندانپزشکی ترمیمی و زیبایی از دانشگاه علوم پزشکی تهران",
@@ -34,22 +35,28 @@ export function About() {
           {/* Image collage */}
           <Reveal className="relative order-2 lg:order-1">
             <div className="relative">
-              <div className="overflow-hidden rounded-[2rem] border-8 border-white shadow-2xl shadow-teal-900/10">
-                <Image
+              <Tilt3D intensity={6}>
+                <ParallaxImage
                   src="/images/doctor-consult.webp"
                   alt="دکتر مینا مازندرانی در حال مشاوره به بیمار"
                   width={1344}
                   height={768}
-                  className="h-auto w-full object-cover"
+                  sizes="(max-width: 1024px) 100vw, 560px"
+                  amplitude={8}
+                  kenburns
+                  className="rounded-[2rem] border-8 border-white shadow-2xl shadow-teal-900/10"
                 />
-              </div>
-              <div className="absolute -bottom-8 -start-3 hidden w-52 overflow-hidden rounded-3xl border-8 border-white shadow-xl sm:block md:-start-8">
-                <Image
+              </Tilt3D>
+              <div className="absolute -bottom-8 -start-3 hidden w-52 sm:block md:-start-8">
+                <ParallaxImage
                   src="/images/dr-chairside.webp"
                   alt="دکتر مینا مازندرانی در حال درمان بیمار روی صندلی دندانپزشکی"
                   width={1344}
                   height={768}
-                  className="h-auto w-full object-cover"
+                  sizes="220px"
+                  amplitude={12}
+                  kenburns
+                  className="rounded-3xl border-8 border-white shadow-xl"
                 />
                 <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-teal-950/85 to-transparent px-3 pb-2 pt-6 text-[10px] font-black text-white">
                   خودِ دکتر مازندرانی درمان می‌کند

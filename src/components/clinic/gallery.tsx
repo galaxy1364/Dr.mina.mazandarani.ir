@@ -1,11 +1,13 @@
 "use client";
 
-import Image from "next/image";
 import { Instagram } from "lucide-react";
 import { useCallback, useRef, useState } from "react";
+import Image from "next/image";
 import { MoveHorizontal } from "lucide-react";
 import { SectionHeading } from "./section-heading";
 import { Reveal } from "./reveal";
+import { Tilt3D } from "./tilt";
+import { ParallaxImage } from "./parallax-image";
 import { CLINIC } from "@/lib/clinic";
 import { cn } from "@/lib/utils";
 
@@ -285,15 +287,20 @@ export function Gallery() {
             <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
               {instagramPosts.map((post, i) => (
                 <figure key={post.src} className="overflow-hidden rounded-3xl bg-white shadow-lg ring-1 ring-teal-100">
-                  <div className="relative aspect-square overflow-hidden">
-                    <Image
-                      src={post.src}
-                      alt={post.caption}
-                      width={1024}
-                      height={1024}
-                      className="h-full w-full object-cover transition-transform duration-500 hover:scale-105"
-                    />
-                  </div>
+                  <Tilt3D intensity={6}>
+                    <div className="relative aspect-square overflow-hidden rounded-3xl">
+                      <ParallaxImage
+                        src={post.src}
+                        alt={post.caption}
+                        width={1024}
+                        height={1024}
+                        sizes="(max-width: 768px) 100vw, 420px"
+                        amplitude={6}
+                        kenburns
+                        className="h-full w-full"
+                      />
+                    </div>
+                  </Tilt3D>
                   <figcaption className="p-4">
                     <p className="text-[13px] font-bold leading-6 text-foreground">{post.caption}</p>
                     <p className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-secondary px-3 py-1 text-[11px] font-bold text-secondary-foreground">
@@ -325,24 +332,29 @@ export function Gallery() {
             {visible.map((item) => (
               <figure
                 key={item.src + item.caption}
-                className="group relative overflow-hidden rounded-3xl border border-teal-100 bg-white shadow-sm transition-all hover:-translate-y-1.5 hover:shadow-xl hover:shadow-teal-900/10"
+                className="group relative rounded-3xl border border-teal-100 bg-white shadow-sm transition-shadow hover:shadow-2xl hover:shadow-teal-900/15"
               >
-                <div className="relative aspect-[4/3] overflow-hidden">
-                  <Image
-                    src={item.src}
-                    alt={item.alt}
-                    width={1024}
-                    height={768}
-                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-teal-950/70 via-transparent to-transparent opacity-80 transition-opacity group-hover:opacity-100" />
-                  <figcaption className="absolute inset-x-4 bottom-4 flex items-center justify-between text-white">
-                    <span className="text-sm font-extrabold">{item.caption}</span>
-                    <span className="rounded-full bg-white/20 px-3 py-1 text-[11px] font-bold backdrop-blur">
-                      {item.category === "doctor" ? "درمان توسط دکتر" : item.category === "smile" ? "طراحی لبخند" : "محیط کلینیک"}
-                    </span>
-                  </figcaption>
-                </div>
+                <Tilt3D intensity={7}>
+                  <div className="relative aspect-[4/3] overflow-hidden rounded-3xl">
+                    <ParallaxImage
+                      src={item.src}
+                      alt={item.alt}
+                      width={1024}
+                      height={768}
+                      sizes="(max-width: 768px) 100vw, 420px"
+                      amplitude={7}
+                      kenburns
+                      className="h-full w-full"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-teal-950/70 via-transparent to-transparent opacity-80 transition-opacity group-hover:opacity-100" />
+                    <figcaption className="absolute inset-x-4 bottom-4 flex items-center justify-between text-white">
+                      <span className="text-sm font-extrabold">{item.caption}</span>
+                      <span className="rounded-full bg-white/20 px-3 py-1 text-[11px] font-bold backdrop-blur">
+                        {item.category === "doctor" ? "درمان توسط دکتر" : item.category === "smile" ? "طراحی لبخند" : "محیط کلینیک"}
+                      </span>
+                    </figcaption>
+                  </div>
+                </Tilt3D>
               </figure>
             ))}
           </div>

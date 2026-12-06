@@ -378,6 +378,22 @@
   animation: twinkle 3s ease-in-out infinite;
 }
 
+/* زوم نرم Ken Burns — تصاویر در حالت idle زنده‌اند */
+@keyframes kenburns {
+  0%,
+  100% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.06) translate3d(0, -1%, 0);
+  }
+}
+.animate-kenburns {
+  animation: kenburns 22s ease-in-out infinite;
+  will-change: transform;
+}
+
+
 /* ابرهای سینمایی — عبور آرام از قاب */
 @keyframes cloud-pass {
   0% {
@@ -455,6 +471,7 @@
   .animate-blob-slow,
   .animate-bob,
   .animate-bob-slow,
+  .animate-kenburns,
   .cal-anim,
   .aurora-bg,
   .gradient-text,

@@ -1,7 +1,8 @@
 "use client";
 
 import Image from "next/image";
-import { motion } from "framer-motion";
+import { motion, useScroll, useTransform, useReducedMotion } from "framer-motion";
+import { useRef } from "react";
 import { Award, CalendarCheck, Clock, Phone, ShieldCheck, Sparkles, Star } from "lucide-react";
 import { ToothIcon } from "./tooth-icon";
 import { Mascot } from "./mascot";
@@ -19,13 +20,25 @@ const fadeUp = {
 };
 
 export function Hero() {
+  const heroRef = useRef<HTMLElement>(null);
+  const reduce = useReducedMotion();
+  const { scrollYProgress } = useScroll({
+    target: heroRef,
+    offset: ["start start", "end start"],
+  });
+  /** عمق سه‌بعدی واقعی: هر لایه با سرعت متفاوت از اسکرول جدا می‌شود */
+  const yImage = useTransform(scrollYProgress, [0, 1], [0, 90]);
+  const yCardA = useTransform(scrollYProgress, [0, 1], [0, 170]);
+  const yCardB = useTransform(scrollYProgress, [0, 1], [0, 70]);
+  const yBlob = useTransform(scrollYProgress, [0, 1], [0, -120]);
+
   return (
-    <section id="home" className="relative overflow-hidden pt-[112px] md:pt-[152px]">
+    <section id="home" ref={heroRef} className="relative overflow-hidden pt-[112px] md:pt-[152px]">
       {/* Background */}
       <div className="absolute inset-0 -z-10 bg-gradient-to-b from-teal-50 via-white to-white" />
       <div className="dot-pattern absolute inset-0 -z-10 opacity-60 [mask-image:radial-gradient(ellipse_at_top,black_35%,transparent_75%)] [-webkit-mask-image:radial-gradient(ellipse_at_top,black_35%,transparent_75%)]" />
-      <div className="animate-blob absolute -start-32 top-24 -z-10 h-96 w-96 rounded-full bg-teal-200/40 blur-3xl" />
-      <div className="animate-blob-slow absolute -end-24 bottom-0 -z-10 h-80 w-80 rounded-full bg-teal-100/60 blur-3xl" />
+      <div className="animate-blob absolute -start-32 top-24 -z-10 h-96 w-96 rounded-full bg-teal-200/40 blur-3xl" style={reduce ? undefined : { y: yBlob }} />
+      <div className="animate-blob-slow absolute -end-24 bottom-0 -z-10 h-80 w-80 rounded-full bg-teal-100/60 blur-3xl" style={reduce ? undefined : { y: yBlob }} />
       {/* Floating decorative teeth */}
       <span className="animate-bob pointer-events-none absolute end-[8%] top-32 -z-10 hidden text-teal-200/70 lg:block" aria-hidden="true">
         <ToothIcon className="h-10 w-10" />
@@ -160,6 +173,7 @@ export function Hero() {
           initial={{ opacity: 0, scale: 0.94 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.8, delay: 0.2 }}
+          style={reduce ? undefined : { y: yImage }}
           className="relative mx-auto w-full max-w-md lg:max-w-lg"
         >
           <div className="absolute -inset-4 -z-10 rounded-[3rem] bg-gradient-to-tl from-teal-200/70 via-teal-100/40 to-transparent" />
@@ -171,7 +185,7 @@ export function Hero() {
                 width={864}
                 height={1152}
                 priority
-                className="h-auto w-full object-cover"
+                className="animate-kenburns h-auto w-full object-cover"
               />
             </div>
             {/* پلاک نام دکتر — تبلیغ شخصی پزشک */}
@@ -190,7 +204,7 @@ export function Hero() {
           </Tilt3D>
 
           {/* Floating card: satisfaction */}
-          <div className="animate-float absolute -start-4 top-10 rounded-2xl border border-teal-100 bg-white/95 p-4 shadow-xl shadow-teal-900/10 backdrop-blur md:-start-10">
+          <motion.div style={reduce ? undefined : { y: yCardA }} className="animate-float absolute -start-4 top-10 rounded-2xl border border-teal-100 bg-white/95 p-4 shadow-xl shadow-teal-900/10 backdrop-blur md:-start-10">
             <div className="flex items-center gap-3">
               <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-teal-50 text-primary">
                 <ToothIcon className="h-6 w-6" />
@@ -200,10 +214,10 @@ export function Hero() {
                 <p className="text-xs font-medium text-muted-foreground">رضایت بیماران</p>
               </div>
             </div>
-          </div>
+          </motion.div>
 
           {/* Floating card: experience */}
-          <div className="animate-float-delayed absolute -end-3 bottom-12 rounded-2xl border border-teal-100 bg-white/95 p-4 shadow-xl shadow-teal-900/10 backdrop-blur md:-end-8">
+          <motion.div style={reduce ? undefined : { y: yCardB }} className="animate-float-delayed absolute -end-3 bottom-12 rounded-2xl border border-teal-100 bg-white/95 p-4 shadow-xl shadow-teal-900/10 backdrop-blur md:-end-8">
             <div className="flex items-center gap-3">
               <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-amber-50 text-amber-500">
                 <Award className="h-6 w-6" />
@@ -213,7 +227,7 @@ export function Hero() {
                 <p className="text-xs font-medium text-muted-foreground">تجربه تخصصی</p>
               </div>
             </div>
-          </div>
+          </motion.div>
 
           {/* ماسکوت کارتونی «دندونی» */}
           <div className="pointer-events-none absolute -bottom-8 start-2 z-10 md:-start-12" aria-hidden="true">

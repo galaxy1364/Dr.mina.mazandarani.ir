@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CalendarCheck, Car, MapPin, Phone, Sparkles } from "lucide-react";
@@ -8,6 +7,7 @@ import { CLINIC, rideLinks, routeLinks } from "@/lib/clinic";
 import { Header } from "@/components/clinic/header";
 import { Footer } from "@/components/clinic/footer";
 import { Reveal } from "@/components/clinic/reveal";
+import { ParallaxImage } from "@/components/clinic/parallax-image";
 
 const SITE = CLINIC.siteUrl;
 const OG_IMAGE = "/images/og-cover.jpg";
@@ -187,15 +187,17 @@ export default async function ServicePage({
 
             {/* تصویر اختصاصی خدمت — استاندارد لندینگ‌های جهانی: هر صفحهٔ خدمت تصویر دارد */}
             {image && (
-              <div className="mt-10 overflow-hidden rounded-[2rem] border-8 border-white shadow-2xl shadow-teal-900/10">
-                <Image
+              <div className="mt-10">
+                <ParallaxImage
                   src={image.src}
                   alt={image.alt}
                   width={1344}
                   height={768}
                   priority
                   sizes="(max-width: 896px) 100vw, 896px"
-                  className="h-auto w-full object-cover"
+                  amplitude={9}
+                  kenburns
+                  className="rounded-[2rem] border-8 border-white shadow-2xl shadow-teal-900/10"
                 />
               </div>
             )}

@@ -17,6 +17,7 @@ import { CLINIC, toFaDigits } from "@/lib/clinic";
 import { Header } from "@/components/clinic/header";
 import { Footer } from "@/components/clinic/footer";
 import { Reveal } from "@/components/clinic/reveal";
+import { ParallaxImage } from "@/components/clinic/parallax-image";
 
 const SITE = CLINIC.siteUrl;
 
@@ -177,17 +178,17 @@ export default async function ArticlePage({
         <section className="pb-16">
           <div className="mx-auto max-w-4xl space-y-10 px-4 md:px-6">
             <Reveal>
-              <div className="overflow-hidden rounded-[2rem] border-8 border-white shadow-2xl shadow-teal-900/10">
-                <Image
-                  src={article.image}
-                  alt={article.title}
-                  width={1024}
-                  height={640}
-                  priority
-                  sizes="(max-width: 896px) 100vw, 896px"
-                  className="h-auto w-full object-cover"
-                />
-              </div>
+              <ParallaxImage
+                src={article.image}
+                alt={article.title}
+                width={1024}
+                height={640}
+                priority
+                sizes="(max-width: 896px) 100vw, 896px"
+                amplitude={9}
+                kenburns
+                className="rounded-[2rem] border-8 border-white shadow-2xl shadow-teal-900/10"
+              />
             </Reveal>
 
             {article.sections.map((sec, i) => (
@@ -288,7 +289,7 @@ export default async function ArticlePage({
                           width={160}
                           height={128}
                           sizes="80px"
-                          className="h-full w-full object-cover"
+                          className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-115"
                         />
                       </div>
                       <div className="min-w-0">
