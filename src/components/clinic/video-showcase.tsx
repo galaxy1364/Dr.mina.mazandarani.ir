@@ -57,8 +57,12 @@ export function VideoShowcase() {
                 aria-label={VIDEO.title}
               >
                 <source src={VIDEO.src} type="video/mp4" />
-                مرورگر شما از پخش ویدیو پشتیبانی نمی‌کند؛ ویدیوی معرفی را می‌توانید
-                مستقیم از <a href={VIDEO.src}>اینجا</a> دانلود کنید.
+                مرورگر شما از پخش ویدیو پشتیبانی نمی‌کند؛ می‌توانید فایل ویدیوی معرفی
+                کلینیک را مستقیم{" "}
+                <a href={VIDEO.src} className="font-bold underline underline-offset-4">
+                  دانلود کنید (ویدیوی معرفی کلینیک — نسخهٔ پیش‌نمایش)
+                </a>
+                .
               </video>
 
               {/* نشان‌های روی ویدیو — سمت راست (شروع RTL) */}

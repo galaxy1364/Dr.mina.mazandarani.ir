@@ -185,6 +185,7 @@ export function Hero() {
                 width={864}
                 height={1152}
                 priority
+                sizes="(max-width: 640px) 88vw, (max-width: 1024px) 44vw, 512px"
                 className="animate-kenburns h-auto w-full object-cover"
               />
             </div>
@@ -195,7 +196,8 @@ export function Hero() {
                   <p className="truncate text-lg font-black text-foreground">{CLINIC.doctor}</p>
                   <p className="mt-0.5 truncate text-[11px] font-bold text-muted-foreground">{CLINIC.doctorTitle}</p>
                 </div>
-                <span className="flex shrink-0 items-center gap-1 rounded-full bg-amber-50 px-2.5 py-1 text-[11px] font-black text-amber-600">
+                <span className="flex shrink-0 items-center gap-1 rounded-full bg-amber-50 px-2.5 py-1 text-[11px] font-black text-amber-700">
+                  {/* amber-700: نسبت کنتراست ۴.۸:۱ روی amber-50 (WCAG 1.4.3) — amber-600 قبلی ۳.۰۷ بود */}
                   <Star className="h-3.5 w-3.5 fill-amber-400 text-amber-400" />
                   {ratingFa}
                 </span>

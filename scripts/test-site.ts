@@ -77,7 +77,7 @@ chk("هدر امنیتی Referrer-Policy", home.r.headers.get("referrer-policy")
 for (const p of [
   "/manifest.webmanifest", "/sw.js", "/logo.svg", "/icon-192.png", "/icon-512.png",
   "/apple-touch-icon.png", "/icon-maskable-512.png", "/images/ba-1-before.webp",
-  "/images/insta-1.webp", "/images/hero-doctor.webp", "/robots.txt", "/sitemap.xml",
+  "/images/hero-doctor.webp", "/robots.txt", "/sitemap.xml",
   "/videos/clinic-intro.mp4", "/videos/clinic-intro-poster.webp",
 ]) {
   const r = await fetch(B + p);

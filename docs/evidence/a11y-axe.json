@@ -1,0 +1,85 @@
+{
+  "generatedAt": "2026-12-10T14:24:46.254Z",
+  "pages": [
+    {
+      "name": "home",
+      "url": "/",
+      "violationsCount": 0,
+      "violations": [],
+      "passes": 53
+    },
+    {
+      "name": "service-implant",
+      "url": "/services/implant",
+      "violationsCount": 0,
+      "violations": [],
+      "passes": 43
+    },
+    {
+      "name": "service-orthodontics",
+      "url": "/services/orthodontics",
+      "violationsCount": 0,
+      "violations": [],
+      "passes": 43
+    },
+    {
+      "name": "article-implant-aftercare",
+      "url": "/education/implant-aftercare",
+      "violationsCount": 0,
+      "violations": [],
+      "passes": 42
+    },
+    {
+      "name": "privacy",
+      "url": "/privacy",
+      "violationsCount": 0,
+      "violations": [],
+      "passes": 40
+    },
+    {
+      "name": "terms",
+      "url": "/terms",
+      "violationsCount": 0,
+      "violations": [],
+      "passes": 40
+    }
+  ],
+  "reflow": [
+    {
+      "name": "home",
+      "scrollWidth": 320,
+      "innerWidth": 320,
+      "horizontalOverflow": false
+    },
+    {
+      "name": "service-implant",
+      "scrollWidth": 320,
+      "innerWidth": 320,
+      "horizontalOverflow": false
+    },
+    {
+      "name": "service-orthodontics",
+      "scrollWidth": 320,
+      "innerWidth": 320,
+      "horizontalOverflow": false
+    },
+    {
+      "name": "article-implant-aftercare",
+      "scrollWidth": 320,
+      "innerWidth": 320,
+      "horizontalOverflow": false
+    },
+    {
+      "name": "privacy",
+      "scrollWidth": 320,
+      "innerWidth": 320,
+      "horizontalOverflow": false
+    },
+    {
+      "name": "terms",
+      "scrollWidth": 320,
+      "innerWidth": 320,
+      "horizontalOverflow": false
+    }
+  ]
+}

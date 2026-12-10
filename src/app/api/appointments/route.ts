@@ -3,6 +3,7 @@ import { z } from "zod";
 import { SLOT_CAPACITY, slotsForDate, tehranNow } from "@/lib/clinic";
 import { db } from "@/lib/db";
 import { sendSms, toEnDigits } from "@/lib/sms";
+import { rateLimit, tooMany } from "@/lib/rate-limit";
 
 // Convert Persian/Arabic digits to Latin digits
 function normalizeDigits(input: string): string {
@@ -51,6 +52,10 @@ function generateTrackingCode(): string {
 }
 
 export async function POST(req: NextRequest) {
+  // WEB-SEC-001: ضد اسپم — حداکثر ۸ ثبت در ساعت برای هر IP (کاربر واقعی هرگز به این حد نمی‌رسد)
+  const rl = rateLimit(req, "appointments-post", 8, 60 * 60_000);
+  if (!rl.allowed) return tooMany(rl.retryAfterSec);
+
   try {
     const body = await req.json();
     const parsed = appointmentSchema.safeParse(body);

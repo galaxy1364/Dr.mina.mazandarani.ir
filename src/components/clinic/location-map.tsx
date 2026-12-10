@@ -26,16 +26,35 @@ const TILE_URL = "https://tile.openstreetmap.org/{z}/{x}/{y}.png";
 const TILE_ATTR =
   '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>';
 
-type MapState = "loading" | "ready" | "failed";
+type MapState = "idle" | "loading" | "ready" | "failed";
 
 export function LocationMap() {
   const containerRef = useRef<HTMLDivElement>(null);
   const mapRef = useRef<any>(null);
-  const [state, setState] = useState<MapState>("loading");
+  const [state, setState] = useState<MapState>("idle");
+  const [mapVisible, setMapVisible] = useState(false);
   const [locating, setLocating] = useState(false);
   const [distance, setDistance] = useState<number | null>(null);
   const links = routeLinks();
   const rides = rideLinks();
+
+  /* نقشه فقط وقتی به دید کاربر نزدیک شد بارگذاری می‌شود (Leaflet.js + تایل‌های OSM
+     پیش از اسکرول هیچ بایتی نمی‌گیرند — گیت G5: جلوگیری از رقابت پهنای‌باند با LCP). */
+  useEffect(() => {
+    const el = containerRef.current;
+    if (!el) return;
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (entries[0]?.isIntersecting) {
+          setMapVisible(true);
+          io.disconnect();
+        }
+      },
+      { rootMargin: "400px" }
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
 
   /**
    * Open a ride-hailing deep link (Snapp / Tapsi) with the clinic pre-set
@@ -64,8 +83,10 @@ export function LocationMap() {
     }, 1600);
   }
 
-  // Initialize Leaflet map
+  // Initialize Leaflet map — فقط پس از نزدیک‌شدن به دید (mapVisible)
   useEffect(() => {
+    if (!mapVisible) return;
+    setState("loading");
     let cancelled = false;
 
     function injectCss() {
@@ -116,6 +137,16 @@ export function LocationMap() {
         )
         .openPopup();
 
+      /* دسترس‌پذیری (گیت G6): نشانگر Leaflet به‌طور پیش‌فرض role="button" بدون نام دارد؛
+         نام قابل‌دسترس صریح برای خوانندهٔ صفحه (VoiceOver/TalkBack) اضافه می‌شود. */
+      const markerEl = containerRef.current.querySelector(
+        ".leaflet-marker-icon[role='button']"
+      );
+      if (markerEl) {
+        markerEl.setAttribute("aria-label", "موقعیت کلینیک روی نقشه — نمایش آدرس و شمارهٔ تماس");
+        markerEl.setAttribute("title", "کلینیک دندانپزشکی — آدرس و تماس");
+      }
+
       mapRef.current = map;
       setState("ready");
     }
@@ -154,7 +185,7 @@ export function LocationMap() {
         mapRef.current = null;
       }
     };
-  }, []);
+  }, [mapVisible]);
 
   /** Locate the visitor and draw the live path to the clinic */
   function locateMe() {
@@ -322,6 +353,15 @@ export function LocationMap() {
           role="application"
           aria-label="نقشه تعاملی موقعیت کلینیک"
         />
+
+        {state === "idle" && (
+          <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-[radial-gradient(circle_at_center,#f0fdfa_0%,#ccfbf1_70%)]">
+            <span className="flex h-14 w-14 items-center justify-center rounded-3xl bg-primary text-white shadow-lg">
+              <MapPin className="h-7 w-7" />
+            </span>
+            <p className="text-sm font-bold text-teal-800">برای مشاهدهٔ نقشهٔ زنده، به پایین اسکرول کنید…</p>
+          </div>
+        )}
 
         {state === "loading" && (
           <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-teal-50/80">

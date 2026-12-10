@@ -2,28 +2,19 @@ import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import { db } from "@/lib/db";
 import { tehranNow } from "@/lib/clinic";
+import { guardAdmin } from "@/lib/rate-limit";
 
 /**
  * Receptionist admin API — protected by a shared secret sent as `x-admin-key`.
  * GET    → list all appointments + live stats
  * PATCH  → { id, status } update appointment status
  * DELETE → { id } remove an appointment
+ *
+ * WEB-SEC-001: احراز با مقایسهٔ زمان-امن + محدودیت ضد بروت‌فورس
+ * (۱۰ تلاش ناموفق در ۱۰ دقیقه → ۴۲۹). بدون ADMIN_PASSWORD در env همیشه قفل است.
  */
 
-// امنیتی: کلید مدیریت فقط از env — بدون مقدار پیش‌فرض (fail-closed)
-const ADMIN_KEY = process.env.ADMIN_PASSWORD;
-
-if (!ADMIN_KEY) {
-  console.warn(
-    "ADMIN_PASSWORD env is not set — admin endpoints are locked (fail-closed)."
-  );
-}
-
 const STATUSES = ["pending", "confirmed", "completed", "cancelled"] as const;
-
-function authorized(req: NextRequest): boolean {
-  return !!ADMIN_KEY && req.headers.get("x-admin-key") === ADMIN_KEY;
-}
 
 const patchSchema = z.object({
   id: z.string().min(1),
@@ -33,12 +24,8 @@ const patchSchema = z.object({
 const deleteSchema = z.object({ id: z.string().min(1) });
 
 export async function GET(req: NextRequest) {
-  if (!authorized(req)) {
-    return NextResponse.json(
-      { ok: false, error: "کلید مدیریت نامعتبر است." },
-      { status: 401 }
-    );
-  }
+  const gate = guardAdmin(req);
+  if (gate) return gate;
 
   try {
     const rows = await db.appointment.findMany({
@@ -72,12 +59,8 @@ export async function GET(req: NextRequest) {
 }
 
 export async function PATCH(req: NextRequest) {
-  if (!authorized(req)) {
-    return NextResponse.json(
-      { ok: false, error: "کلید مدیریت نامعتبر است." },
-      { status: 401 }
-    );
-  }
+  const gate = guardAdmin(req);
+  if (gate) return gate;
 
   try {
     const parsed = patchSchema.safeParse(await req.json());
@@ -107,12 +90,8 @@ export async function PATCH(req: NextRequest) {
 }
 
 export async function DELETE(req: NextRequest) {
-  if (!authorized(req)) {
-    return NextResponse.json(
-      { ok: false, error: "کلید مدیریت نامعتبر است." },
-      { status: 401 }
-    );
-  }
+  const gate = guardAdmin(req);
+  if (gate) return gate;
 
   try {
     const parsed = deleteSchema.safeParse(await req.json());

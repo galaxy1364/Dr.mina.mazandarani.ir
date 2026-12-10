@@ -71,8 +71,9 @@ const placeholderMarks = ["TODO", "FIXME", "【", "XXX-XXX", "undefined", "NaN"]
 const foundMarks = placeholderMarks.filter((m) => visibleText.includes(m));
 check("WEB-E2E-001", foundMarks.length === 0, `نشانه‌های ناقص در متن قابل مشاهده: ${foundMarks.join(", ") || "یافت نشد"}`);
 
-// اینستاگرام واقعی در صفحه
-check("WEB-MEDIA-001", html.includes("instagram.com/reel/DGeBd9Rsgts/embed") && html.includes("dental.dr.mazandarani"), "امبد رسمی ریلز + هندل پیج در HTML");
+// اینستاگرام واقعی در صفحه — الگوی click-to-load (WEB-SEC/PERF):
+// در بارگذاری اولیه «صفر بایت» از اینستاگرام؛ امبد فقط پس از کلیک صریح کاربر
+check("WEB-MEDIA-001", html.includes("dental.dr.mazandarani") && !html.includes("instagram.com/reel/DGeBd9Rsgts/embed/captioned") && html.includes("بارگذاری از اینستاگرام"), "امبد click-to-load: هندل پیج + برچسب شفاف در HTML، بدون iframe eager");
 check("WEB-MEDIA-002", html.includes("/images/instagram/ig-composite-result.jpg"), "عکس‌های واقعی پیج در گالری");
 
 // JSON-LD

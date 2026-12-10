@@ -55,7 +55,7 @@ export default function PrivacyPage() {
   return (
     <div className="flex min-h-screen flex-col">
       <Header basePath="/" />
-      <main className="flex-1">
+      <main id="main-content" className="flex-1">
         <section className="relative overflow-hidden pt-[112px] md:pt-[152px]">
           <div className="absolute inset-0 -z-10 bg-gradient-to-b from-teal-50 via-white to-white" />
           <div className="mx-auto max-w-4xl px-4 pb-16 md:px-6">

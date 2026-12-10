@@ -27,13 +27,12 @@ export function ScrollProgress() {
   }, []);
 
   return (
+    /* تزئینی — aria-hidden: درصد پیشرفت اسکرول برای کاربر صفحه‌خوان نویز مکرر است
+       (به‌روزرسانی مداوم valuenow) و اطلاعاتی فراتر از خود اسکرول نمی‌دهد؛
+       این تصمیم نقص axe-region را هم رفع می‌کند (خارج از لندمارک‌ها). */
     <div
       className="pointer-events-none fixed inset-x-0 top-0 z-[80] h-1"
-      role="progressbar"
-      aria-label="پیشرفت مطالعه صفحه"
-      aria-valuenow={Math.round(progress * 100)}
-      aria-valuemin={0}
-      aria-valuemax={100}
+      aria-hidden="true"
     >
       <div
         className="h-full origin-right bg-gradient-to-l from-teal-400 via-primary to-teal-700 transition-transform duration-100 ease-out"

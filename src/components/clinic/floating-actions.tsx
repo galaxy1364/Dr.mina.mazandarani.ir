@@ -81,8 +81,9 @@ export function FloatingActions() {
 
   return (
     <>
-      {/* نوار CTA چسبان موبایل — رزرو همیشه در دسترس + اعلان‌ها و واتساپ (استاندارد CRO سایت‌های برتر) */}
-      <div className="fixed inset-x-0 bottom-0 z-40 border-t border-teal-100 bg-white/95 px-3 py-2 shadow-[0_-6px_24px_rgba(13,68,64,0.08)] backdrop-blur lg:hidden">
+      {/* نوار CTA چسبان موبایل — رزرو همیشه در دسترس + اعلان‌ها و واتساپ (استاندارد CRO سایت‌های برتر)
+          دسترس‌پذیری: nav با نام قابل‌دسترس → محتوا داخل لندمارک (WCAG best-practice) */}
+      <nav aria-label="دسترسی سریع رزرو و تماس" className="fixed inset-x-0 bottom-0 z-40 border-t border-teal-100 bg-white/95 px-3 py-2 shadow-[0_-6px_24px_rgba(13,68,64,0.08)] backdrop-blur lg:hidden">
         <div className="mx-auto flex max-w-lg items-center gap-2">
           {bell && (
             <button
@@ -119,10 +120,11 @@ export function FloatingActions() {
             <Phone className="h-[18px] w-[18px]" />
           </a>
         </div>
-      </div>
+      </nav>
 
-      {/* استک شناور — فقط دسکتاپ؛ در موبایل همان کارها داخل نوار چسبان انجام می‌شود */}
-      <div className="fixed bottom-5 start-5 z-40 hidden flex-col items-start gap-3 lg:flex">
+      {/* استک شناور — فقط دسکتاپ؛ در موبایل همان کارها داخل نوار چسبان انجام می‌شود
+          دسترس‌پذیری: nav با نام قابل‌دسترس → محتوا داخل لندمارک */}
+      <nav aria-label="ابزارهای سریع کلینیک" className="fixed bottom-5 start-5 z-40 hidden flex-col items-start gap-3 lg:flex">
       {/* فعال‌سازی اعلان‌های تخفیف — تبلیغات و یادآوری نوبت، دائمی روی گوشی کاربر */}
       {bell && (
         <button
@@ -197,7 +199,7 @@ export function FloatingActions() {
         </svg>
         <ArrowUp className="relative h-5 w-5 text-primary" />
       </button>
-      </div>
+      </nav>
     </>
   );
 }

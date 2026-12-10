@@ -5,6 +5,7 @@ import {
   tehranNow,
 } from "@/lib/clinic";
 import { db } from "@/lib/db";
+import { rateLimit, tooMany } from "@/lib/rate-limit";
 
 /**
  * GET /api/availability?date=YYYY-MM-DD
@@ -14,6 +15,9 @@ import { db } from "@/lib/db";
  * - Slots already in the past (for today, Tehran time) are excluded
  */
 export async function GET(req: NextRequest) {
+  // WEB-SEC-001: محافظت ملایم — حداکثر ۶۰ درخواست تقویم در ۵ دقیقه برای هر IP
+  const rl = rateLimit(req, "availability-get", 60, 5 * 60_000);
+  if (!rl.allowed) return tooMany(rl.retryAfterSec);
   try {
     const date = req.nextUrl.searchParams.get("date")?.trim() ?? "";
 

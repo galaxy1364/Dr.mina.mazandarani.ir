@@ -3,6 +3,7 @@ import { sendToSubscription } from "@/lib/push";
 import { db } from "@/lib/db";
 import { tehranNow } from "@/lib/clinic";
 import { faNum } from "@/lib/jalali";
+import { rateLimit, tooMany } from "@/lib/rate-limit";
 
 /**
  * یادآوری خودکار نوبت — GET /api/push/reminders
@@ -47,6 +48,9 @@ function weekdayFa(iso: string): string {
 }
 
 export async function GET(req: Request) {
+  // WEB-SEC-001: مسیر ارسال اعلان — حداکثر ۵ فراخوانی در ساعت برای هر IP (کرون روزانه به‌وفور کافی است)
+  const rl = rateLimit(req, "push-reminders", 5, 60 * 60_000);
+  if (!rl.allowed) return tooMany(rl.retryAfterSec);
   // گارد توکن — فقط وقتی REMINDER_TOKEN در env ست شده باشد اجباری می‌شود
   const token = process.env.REMINDER_TOKEN;
   if (token) {

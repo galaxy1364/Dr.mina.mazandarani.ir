@@ -1,10 +1,10 @@
-# QA checks — 2026-12-10T13:15:00.654Z
+# QA checks — 2026-12-10T14:24:45.735Z
 PASS  WEB-RTL-001  html lang="fa" dir="rtl"
 PASS  WEB-CLINICAL-002  شماره‌های موبایل در HTML اصلی: 09105306142
 PASS  WEB-CLINICAL-003  لینک tel: با قالب E.164
 PASS  WEB-LAW-001  نام‌های جعلی قدیمی: یافت نشد (PASS)
 PASS  WEB-E2E-001  نشانه‌های ناقص در متن قابل مشاهده: یافت نشد
-PASS  WEB-MEDIA-001  امبد رسمی ریلز + هندل پیج در HTML
+PASS  WEB-MEDIA-001  امبد click-to-load: هندل پیج + برچسب شفاف در HTML، بدون iframe eager
 PASS  WEB-MEDIA-002  عکس‌های واقعی پیج در گالری
 PASS  WEB-SEO-001  6 بلوک JSON-LD — همه معتبر
 PASS  WEB-SEO-002  aggregateRating=4.6/37 (منبع: گوگل‌مپ تأییدشده)

@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import { db } from "@/lib/db";
+import { rateLimit, tooMany } from "@/lib/rate-limit";
 
 /**
  * ثبت اشتراک Web Push مرورگر — پس از نصب اپ یا اولین بازدید.
@@ -19,6 +20,10 @@ const subSchema = z.object({
 });
 
 export async function POST(req: NextRequest) {
+  // WEB-SEC-001: ضد اسپم اشتراک پوش — حداکثر ۲۰ ثبت در ساعت برای هر IP
+  const rl = rateLimit(req, "push-subscribe", 20, 60 * 60_000);
+  if (!rl.allowed) return tooMany(rl.retryAfterSec);
+
   let body: unknown;
   try {
     body = await req.json();

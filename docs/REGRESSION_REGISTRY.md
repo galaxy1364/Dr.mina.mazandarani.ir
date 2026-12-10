@@ -3,6 +3,24 @@
 > هر ردیف: شناسه مستقل + صفحه/کامپوننت + شرح + شدت + علت ریشه‌ای + اصلاح + فایل + معیار پذیرش + تست + نتیجه.
 > وضعیت‌ها: PASS / FAIL / BLOCKED / NOT RUN / PARTIAL — بدون گزارش تست ساختگی؛ شواهد واقعی در `docs/evidence/`.
 
+## چرخهٔ ۱۴۰۴/۱۲/۱۹ (۲۰۲۶-۱۲-۱۰) — G5/G6 ابزاری + WEB-SEC-001
+
+### High
+
+| شناسه | محل | شرح | شدت | علت ریشه‌ای | اصلاح | فایل | معیار پذیرش | تست | نتیجه |
+|---|---|---|---|---|---|---|---|---|---|
+| WEB-PERF-001 | صفحهٔ اصلی | وزن صفحهٔ اولیه ۲.۶۰MB با ۹۴ درخواست اینستاگرام (۱.۷۳MB)؛ Lighthouse موبایل استقرار = ۴۴، LCP ۱۲.۵s | High | امبد رسمی eager (iframe در DOM از ابتدا) | الگوی click-to-load: در بارگذاری اولیه صفر بایت شخص ثالث؛ نقشهٔ Leaflet هم IO-تاخیری شد | `instagram-embed.tsx`، `location-map.tsx` | وزن ≤1MB و صفر درخواست اینستاگرام در بارگذاری اولیه | Lighthouse قبل/بعد (`evidence/lighthouse/`) | **PASS** — ۰.۷۴MB (−۷۲٪)، موبایل ۶۰/دسکتاپ ۹۶، LCP −۵۴٪ |
+| WEB-PERF-002 | باندل JS | موبایل LCP ۵.۷s روی شبیه‌سازی 4G؛ ریشه بوت‌آپ framer-motion (~۱۳۶KB چانک، ~۲۳KB بلااستفاده، ۱.۴s اجرا) | High | انیمیشن ۳بعدی در همهٔ بخش‌ها (خواستهٔ صریح مالک) + paint عنصر LCP هنگام reveal | — (چرخهٔ باندل‌دایت جداگانه) | بخش‌های پایین فولد | Lighthouse موبایل ≥90 بدون حذف انیمیشن ۳بعدی | Lighthouse پس از بهینه‌سازی | **NOT RUN** (ثبت در KNOWN_ISSUES) |
+| WEB-SEC-001 | همهٔ APIها + هدرها | نبود rate limit، CSP و مقایسهٔ زمان-امن در احراز ادمین | High | فاز اولیهٔ پروژه | کتابخانهٔ rate-limit (پنجرهٔ لغزان) روی ۸ endpoint؛ timingSafeEqual روی کلید ادمین؛ CSP+COOP+هدرها در next.config | `lib/rate-limit.ts`، همهٔ `api/**/route.ts`، `next.config.ts` | هدرها در پاسخ واقعی؛ ۴۲۹ پس از ۱۰ تلاش ناموفق ادمین؛ بدون شکستن جریان عادی | curl هدرها + شبیه‌سازی ۱۲ فراخوانی + QA ۱۵/۱۵ پس از تغییر | **PASS** (MFA/پنتست → WEB-SEC-001-باقی PARTIAL) |
+| WEB-A11Y-001 | ۶ صفحهٔ کلیدی | نقص‌های axe: aria-command-name، list/listitem، link-text، skip-link هدف‌ناب، region، سرریز ۳۲۰px، کنتراست نشان امتیاز (۳.۰۷:۱) | High | نشانگر Leaflet بدون نام؛ Reveal بیرون li؛ لینک «اینجا»؛ main بدون id؛ عناصر شناور بیرون لندمارک؛ باکس rotateX زیر فولد؛ amber-600/50 | ۷ اصلاح (جزئیات در ACCESSIBILITY_AUDIT) | `location-map`، `process-steps`، `video-showcase`، ۳ page.tsx، `floating-actions`، `scroll-progress`، `globals.css`، `hero.tsx` | axe: صفر نقص در همهٔ صفحات؛ Reflow 320px سالم؛ A11y ۱۰۰ | axe-core 4.14 ×۶ صفحه + Lighthouse | **PASS** — صفر نقص، Reflow OK، A11y ۱۰۰/۱۰۰ (`a11y-axe.json`) |
+
+### Medium
+
+| شناسه | محل | شرح | شدت | علت ریشه‌ای | اصلاح | فایل | معیار پذیرش | تست | نتیجه |
+|---|---|---|---|---|---|---|---|---|---|
+| WEB-UI-003 | `public/images/` | سه فایل بلااستفادهٔ insta-1..3.webp (۲۰۶KB) | Medium | بازماندهٔ فاز AI-تصاویر قدیمی | حذف فایل‌ها + پاک‌سازی ارجاع از `scripts/test-site.ts` | `public/images/`، `scripts/test-site.ts` | صفر ارجاع در repo و پاسخ ۴۰۴ نبودن مسیر واقعیِ سایت | grep کل repo + QA ۳۸/۳۸ | **PASS** |
+| WEB-THIRD-COOKIES | صفحهٔ اصلی | Lighthouse Best-Practices ۷۷ به‌علت کوکی شخص ثالث اینستاگرام و inspector-issues | Medium | iframeهای امبد در trace اولیه | با click-to-load، امبد فقط پس از تعامل لود می‌شود | `instagram-embed.tsx` | Best-Practices ≥95 در سنجهٔ بارگذاری اولیه | Lighthouse بعد | **PASS** — ۱۰۰/۱۰۰ |
+
 ## Critical
 
 | شناسه | محل | شرح | شدت | علت ریشه‌ای | اصلاح | فایل | معیار پذیرش | تست | نتیجه |

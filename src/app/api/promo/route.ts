@@ -3,6 +3,7 @@ import { z } from "zod";
 import { db } from "@/lib/db";
 import { sendSms, toEnDigits } from "@/lib/sms";
 import { appendEvent, findPromoByCode, maskPhone, normalizeCode, promoStatus, promoTimeline } from "@/lib/promo";
+import { rateLimit, tooMany } from "@/lib/rate-limit";
 
 /**
  * ثبت‌نام شماره موبایل برای دریافت کد تخفیف نصب اپلیکیشن (PWA) — تا ۱۵٪
@@ -25,6 +26,9 @@ const promoSchema = z.object({
 });
 
 export async function POST(req: NextRequest) {
+  // WEB-SEC-001: ضد اسپم صدور کد — حداکثر ۱۰ در ساعت برای هر IP
+  const rl = rateLimit(req, "promo-issue", 10, 60 * 60_000);
+  if (!rl.allowed) return tooMany(rl.retryAfterSec);
   let body: unknown;
   try {
     body = await req.json();

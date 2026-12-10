@@ -1,21 +1,14 @@
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import { sendToAll } from "@/lib/push";
+import { guardAdmin } from "@/lib/rate-limit";
 
 /**
  * ارسال گروهی اعلان به همهٔ نصب‌کننده‌ها/بازدیدکنندگان مشترک.
  * محافظت‌شده با کلید مدیریت (x-admin-key) — از پنل منشی ارسال می‌شود.
  * POST { title, body, url? }
+ * WEB-SEC-001: مقایسهٔ زمان-امن + محدودیت ضد بروت‌فورس (۱۰ تلاش ناموفق در ۱۰ دقیقه).
  */
-
-// امنیتی: کلید مدیریت فقط از env — بدون مقدار پیش‌فرض (fail-closed)
-const ADMIN_KEY = process.env.ADMIN_PASSWORD;
-
-if (!ADMIN_KEY) {
-  console.warn(
-    "ADMIN_PASSWORD env is not set — admin endpoints are locked (fail-closed)."
-  );
-}
 
 const broadcastSchema = z.object({
   title: z.string().min(2).max(120),
@@ -24,9 +17,8 @@ const broadcastSchema = z.object({
 });
 
 export async function POST(req: NextRequest) {
-  if (req.headers.get("x-admin-key") !== ADMIN_KEY) {
-    return NextResponse.json({ ok: false, error: "کلید مدیریت نامعتبر است." }, { status: 401 });
-  }
+  const gate = guardAdmin(req);
+  if (gate) return gate;
 
   let body: unknown;
   try {

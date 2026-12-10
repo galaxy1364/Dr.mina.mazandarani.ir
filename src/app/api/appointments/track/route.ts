@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { db } from "@/lib/db";
+import { rateLimit, tooMany } from "@/lib/rate-limit";
 
 /** Convert Persian/Arabic digits to Latin digits */
 function normalizeDigits(input: string): string {
@@ -19,6 +20,10 @@ function normalizeDigits(input: string): string {
  * Phone number is masked for privacy.
  */
 export async function GET(req: NextRequest) {
+  // WEB-SEC-001: ضد حدس کد پیگیری — حداکثر ۲۰ جست‌وجو در ۱۰ دقیقه برای هر IP
+  const rl = rateLimit(req, "track-lookup", 20, 10 * 60_000);
+  if (!rl.allowed) return tooMany(rl.retryAfterSec);
+
   try {
     const raw = req.nextUrl.searchParams.get("code")?.trim() ?? "";
     const digits = normalizeDigits(raw).replace(/\D/g, "");

@@ -56,37 +56,41 @@ export function ProcessSteps() {
           description="روند درمان در این کلینیک شفاف و مرحله‌به‌مرحله است؛ می‌دانید هر جلسه چه اتفاقی قرار است بیفتد و هزینهٔ آن از قبل مکتوب و توافق شده است."
         />
 
+        {/* ساختار معتبر فهرست (گیت G6): <li> فرزند مستقیم <ol> است و انیمیشن Reveal
+            داخل هر li اجرا می‌شود — خوانندهٔ صفحه ترتیب مراحل را صحیح می‌شنود. */}
         <ol className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {steps.map((step, i) => (
-            <Reveal key={step.title} delay={i * 0.08}>
-              <li className="group relative flex h-full flex-col overflow-hidden rounded-3xl border border-teal-100 bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-1.5 hover:border-teal-300 hover:shadow-xl hover:shadow-teal-900/10">
-                {/* شمارهٔ مرحله — بزرگ، پس‌زمینهٔ کم‌رنگ */}
-                <span
-                  aria-hidden="true"
-                  className="pointer-events-none absolute -top-3 end-3 select-none text-[64px] font-black leading-none text-teal-50 transition-colors group-hover:text-teal-100"
-                >
-                  {faNum(i + 1)}
-                </span>
-                <span
-                  className={`relative flex h-12 w-12 items-center justify-center rounded-2xl shadow-md ${step.soft}`}
-                >
-                  <step.icon className="h-6 w-6" />
-                </span>
-                <h3 className="relative mt-5 text-[15px] font-extrabold leading-7 text-foreground">
-                  مرحله {faNum(i + 1)} — {step.title}
-                </h3>
-                <p className="relative mt-2.5 flex-1 text-xs leading-6 text-muted-foreground">
-                  {step.desc}
-                </p>
-                {/* خط اتصال بین مراحل (فقط دسکتاپ) */}
-                {i < steps.length - 1 ? (
+            <li key={step.title}>
+              <Reveal delay={i * 0.08} className="h-full">
+                <div className="group relative flex h-full flex-col overflow-hidden rounded-3xl border border-teal-100 bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-1.5 hover:border-teal-300 hover:shadow-xl hover:shadow-teal-900/10">
+                  {/* شمارهٔ مرحله — بزرگ، پس‌زمینهٔ کم‌رنگ */}
                   <span
                     aria-hidden="true"
-                    className="absolute inset-y-1/2 -start-5 hidden h-0.5 w-5 bg-teal-200 lg:block"
-                  />
-                ) : null}
-              </li>
-            </Reveal>
+                    className="pointer-events-none absolute -top-3 end-3 select-none text-[64px] font-black leading-none text-teal-50 transition-colors group-hover:text-teal-100"
+                  >
+                    {faNum(i + 1)}
+                  </span>
+                  <span
+                    className={`relative flex h-12 w-12 items-center justify-center rounded-2xl shadow-md ${step.soft}`}
+                  >
+                    <step.icon className="h-6 w-6" />
+                  </span>
+                  <h3 className="relative mt-5 text-[15px] font-extrabold leading-7 text-foreground">
+                    مرحله {faNum(i + 1)} — {step.title}
+                  </h3>
+                  <p className="relative mt-2.5 flex-1 text-xs leading-6 text-muted-foreground">
+                    {step.desc}
+                  </p>
+                  {/* خط اتصال بین مراحل (فقط دسکتاپ) */}
+                  {i < steps.length - 1 ? (
+                    <span
+                      aria-hidden="true"
+                      className="absolute inset-y-1/2 -start-5 hidden h-0.5 w-5 bg-teal-200 lg:block"
+                    />
+                  ) : null}
+                </div>
+              </Reveal>
+            </li>
           ))}
         </ol>
 

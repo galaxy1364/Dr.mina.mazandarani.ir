@@ -2,19 +2,14 @@ import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import { db } from "@/lib/db";
 import { appendEvent, findPromoByCode, maskPhone, normalizeCode, promoStatus, promoTimeline } from "@/lib/promo";
+import { guardAdmin } from "@/lib/rate-limit";
 
 /**
  * ثبت استفادهٔ واقعی کد تخفیف در پذیرش کلینیک (پیگیری پایانی)
  * محافظت‌شده با کلید مدیریت — هدر x-admin-key
  * POST { code, note? }
+ * WEB-SEC-001: مقایسهٔ زمان-امن + محدودیت ضد بروت‌فورس (۱۰ تلاش ناموفق در ۱۰ دقیقه).
  */
-
-// امنیتی: کلید مدیریت فقط از env — بدون مقدار پیش‌فرض (fail-closed)
-const ADMIN_KEY = process.env.ADMIN_PASSWORD;
-
-function authorized(req: NextRequest): boolean {
-  return !!ADMIN_KEY && req.headers.get("x-admin-key") === ADMIN_KEY;
-}
 
 const redeemSchema = z.object({
   code: z.string().min(4).max(24),
@@ -22,12 +17,8 @@ const redeemSchema = z.object({
 });
 
 export async function POST(req: NextRequest) {
-  if (!authorized(req)) {
-    return NextResponse.json(
-      { ok: false, error: "کلید مدیریت نامعتبر است." },
-      { status: 401 }
-    );
-  }
+  const gate = guardAdmin(req);
+  if (gate) return gate;
 
   let body: unknown;
   try {

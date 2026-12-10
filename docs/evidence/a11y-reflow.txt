@@ -1,0 +1,7 @@
+# WCAG 1.4.10 Reflow 320px — 2026-12-10T14:25:18.012Z
+PASS  home: scrollWidth=320 innerWidth=320
+PASS  service-implant: scrollWidth=320 innerWidth=320
+PASS  service-orthodontics: scrollWidth=320 innerWidth=320
+PASS  article-implant-aftercare: scrollWidth=320 innerWidth=320
+PASS  privacy: scrollWidth=320 innerWidth=320
+PASS  terms: scrollWidth=320 innerWidth=320

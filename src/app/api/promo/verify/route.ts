@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import { db } from "@/lib/db";
 import { appendEvent, findPromoByCode, normalizeCode, promoStatus } from "@/lib/promo";
+import { rateLimit, tooMany } from "@/lib/rate-limit";
 
 /**
  * راستی‌آزمایی واقعی کد تخفیف — ثابت می‌کند که کاربر واقعاً:
@@ -21,6 +22,10 @@ const verifySchema = z.object({
 });
 
 export async function POST(req: NextRequest) {
+  // WEB-SEC-001: ضد حدس کد تخفیف — حداکثر ۲۰ بررسی در ۱۰ دقیقه برای هر IP
+  const rl = rateLimit(req, "promo-verify", 20, 10 * 60_000);
+  if (!rl.allowed) return tooMany(rl.retryAfterSec);
+
   let body: unknown;
   try {
     body = await req.json();
