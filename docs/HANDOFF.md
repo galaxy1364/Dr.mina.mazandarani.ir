@@ -4,9 +4,11 @@
 
 ```bash
 bun install
-bun run build          # build تولیدی + کپی static/public به standalone
-bun run start          # start-prod.mjs روی PORT 3000 (standalone)
+bun run build          # build تولیدی + کپی static/public به standalone (اختیاری — smart-start خودش تشخیص می‌دهد)
+bun run start          # scripts/smart-start.sh روی PORT 3000 (standalone تولیدی)
 ```
+
+> **WEB-OPS-002**: `dev` و `start` هر دو به `scripts/smart-start.sh` می‌روند — اگر standalone نبود یا سورس/public/package.json از build جدیدتر بود، اول خودکار `bun run build` می‌کند و بعد سرور تولیدی را استارت می‌کند؛ پس دیگر هیچ‌وقت سرور dev معلق روی پورت ۳۰۰۰ نمی‌ماند.
 
 ## زنجیرهٔ انتشار (فقط پس از عبور QUALITY_GATES + مجوز مالک)
 

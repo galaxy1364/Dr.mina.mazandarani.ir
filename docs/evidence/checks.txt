@@ -1,4 +1,4 @@
-# QA checks — 2026-12-10T18:18:47.795Z
+# QA checks — 2026-12-10T19:39:01.825Z
 PASS  WEB-RTL-001  html lang="fa" dir="rtl"
 PASS  WEB-CLINICAL-002  شماره‌های موبایل در HTML اصلی: 09105306142
 PASS  WEB-CLINICAL-003  لینک tel: با قالب E.164

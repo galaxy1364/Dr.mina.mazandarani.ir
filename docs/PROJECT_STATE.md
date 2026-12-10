@@ -28,6 +28,7 @@
   10. **WEB-IG-EMBED-001**: ارتفاع iframe امبد اینستاگرام با postMessage MEASURE واکنش‌گرا شد (تأیید دستگاهی در G7).
   11. **WEB-E2E-002 (۲۰۲۶-۱۲-۱۱)**: Visual Regression خودکار فریم‌محور ساخته و اجرا شد — ۱۰/۱۰ مسیر × ۲ پهنا، ۱۴۷/۱۴۷ فریم غیرخالی، ۰ خطای کنسول (`scripts/visual-regression.mjs` + `check-frames-blank.py`؛ شواهد در `docs/evidence/visual-regression/`).
   12. **WEB-OPS-001 (۲۰۲۶-۱۲-۱۱)**: سرور dev معلق پس از بازیابی sandbox → build تولیدی + بازراه‌اندازی؛ QA مجدد ۳۸/۳۸ + ۱۵/۱۵ PASS؛ یادآورها از ۱۲۰s+ به ۰.۰۲۶s. سرور محلی اکنون روی build تولیدی است.
+  13. **WEB-OPS-002 (۲۰۲۶-۱۲-۱۱، شب)**: همان خطای WEB-OPS-001 پس از بازیابی مجدد sandbox تکرار شد (standalone حذف شده بود → dev معلق). بازیابی دستی + **رفع ریشه‌ای**: `scripts/smart-start.sh` — `dev` و `start` اکنون همیشه تولیدی بالا می‌آیند (standalone نبود/کهنه بود → اول build)؛ شبیه‌سازی کامل مسیر بازیابی PASS: `/` ۲۰۰ در ۰.۰۰۹s، reminders ۲۰۰ در ۰.۰۳۱s، QA ۳۸/۳۸ + ۱۵/۱۵ PASS.
 
 ## سیستم‌های فعال
 
