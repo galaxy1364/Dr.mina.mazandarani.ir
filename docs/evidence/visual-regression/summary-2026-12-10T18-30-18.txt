@@ -1,0 +1,17 @@
+# WEB-E2E-002 Visual Regression — run 2026-12-10T18-30-18
+base: http://localhost:3000
+روش: فریم‌های viewport-محور (دید واقعی کاربر) + نمای کلی fullPage پس از reveal کامل
+نتیجه: 10/10 PASS
+
+PASS  /  [desktop 1440x900]  فریم‌ها:32 (docs/evidence/visual-regression/2026-12-10T18-30-18/frames/home--desktop)  overview:7635231B  forced-reveal:0  خطاها:0  عنوان: دندانپزشکی دکتر مینا مازندرانی | لبخند زیبا، اعتماد به نفس بیشتر  
+PASS  /services/implant  [desktop 1440x900]  فریم‌ها:5 (docs/evidence/visual-regression/2026-12-10T18-30-18/frames/service-implant--desktop)  overview:739225B  forced-reveal:0  خطاها:0  عنوان: ایمپلنت دندان | دندانپزشکی دکتر مینا مازندرانی  
+PASS  /services/veneer  [desktop 1440x900]  فریم‌ها:6 (docs/evidence/visual-regression/2026-12-10T18-30-18/frames/service-veneer--desktop)  overview:1275888B  forced-reveal:0  خطاها:0  عنوان: لمینت و ونیر سرامیکی | دندانپزشکی دکتر مینا مازندرانی  
+PASS  /education/implant-aftercare  [desktop 1440x900]  فریم‌ها:6 (docs/evidence/visual-regression/2026-12-10T18-30-18/frames/article-implant-aftercare--desktop)  overview:977526B  forced-reveal:0  خطاها:0  عنوان: راهنمای کامل مراقبت پس از جراحی ایمپلنت دندان | مجلهٔ دندانپزشکی دکتر مینا مازندرانی  
+PASS  /privacy  [desktop 1440x900]  فریم‌ها:4 (docs/evidence/visual-regression/2026-12-10T18-30-18/frames/privacy--desktop)  overview:424124B  forced-reveal:0  خطاها:0  عنوان: حریم خصوصی | دندانپزشکی دکتر مینا مازندرانی  
+PASS  /  [mobile 390x844]  فریم‌ها:61 (docs/evidence/visual-regression/2026-12-10T18-30-18/frames/home--mobile)  overview:5959856B  forced-reveal:0  خطاها:0  عنوان: دندانپزشکی دکتر مینا مازندرانی | لبخند زیبا، اعتماد به نفس بیشتر  
+PASS  /services/implant  [mobile 390x844]  فریم‌ها:8 (docs/evidence/visual-regression/2026-12-10T18-30-18/frames/service-implant--mobile)  overview:480940B  forced-reveal:0  خطاها:0  عنوان: ایمپلنت دندان | دندانپزشکی دکتر مینا مازندرانی  
+PASS  /services/veneer  [mobile 390x844]  فریم‌ها:8 (docs/evidence/visual-regression/2026-12-10T18-30-18/frames/service-veneer--mobile)  overview:518279B  forced-reveal:0  خطاها:0  عنوان: لمینت و ونیر سرامیکی | دندانپزشکی دکتر مینا مازندرانی  
+PASS  /education/implant-aftercare  [mobile 390x844]  فریم‌ها:10 (docs/evidence/visual-regression/2026-12-10T18-30-18/frames/article-implant-aftercare--mobile)  overview:768279B  forced-reveal:0  خطاها:0  عنوان: راهنمای کامل مراقبت پس از جراحی ایمپلنت دندان | مجلهٔ دندانپزشکی دکتر مینا مازندرانی  
+PASS  /privacy  [mobile 390x844]  فریم‌ها:7 (docs/evidence/visual-regression/2026-12-10T18-30-18/frames/privacy--mobile)  overview:394991B  forced-reveal:0  خطاها:0  عنوان: حریم خصوصی | دندانپزشکی دکتر مینا مازندرانی  
+
+اعتبارسنجی blankness همهٔ فریم‌ها: python3 scripts/check-frames-blank.py <run-id>

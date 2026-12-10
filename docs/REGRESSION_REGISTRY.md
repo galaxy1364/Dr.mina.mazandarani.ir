@@ -67,13 +67,20 @@
 | WEB-VIDEO-001 | `video-showcase.tsx` | ویدیوی معرفی، نمونهٔ گرافیکی placeholder است | Medium | فایل ویدیوی واقعی کلینیک موجود نیست | نشان صادقانهٔ «نسخهٔ پیش‌نمایش» + امبد ریلزهای واقعی پیج در همان بخش | `video-showcase.tsx` | برچسب preview + رسانهٔ واقعی در کنار آن | بازبینی کد | **PASS** (تا رسیدن ویدیوی اصلی) — سپس BLOCKED برای ویدیوی واقعی |
 | WEB-ANALYTICS-001 | `analytics.tsx` | GA4 نصب اما بدون شناسه | Medium | نیاز به حساب مالک | کامپوننت شرطی با env، بدون ID کاملاً خاموش | `analytics.tsx` | فعال‌سازی با env | — | **BLOCKED** (نیاز مالک: `NEXT_PUBLIC_GA_MEASUREMENT_ID`) |
 | WEB-SMS-001 | `sms.ts` | پیامک یادآوری/تأیید غیرفعال | Medium | بدون کلید کاوه‌نگار | fail-closed — بدون کلید خطا نمی‌دهد | `sms.ts` | ارسال واقعی SMS | — | **BLOCKED** (نیاز مالک: `KAVENEGAR_API_KEY`) |
-| WEB-E2E-002 | کل سایت | Visual/Regression خودکار مرورگری | Medium | این چرخه اجرا نشد | اسکریپت QA HTTP آماده شد | `scripts/qa-md-web-001.mjs` | اجرای agent-browser/Lighthouse | — | **NOT RUN** |
+| WEB-E2E-002 | کل سایت | Visual/Regression خودکار مرورگری | Medium | fullPage ساده با موتور reveal/scroll-driven، نوارهای زیر فولد را خالی نشان می‌دهد | اسکریپت فریم‌محور: پیمایش گام‌به‌گام + اسکرین‌شات در هر موقعیت (دید واقعی کاربر) + نمای کلی fullPage پس از reveal کامل + سنجهٔ blankness | `scripts/visual-regression.mjs`، `scripts/check-frames-blank.py` | همهٔ فریم‌ها غیرخالی (std≥3) + صفر خطای کنسول | اجرای واقعی — run 2026-12-10T18-30-18 | **PASS** (۱۰/۱۰ مسیر، ۱۴۷/۱۴۷ فریم، ۰ خطا — `docs/evidence/visual-regression/`) |
 
 ## Low
 
 | شناسه | محل | شرح | شدت | علت ریشه‌ای | اصلاح | فایل | معیار پذیرش | تست | نتیجه |
 |---|---|---|---|---|---|---|---|---|---|
-| WEB-UI-003 | `public/images/insta-1..3.webp` | سه فایل تصویر بدون مصرف در کد | Low | بازماندهٔ نسخهٔ قبلی | حذف در پاک‌سازی بعدی (بدون رگرسیون) | — | صفر ارجاع | rg | **NOT RUN** (پاک‌سازی بعدی) |
+| WEB-UI-003 | `public/images/insta-1..3.webp` | سه فایل تصویر بدون مصرف در کد | Low | بازماندهٔ نسخهٔ قبلی | حذف فایل‌ها | — | صفر ارجاع | rg | **PASS** (حذف انجام شد — چرخهٔ قبل) |
+
+## عملیاتی (OPS)
+
+| شناسه | محل | شرح | شدت | علت ریشه‌ای | اصلاح | فایل | معیار پذیرش | تست | نتیجه |
+|---|---|---|---|---|---|---|---|---|---|
+| WEB-OPS-001 | سرور محلی (پورت ۳۰۰۰) | پس از بازیابی sandbox، استارت خودکار `bun run dev` (بدون build تولیدی) سرور dev را روی قفل کامپایل on-demand معلق کرد — کل پاسخ‌دهی localhost متوقف شد (حتی `/` بعد از چند ساعت)؛ API یادآورها ۱۲۰s+ بدون پاسخ | Medium | نبود `.next/standalone` → fallback به dev؛ فرآیند dev در state Sl معلق | kill فرآیندهای معلق + `bun run build` + استارت تولیدی (`bun run start`) | `package.json` scripts | `/`→200 و `/api/push/reminders`→200 در <۱s | curl — ۲۰۲۶-۱۲-۱۱ | **PASS** (reminders از ۱۲۰s+ به ۰.۰۲۶s) |
+| WEB-OPS-001-پیشگیری | نگهبان (Job 546137) | پیشنهاد چرخهٔ بعد: در صورت نبود standalone، watchdog به‌جای dev، ابتدا build و سپس استارت تولیدی کند | Low | fallback فعلی به dev در نبود build | اصلاح اسکریپت watchdog در چرخهٔ بعد | cron payload | هرگز dev روی پورت ۳۰۰۰ نماند | — | **OPEN** (چرخهٔ بعد) |
 
 ## قواعد حفاظت رگرسیون
 

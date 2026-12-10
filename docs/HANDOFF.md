@@ -42,6 +42,7 @@ bun run start          # start-prod.mjs روی PORT 3000 (standalone)
 | `src/lib/service-pages.ts` / `articles.ts` | محتوای ۸ لندینگ خدمات / ۱۸ مقاله |
 | `src/lib/content-date.ts` | dateModified خودکار (تاریخ build) |
 | `scripts/qa-md-web-001.mjs` | گیت QA — قبل از هر انتشار اجرا شود |
+| `scripts/visual-regression.mjs` + `scripts/check-frames-blank.py` | ممیزی بصری فریم‌محور (WEB-E2E-002) — پس از هر تغییر بصری/چیدمان اجرا شود |
 | `docs/evidence/` | شواهد اجرا (routes، checks، مالکیت IG، وضعیت قبل زنده) |
 | `scripts/make-stage.sh` | آماده‌سازی بستهٔ استقرار |
 
