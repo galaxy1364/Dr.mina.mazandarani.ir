@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Instagram, PlayCircle } from "lucide-react";
 import { CLINIC } from "@/lib/clinic";
 
@@ -25,6 +25,37 @@ export function InstagramEmbed({ reelsOnly = false }: { reelsOnly?: boolean }) {
     (p) => (reelsOnly ? p.type === "reel" : true)
   );
   const [activated, setActivated] = useState(false);
+
+  /* WEB-IG-EMBED-001 — ارتفاع واکنش‌گرای iframe:
+     امبد رسمی اینستاگرام ارتفاع واقعی محتوا را با postMessage
+     ({type:"MEASURE"}) اعلام می‌کند؛ به همان iframe (مقایسهٔ contentWindow)
+     اعمال می‌شود تا پست‌های بلند کراپ نشوند. در نبود پیام، ۴۸۰px قبلی می‌ماند. */
+  const frameRefs = useRef<Map<string, HTMLIFrameElement>>(new Map());
+  const [heights, setHeights] = useState<Record<string, number>>({});
+
+  useEffect(() => {
+    if (!activated) return;
+    const onMsg = (e: MessageEvent) => {
+      let host = "";
+      try {
+        host = new URL(e.origin).hostname;
+      } catch {
+        return;
+      }
+      if (!/(^|\.)instagram\.com$/.test(host)) return;
+      const d = e.data as { type?: string; details?: { height?: number } } | null;
+      if (!d || d.type !== "MEASURE" || !d.details?.height) return;
+      const h = Math.round(Number(d.details.height));
+      if (!Number.isFinite(h) || h < 320 || h > 4000) return;
+      for (const [id, el] of frameRefs.current) {
+        if (el.contentWindow === e.source) {
+          setHeights((prev) => (prev[id] === h ? prev : { ...prev, [id]: h }));
+        }
+      }
+    };
+    window.addEventListener("message", onMsg);
+    return () => window.removeEventListener("message", onMsg);
+  }, [activated]);
 
   if (posts.length === 0) {
     // حالت شفاف: هنوز شناسهٔ پست‌ها تنظیم نشده — لینک واقعی پیج
@@ -69,8 +100,13 @@ export function InstagramEmbed({ reelsOnly = false }: { reelsOnly?: boolean }) {
             className="overflow-hidden rounded-3xl bg-white shadow-lg ring-1 ring-teal-100"
           >
             <iframe
+              ref={(el) => {
+                if (el) frameRefs.current.set(post.id, el);
+                else frameRefs.current.delete(post.id);
+              }}
               src={`https://www.instagram.com/${post.type}/${post.id}/embed/captioned`}
               title={`پست اینستاگرام کلینیک — ${post.caption ?? "رسانهٔ درمان"}`}
+              style={{ height: heights[post.id] ? `${heights[post.id]}px` : undefined }}
               className="h-[480px] w-full border-0"
               loading="lazy"
               allowFullScreen

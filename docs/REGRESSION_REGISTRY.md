@@ -3,6 +3,16 @@
 > هر ردیف: شناسه مستقل + صفحه/کامپوننت + شرح + شدت + علت ریشه‌ای + اصلاح + فایل + معیار پذیرش + تست + نتیجه.
 > وضعیت‌ها: PASS / FAIL / BLOCKED / NOT RUN / PARTIAL — بدون گزارش تست ساختگی؛ شواهد واقعی در `docs/evidence/`.
 
+## چرخهٔ WEB-PERF-002 (۲۰۲۶-۱۲-۱۰، بعدازظهر) — باندل‌دایت + ریشهٔ LCP
+
+### High
+
+| شناسه | محل | شرح | شدت | علت ریشه‌ای | اصلاح | فایل | معیار پذیرش | تست | نتیجه |
+|---|---|---|---|---|---|---|---|---|---|
+| WEB-PERF-002 | باندل JS + هیرو | موبایل LCP ۵.۷s شبیه‌سازی / Perf ۶۰؛ بوت‌آپ framer-motion (۱۳۶KB+۲۳KB بلااستفاده، ۱.۴s اجرا)؛ paint LCP گیت‌شده با JS؛ سوئاپ فونت پشت آبیتیشن | High | انیمیشن opacity گیت‌شده با JS + وابستگی سنگین در مسیر بحرانی + فونت ۱۰۸KB swap | موتور انیمیشن سبک (CSS+IO+rAF) با همان ظاهر ۳بعدی؛ حذف کامل framer از باندل؛ ورود هیرو فقط-transform؛ زیرمجموعهٔ فونت ۸۰KB درون‌خطی در CSS؛ خارج‌کردن متن ۱۸ مقاله (۸۸KB) و ادمین/پاپ‌آپ از بوت با import پویا + skeleton | `lib/anim.ts`، `reveal/parallax-image/tilt/hero/location-cinema/pwa-install/promo-banner/logo-3d.tsx`، `lazy-overlays.tsx`، `articles-meta/articles-content/articles.ts`، `education.tsx`، `vazirmatn-inline.css`، `globals.css`، `layout.tsx`، `page.tsx` | حذف framer از باندل؛ LCP واقعی <1s؛ دسکتاپ ≥95؛ صفر رگرسیون بصری | build + QA ۱۵/۱۵ + axe ×۶ + Lighthouse قبل/بعد + PerformanceObserver واقعی + ۹ اسکرین‌شات جفتی + آزمون کارکردی مودال مقاله | **PASS** — framer صفر؛ دسکتاپ **۱۰۰**؛ واقعی: LCP ۰.۶۵–۰.۷۴s/TBT ۴۲–۶۲ms؛ شبیه‌سازی موبایل ~۷۰ (باقی: آبیتیشن — WEB-PERF-002-باقی)؛ بصری: بدون تفاوت (`evidence/perf-cycle/`) |
+| WEB-IG-EMBED-001 | `instagram-embed.tsx` | ارتفاع ثابت ۴۸۰px iframe امبد → کراپ پست‌های بلند | Medium | نبود شنوندهٔ postMessage | شنوندهٔ MEASURE اینستاگرام با تطبیق contentWindow و دامنهٔ origin؛ fallback ۴۸۰px | `instagram-embed.tsx` | پست بلند بدون کراپ؛ بدون رفتار اضافه در نبود پیام | بررسی کد + آزمون دستگاهی در G7 | **PASS (کد)** — تأیید نهایی G7 |
+| WEB-A11Y-003 | `globals.css`/`layout.tsx` | کلاس ورود reveal در HTML اولیه opacity:0 inline (framer) → در NoJS محتوا نامرئی | Medium | initial framer در SSR رندر می‌شد | گیت `html.js` — مخفی‌سازی فقط وقتی JS فعال است؛ NoJS/خزنده محتوای کامل | `layout.tsx`، `globals.css`، `reveal.tsx` | بدون JS همهٔ متن‌ها نمایان | curl بدون JS + کلاس .js | **PASS** |
+
 ## چرخهٔ ۱۴۰۴/۱۲/۱۹ (۲۰۲۶-۱۲-۱۰) — G5/G6 ابزاری + WEB-SEC-001
 
 ### High

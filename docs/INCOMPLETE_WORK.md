@@ -18,11 +18,11 @@
 
 | مورد | چه چیزی مانده |
 |---|---|
-| WEB-PERF-001 | اجرای Lighthouse روی استقرار + ثبت گزارش در PERFORMANCE_REPORT |
-| WEB-A11Y-001 | آزمون کنتراست ابزاری + VoiceOver/TalkBack + Reflow 320px |
-| WEB-TEST-001 | ماتریس دستگاه واقعی (iOS/Android × ۴ مرورگر × ۹ عرض) |
-| WEB-E2E-002 | Visual Regression خودکار با مرورگر |
-| WEB-SEC-001 | rate limit، CSP، MFA ادمین، پنتست |
+| WEB-PERF-001/002 | بخش ابزاری اجرا و PASS شد؛ مانده: تکرار سنجه روی استقرار پس از انتشار + (اختیاری) بازآرایی RSC موبایل |
+| WEB-A11Y-001 | آزمون کنتراست ابزاری + Reflow 320px PASS؛ مانده: VoiceOver/TalkBack واقعی (G7) |
+| WEB-TEST-001 | ماتریس دستگاه واقعی (iOS/Android × ۴ مرورگر × ۹ عرض) — G7 |
+| WEB-E2E-002 | Visual Regression خودکار با مرورگر — شواهد جفتی perf-cycle آماده است؛ خودکارسازی مستمر در چرخهٔ بعد |
+| WEB-SEC-001 | rate limit، CSP اجرا و آزمایش شد؛ مانده: MFA ادمین، پنتست |
 
 ## عمداً ساخته نشده (طبق MD-WEB-017/019)
 

@@ -1,7 +1,6 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
 import {
   Bell, BellRing, CalendarCheck, Check, Copy, Download, Gift,
   Loader2, Smartphone, X, Zap,
@@ -69,6 +68,7 @@ async function verifyPromo(payload: {
 
 export function PwaInstall() {
   const [open, setOpen] = useState(false);
+  const [closing, setClosing] = useState(false);
   const [step, setStep] = useState<Step>("install");
   const [deferred, setDeferred] = useState<BeforeInstallPromptEvent | null>(null);
   const [isIOS, setIsIOS] = useState(false);
@@ -236,7 +236,12 @@ export function PwaInstall() {
   }, [open, code]);
 
   function dismiss() {
-    setOpen(false);
+    // خروج نرم با CSS (جایگزین AnimatePresence) — سپس حذف از DOM
+    setClosing(true);
+    setTimeout(() => {
+      setOpen(false);
+      setClosing(false);
+    }, 230);
     localStorage.setItem(LS.dismissedAt, String(Date.now()));
   }
 
@@ -332,25 +337,18 @@ export function PwaInstall() {
   }
 
   return (
-    <AnimatePresence>
-      {open && (
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          className="fixed inset-0 z-[95] flex items-end justify-center bg-teal-950/60 p-0 backdrop-blur-sm sm:items-center sm:p-6"
-          role="dialog"
-          aria-modal="true"
-          aria-label="پیشنهاد نصب اپلیکیشن کلینیک و تخفیف"
-          onClick={(e) => e.target === e.currentTarget && dismiss()}
+    // ورود/خروج نرم با CSS — WEB-PERF-002 (بدون framer-motion)
+    open ? (
+      <div
+        className={`fixed inset-0 z-[95] flex items-end justify-center bg-teal-950/60 p-0 backdrop-blur-sm sm:items-center sm:p-6 ${closing ? "anim-fade-out" : "anim-fade-in"}`}
+        role="dialog"
+        aria-modal="true"
+        aria-label="پیشنهاد نصب اپلیکیشن کلینیک و تخفیف"
+        onClick={(e) => e.target === e.currentTarget && dismiss()}
+      >
+        <div
+          className={`relative w-full max-w-md overflow-hidden rounded-t-[2rem] bg-white shadow-2xl sm:rounded-[2rem] ${closing ? "anim-sheet-out" : "anim-sheet-in"}`}
         >
-          <motion.div
-            initial={{ y: 60, opacity: 0, scale: 0.98 }}
-            animate={{ y: 0, opacity: 1, scale: 1 }}
-            exit={{ y: 40, opacity: 0 }}
-            transition={{ type: "spring", damping: 26, stiffness: 300 }}
-            className="relative w-full max-w-md overflow-hidden rounded-t-[2rem] bg-white shadow-2xl sm:rounded-[2rem]"
-          >
             {/* سرصفحهٔ گرادیانی */}
             <div className="relative overflow-hidden bg-gradient-to-bl from-teal-600 via-teal-700 to-violet-800 px-6 pb-8 pt-6 text-white">
               <div className="dot-pattern absolute inset-0 opacity-20" aria-hidden="true" />
@@ -555,9 +553,8 @@ export function PwaInstall() {
             <div className="pointer-events-none absolute bottom-1 end-3 opacity-90" aria-hidden="true">
               <Mascot className="h-20 w-20" />
             </div>
-          </motion.div>
-        </motion.div>
-      )}
-    </AnimatePresence>
+        </div>
+      </div>
+    ) : null
   );
 }

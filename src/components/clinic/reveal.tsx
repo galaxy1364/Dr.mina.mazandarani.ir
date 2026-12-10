@@ -1,7 +1,6 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
-import type { ReactNode } from "react";
+import { useEffect, useRef, type ReactNode } from "react";
 
 interface RevealProps {
   children: ReactNode;
@@ -11,27 +10,47 @@ interface RevealProps {
 }
 
 /**
- * ورود سه‌بعدی واقعی بخش‌ها — استاندارد سایت‌های مدرن:
- * به‌جای fade ساده، هر بلوک از عمق صحنه (چرخش rotateX + مقیاس) با پرسپکتیو ۱۰۰۰px
- * به داخل صفحه «پرواز» می‌کند. فقط transform و با احترام به reduced-motion.
+ * ورود سه‌بعدی واقعی بخش‌ها — نسخهٔ سبک WEB-PERF-002:
+ * همان افکت قبلی (چرخش rotateX + مقیاس با پرسپکتیو ۱۰۰۰px، ease [0.22,1,0.36,1])،
+ * اما با IntersectionObserver + transition کلاس CSS — بدون هیچ وابستگی سنگین.
+ * بدون JS (خزنده‌ها/NoScript) محتوا کاملاً نمایان است؛ با JS فقط از عمق وارد می‌شود.
  */
 export function Reveal({ children, delay = 0, y = 40, className }: RevealProps) {
-  const reduce = useReducedMotion();
+  const ref = useRef<HTMLDivElement>(null);
 
-  if (reduce) {
-    return <div className={className}>{children}</div>;
-  }
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      el.classList.add("rv-in");
+      return;
+    }
+    if (typeof IntersectionObserver === "undefined") {
+      el.classList.add("rv-in");
+      return;
+    }
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          if (e.isIntersecting) {
+            el.classList.add("rv-in");
+            io.disconnect();
+          }
+        }
+      },
+      { rootMargin: "-60px" }
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
 
   return (
-    <motion.div
-      initial={{ opacity: 0, y, rotateX: 12, scale: 0.96, transformPerspective: 1000 }}
-      whileInView={{ opacity: 1, y: 0, rotateX: 0, scale: 1, transformPerspective: 1000 }}
-      viewport={{ once: true, margin: "-60px" }}
-      transition={{ duration: 0.8, delay, ease: [0.22, 1, 0.36, 1] }}
-      style={{ transformStyle: "preserve-3d" }}
-      className={className}
+    <div
+      ref={ref}
+      className={`rv ${className ?? ""}`}
+      style={{ "--rv-y": `${y}px`, "--rv-d": `${Math.round(delay * 1000)}ms` } as React.CSSProperties}
     >
       {children}
-    </motion.div>
+    </div>
   );
 }

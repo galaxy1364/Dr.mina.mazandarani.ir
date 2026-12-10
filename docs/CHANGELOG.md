@@ -1,5 +1,27 @@
 # CHANGELOG — تاریخچهٔ تغییرات
 
+## ۱۴۰۴/۱۲/۱۹ (۲۰۲۶-۱۲-۱۰) — چرخهٔ WEB-PERF-002 (باندل‌دایت) + WEB-IG-EMBED-001
+
+### اصلاح‌شده
+- **WEB-PERF-002**: ریشهٔ واقعی LCP موبایل با PerformanceObserver کشف و رفع شد —
+  (۱) حذف کامل framer-motion از باندل: بازنویسی Reveal/ParallaxImage/Tilt3D/هیرو/سینمای لوکیشن/پاپ‌آپ نصب با موتور سبک CSS + IntersectionObserver + rAF (`lib/anim.ts`) با همان ظاهر سه‌بعدی (rotateX/perspective/ease [0.22,1,0.36,1])؛ وابستگی از package.json حذف شد.
+  (۲) ورود هیرو فقط-transform → paint از اولین فریم؛ LCP واقعی حالا خودِ هیرو است (تصویر دسکتاپ ۸۱۶ms / متن موبایل ۶۵۲–۷۳۶ms).
+  (۳) وزیرمتن: زیرمجموعهٔ ۱۰۸.۵→۸۰KB (حذف Presentation Forms با حفظ کامل GSUB) و درون‌خطی base64 در CSS → صفر درخواست فونت، صفر سوئاپ، صفر FOUT.
+  (۴) متن کامل ۱۸ مقالهٔ مجله (~۸۸KB) با import پویا + skeleton از باندل خارج شد (`articles-meta` / `articles-content` / ادغام سروری بدون تغییر API).
+  (۵) AdminPanel/PwaInstall با dynamic ssr:false از بوت خارج شدند (`lazy-overlays.tsx`).
+  نتیجه: دسکتاپ Lighthouse **۱۰۰** (از ۹۶)؛ موبایل ~۷۰ (از ۶۰) با سنجه‌های واقعی سبز (LCP<0.75s, TBT<65ms, CLS 0.007)؛ بوت JS −۱۲٪؛ بدون حذف انیمیشن ۳بعدی (خواستهٔ مالک).
+- **WEB-IG-EMBED-001**: ارتفاع iframe امبد رسمی اینستاگرام با postMessage MEASURE واکنش‌گرا شد (تطبیق contentWindow + دامنه؛ fallback همان ۴۸۰px).
+- **WEB-A11Y-003**: کلاس ورود reveal دیگر در HTML اولیه مخفی نیست — گیت `html.js`؛ در NoJS/خزنده محتوای کامل نمایان است.
+
+### افزوده‌شده
+- `lib/anim.ts` (موتور سبک: usePrefersReducedMotion/piecewise/progressها/useScrollRaf/useSmoothProgress)، `scripts/real-web-vitals.mjs` (LCP/FCP/TBT/CLS واقعی)، `scripts/inspect-hero.mjs`، `scripts/perf-cycle-shots.mjs` (شواهد جفتی قبل/بعد)، `scripts/subset-font.py`، `scripts/split-articles.ts`، `scripts/test-article-reader.mjs`.
+- شواهد: `evidence/lighthouse/home-mobile-G7*.json`، `home-desktop-G7-v5.json`، `evidence/perf-cycle/{before,after}/` (۹+۹ اسکرین‌شات).
+
+### نتیجهٔ QA (پس از همهٔ تغییرها)
+- Build PASS — مسیرها ۳۸/۳۸ — چک‌ها ۱۵/۱۵ — axe صفر نقص ×۶ صفحه — Reflow سالم — آزمون کارکردی مودال مقاله PASS (بدون خطای کنسول).
+- **بدون push و بدون deploy** — قفل انتشار پابرجاست تا مجوز مالک.
+
+
 ## ۱۴۰۴/۱۲/۱۹ (۲۰۲۶-۱۲-۱۰) — چرخهٔ G5/G6 ابزاری + امنیت WEB-SEC-001
 
 ### اصلاح‌شده

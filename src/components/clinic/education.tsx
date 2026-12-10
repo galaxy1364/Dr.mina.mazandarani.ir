@@ -6,7 +6,7 @@ import { useEffect, useRef, useState } from "react";
 import { AlertTriangle, BookOpen, CheckCircle2, Clock3, Lightbulb, Link2, X } from "lucide-react";
 import { SectionHeading } from "./section-heading";
 import { Reveal } from "./reveal";
-import { articles, type Article } from "@/lib/articles";
+import { articles, type Article, type ArticleMeta } from "@/lib/articles-meta";
 import { toFaDigits } from "@/lib/clinic";
 
 const categoryStyles: Record<Article["category"], string> = {
@@ -16,7 +16,16 @@ const categoryStyles: Record<Article["category"], string> = {
   "کودکان": "bg-rose-50 text-rose-700 border-rose-200",
 };
 
-function ArticleReader({ article, onClose }: { article: Article; onClose: () => void }) {
+function ArticleReader({
+  meta,
+  article,
+  onClose,
+}: {
+  meta: ArticleMeta;
+  /** متن کامل — هنگام بارگیری پویا هنوز null است (اسکلت لودینگ) */
+  article: Article | null;
+  onClose: () => void;
+}) {
   const dialogRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -64,15 +73,15 @@ function ArticleReader({ article, onClose }: { article: Article; onClose: () => 
       className="fixed inset-0 z-[90] flex items-end justify-center bg-teal-950/60 backdrop-blur-sm sm:items-center sm:p-6"
       role="dialog"
       aria-modal="true"
-      aria-label={article.title}
+      aria-label={meta.title}
       onClick={(e) => e.target === e.currentTarget && onClose()}
     >
       <article className="flex max-h-[94vh] w-full max-w-3xl flex-col overflow-hidden rounded-t-[2rem] bg-white shadow-2xl sm:rounded-[2rem]">
         {/* Cover */}
         <div className="relative h-44 shrink-0 sm:h-56">
           <Image
-            src={article.image}
-            alt={article.title}
+            src={meta.image}
+            alt={meta.title}
             fill
             sizes="(max-width: 768px) 100vw, 768px"
             className="animate-kenburns object-cover"
@@ -88,21 +97,48 @@ function ArticleReader({ article, onClose }: { article: Article; onClose: () => 
           </button>
           <div className="absolute inset-x-5 bottom-4 text-white sm:inset-x-8">
             <span
-              className={`mb-2 inline-block rounded-full border bg-white/95 px-3 py-1 text-[11px] font-extrabold ${categoryStyles[article.category]}`}
+              className={`mb-2 inline-block rounded-full border bg-white/95 px-3 py-1 text-[11px] font-extrabold ${categoryStyles[meta.category]}`}
             >
-              {article.category}
+              {meta.category}
             </span>
-            <h3 className="text-lg font-black leading-8 sm:text-xl">{article.title}</h3>
+            <h3 className="text-lg font-black leading-8 sm:text-xl">{meta.title}</h3>
           </div>
         </div>
 
-        {/* Body */}
-        <div className="overflow-y-auto px-5 py-6 sm:px-8 sm:py-7">
-          <p className="flex items-center gap-1.5 text-xs font-bold text-muted-foreground">
-            <Clock3 className="h-3.5 w-3.5 text-primary" />
-            زمان مطالعه: {toFaDigits(String(article.readMinutes))} دقیقه — به‌روزرسانی: آذر ۱۴۰۵
-            <Link
-              href={`/education/${article.id}`}
+          {/* Body */}
+          {!article ? (
+            /* اسکلت بارگیری متن (MD-WEB-013) — تا رسیدن import پویا */
+            <div className="overflow-y-auto px-5 py-6 sm:px-8 sm:py-7" aria-hidden="true">
+              <p className="flex items-center gap-1.5 text-xs font-bold text-muted-foreground">
+                <Clock3 className="h-3.5 w-3.5 text-primary" />
+                زمان مطالعه: {toFaDigits(String(meta.readMinutes))} دقیقه
+              </p>
+              <div className="mt-4 space-y-3">
+                {[92, 100, 88, 96, 70].map((w, i) => (
+                  <div
+                    key={i}
+                    className="animate-pulse rounded-lg bg-teal-50"
+                    style={{ width: `${w}%`, height: 14 }}
+                  />
+                ))}
+              </div>
+              <div className="mt-7 space-y-3">
+                {[100, 94, 82].map((w, i) => (
+                  <div
+                    key={i}
+                    className="animate-pulse rounded-lg bg-teal-50/70"
+                    style={{ width: `${w}%`, height: 14 }}
+                  />
+                ))}
+              </div>
+            </div>
+          ) : (
+          <div className="overflow-y-auto px-5 py-6 sm:px-8 sm:py-7">
+            <p className="flex items-center gap-1.5 text-xs font-bold text-muted-foreground">
+              <Clock3 className="h-3.5 w-3.5 text-primary" />
+              زمان مطالعه: {toFaDigits(String(article.readMinutes))} دقیقه — به‌روزرسانی: آذر ۱۴۰۵
+              <Link
+                href={`/education/${article.id}`}
               className="ms-auto inline-flex items-center gap-1 font-bold text-primary transition-colors hover:underline"
             >
               <Link2 className="h-3.5 w-3.5" />
@@ -147,24 +183,42 @@ function ArticleReader({ article, onClose }: { article: Article; onClose: () => 
           <div className="mt-7 flex flex-col gap-3 rounded-2xl bg-gradient-to-l from-teal-700 to-teal-900 p-5 text-white sm:flex-row sm:items-center sm:justify-between">
             <p className="text-sm font-bold leading-7">
               سوال شخصی درباره این موضوع دارید؟
-              <span className="block text-xs font-medium text-teal-100">مشاوره تلفنی با پذیرش کلینیک رایگان است.</span>
-            </p>
-            <a
-              href="#booking"
-              onClick={goBooking}
-              className="shrink-0 rounded-xl bg-white px-6 py-3 text-center text-sm font-extrabold text-teal-800 shadow-lg transition-transform hover:-translate-y-0.5"
-            >
-              رزرو نوبت
-            </a>
+                <span className="block text-xs font-medium text-teal-100">مشاوره تلفنی با پذیرش کلینیک رایگان است.</span>
+              </p>
+              <a
+                href="#booking"
+                onClick={goBooking}
+                className="shrink-0 rounded-xl bg-white px-6 py-3 text-center text-sm font-extrabold text-teal-800 shadow-lg transition-transform hover:-translate-y-0.5"
+              >
+                رزرو نوبت
+              </a>
+            </div>
           </div>
-        </div>
-      </article>
+          )}
+        </article>
     </div>
   );
 }
 
 export function Education() {
-  const [reading, setReading] = useState<Article | null>(null);
+  const [reading, setReading] = useState<ArticleMeta | null>(null);
+  const [readingFull, setReadingFull] = useState<Article | null>(null);
+
+  /** باز کردن خواننده — متن کامل با import پویا فقط اکنون بارگیری می‌شود (WEB-PERF-002) */
+  function openReader(meta: ArticleMeta) {
+    setReading(meta);
+    setReadingFull(null);
+    void (async () => {
+      const { articleDetails } = await import("@/lib/articles-content");
+      const d = articleDetails[meta.id];
+      if (d) setReadingFull({ ...meta, ...d });
+    })();
+  }
+
+  function closeReader() {
+    setReading(null);
+    setReadingFull(null);
+  }
 
   return (
     <section id="education" className="relative overflow-hidden py-20 md:py-28">
@@ -184,7 +238,7 @@ export function Education() {
             <Reveal key={article.id} delay={(i % 3) * 0.08}>
               <button
                 type="button"
-                onClick={() => setReading(article)}
+                onClick={() => openReader(article)}
                 className="group flex h-full w-full flex-col overflow-hidden rounded-3xl border border-teal-100 bg-white text-start shadow-sm transition-all duration-300 hover:-translate-y-2 hover:shadow-xl hover:shadow-teal-900/10"
                 aria-label={`مطالعه مقاله: ${article.title}`}
               >
@@ -225,7 +279,9 @@ export function Education() {
         </div>
       </div>
 
-      {reading && <ArticleReader article={reading} onClose={() => setReading(null)} />}
+      {reading && (
+        <ArticleReader meta={reading} article={readingFull} onClose={closeReader} />
+      )}
     </section>
   );
 }

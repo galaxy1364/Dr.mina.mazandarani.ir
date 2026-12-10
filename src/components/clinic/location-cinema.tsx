@@ -1,6 +1,5 @@
 "use client";
 
-import { motion, useScroll, useSpring, useTransform } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
 import {
   Car,
@@ -11,15 +10,16 @@ import {
 } from "lucide-react";
 import { CLINIC, rideLinks, routeLinks, toFaDigits } from "@/lib/clinic";
 import { PhoneNum, PHONE_TEL } from "./phone-number";
+import { piecewise, useSmoothProgress } from "@/lib/anim";
 
 /**
- * سینمای لوکیشن — پرواز از آسمان تا کلینیک:
+ * سینمای لوکیشن — پرواز از آسمان تا کلینیک — نسخهٔ سبک WEB-PERF-002:
  *  صحنهٔ ۱ (۰ تا ۳۰٪)  : آسمان شب، ستاره‌های چشمک‌زن و عبور ابرها
  *  صحنهٔ ۲ (۳۰ تا ۵۵٪) : نقشهٔ ایران با نمای سه‌بعدی از بالا ظاهر می‌شود
  *  صحنهٔ ۳ (۵۵ تا ۸۲٪) : زوم سینمایی به تهران/شهرک چیتگر و فرود پین
  *  صحنهٔ ۴ (۸۲ تا ۱۰۰٪): کارت شیشه‌ای آدرس + مسیریابی + اسنپ/تپسی + تماس
- * همهٔ حرکت‌ها فقط با transform/opacity (۶۰fps) و به prefers-reduced-motion
- * احترام می‌گذارند (نسخهٔ ایستا).
+ * همان کلیدواژه‌های اسکرولی قبلی با piecewise و فنر نمایی سبک اجرا می‌شود
+ * (فقط transform/opacity در ۶۰fps) و بدون JS هم صحنهٔ سالم است.
  */
 
 /** نقشهٔ استایلایز ایران — چندضلعی اعتبارسنجی‌شده روی بازهٔ جغرافیایی واقعی */
@@ -61,38 +61,52 @@ export function LocationCinema() {
   const ref = useRef<HTMLDivElement>(null);
   const [staticMode, setStaticMode] = useState(false);
 
-  const { scrollYProgress } = useScroll({
-    target: ref,
-    offset: ["start start", "end end"],
-  });
-  const p = useSpring(scrollYProgress, { stiffness: 90, damping: 24, mass: 0.6 });
+  const skyRef = useRef<HTMLDivElement>(null);
+  const moonRef = useRef<HTMLDivElement>(null);
+  const starsRef = useRef<HTMLDivElement>(null);
+  const cloudsRef = useRef<HTMLDivElement>(null);
+  const mapRef = useRef<HTMLDivElement>(null);
+  const routeRef = useRef<SVGPathElement>(null);
+  const citiesRef = useRef<SVGGElement>(null);
+  const pinRef = useRef<HTMLDivElement>(null);
+  const dimRef = useRef<HTMLDivElement>(null);
+  const cap1Ref = useRef<HTMLParagraphElement>(null);
+  const cap2Ref = useRef<HTMLParagraphElement>(null);
+  const cap3Ref = useRef<HTMLParagraphElement>(null);
+  const cardRef = useRef<HTMLDivElement>(null);
+  const guideRef = useRef<HTMLDivElement>(null);
 
-  // صحنهٔ آسمان
-  const skyOpacity = useTransform(p, [0.4, 0.62], [1, 0]);
-  const starsOpacity = useTransform(p, [0.34, 0.55], [1, 0]);
-  const cloudsY = useTransform(p, [0, 0.5], ["0vh", "-130vh"]);
-  const moonScale = useTransform(p, [0, 0.5], [1, 1.8]);
-  // نقشهٔ ایران
-  const mapOpacity = useTransform(p, [0.3, 0.42], [0, 1]);
-  const mapScale = useTransform(p, [0.3, 0.55, 0.82, 1], [2.6, 1, 3.6, 3.9]);
-  const mapRotateX = useTransform(p, [0.3, 0.55], [55, 0]);
-  const mapY = useTransform(p, [0.3, 0.55], ["22vh", "0vh"]);
-  const mapGlow = useTransform(p, [0.42, 0.6], [0.4, 1]);
-  const citiesFade = useTransform(p, [0.6, 0.76], [1, 0.25]);
-  const routeOpacity = useTransform(p, [0.6, 0.72, 0.84], [0, 0.9, 0]);
-  // پین کلینیک
-  const pinOpacity = useTransform(p, [0.72, 0.8], [0, 1]);
-  const pinY = useTransform(p, [0.72, 0.84], ["-46px", "0px"]);
-  const pinScale = useTransform(p, [0.72, 0.84], [0.3, 1]);
-  // کارت نهایی
-  const cardOpacity = useTransform(p, [0.83, 0.92], [0, 1]);
-  const cardY = useTransform(p, [0.83, 0.95], ["14vh", "0vh"]);
-  const dimOpacity = useTransform(p, [0.78, 0.92], [0, 0.55]);
-  // زیرنویس‌ها
-  const cap1Opacity = useTransform(p, [0.02, 0.09, 0.24, 0.3], [0, 1, 1, 0]);
-  const cap1Y = useTransform(p, [0.02, 0.3], ["2vh", "-4vh"]);
-  const cap2Opacity = useTransform(p, [0.34, 0.42, 0.52, 0.58], [0, 1, 1, 0]);
-  const cap3Opacity = useTransform(p, [0.6, 0.68, 0.8, 0.86], [0, 1, 1, 0]);
+  // همان ریاضیاتِ چرخهٔ قبل — صرفاً با موتور سبک (WEB-PERF-002)
+  useSmoothProgress(ref, (p) => {
+    const set = (el: HTMLElement | SVGElement | null, styles: Partial<CSSStyleDeclaration>) => {
+      if (el) Object.assign(el.style, styles);
+    };
+    set(skyRef.current, { opacity: String(piecewise(p, [0.4, 0.62], [1, 0])) });
+    set(moonRef.current, { transform: `scale(${piecewise(p, [0, 0.5], [1, 1.8]).toFixed(3)})` });
+    set(starsRef.current, { opacity: String(piecewise(p, [0.34, 0.55], [1, 0])) });
+    set(cloudsRef.current, { transform: `translateY(${piecewise(p, [0, 0.5], [0, -130]).toFixed(1)}vh)` });
+    const mapScale = piecewise(p, [0.3, 0.55, 0.82, 1], [2.6, 1, 3.6, 3.9]);
+    set(mapRef.current, {
+      opacity: String(piecewise(p, [0.3, 0.42], [0, 1])),
+      transform: `perspective(1200px) translateY(${piecewise(p, [0.3, 0.55], [22, 0]).toFixed(1)}vh) scale(${mapScale.toFixed(3)}) rotateX(${piecewise(p, [0.3, 0.55], [55, 0]).toFixed(1)}deg)`,
+    });
+    set(routeRef.current, { opacity: String(piecewise(p, [0.6, 0.72, 0.84], [0, 0.9, 0])) });
+    set(citiesRef.current, { opacity: String(piecewise(p, [0.6, 0.76], [1, 0.25])) });
+    set(pinRef.current, {
+      opacity: String(piecewise(p, [0.72, 0.8], [0, 1])),
+      transform: `translateX(-50%) translateY(${piecewise(p, [0.72, 0.84], [-46, 0]).toFixed(1)}px) scale(${piecewise(p, [0.72, 0.84], [0.3, 1]).toFixed(3)})`,
+    });
+    set(dimRef.current, { opacity: String(piecewise(p, [0.78, 0.92], [0, 0.55])) });
+    const cap1 = String(piecewise(p, [0.02, 0.09, 0.24, 0.3], [0, 1, 1, 0]));
+    set(cap1Ref.current, { opacity: cap1, transform: `translateY(${piecewise(p, [0.02, 0.3], [2, -4]).toFixed(1)}vh)` });
+    set(cap2Ref.current, { opacity: String(piecewise(p, [0.34, 0.42, 0.52, 0.58], [0, 1, 1, 0])) });
+    set(cap3Ref.current, { opacity: String(piecewise(p, [0.6, 0.68, 0.8, 0.86], [0, 1, 1, 0])) });
+    set(cardRef.current, {
+      opacity: String(piecewise(p, [0.83, 0.92], [0, 1])),
+      transform: `translateY(${piecewise(p, [0.83, 0.95], [14, 0]).toFixed(1)}vh)`,
+    });
+    set(guideRef.current, { opacity: cap1 });
+  });
 
   useEffect(() => {
     if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) {
@@ -138,16 +152,16 @@ export function LocationCinema() {
       <div ref={ref} className="relative h-[380vh]">
         <div className="sticky top-0 h-screen overflow-hidden bg-gradient-to-b from-[#061826] via-[#0a2537] to-[#0d3a4a]">
           {/* ─── صحنهٔ ۱: آسمان ─── */}
-          <motion.div style={{ opacity: skyOpacity }} className="absolute inset-0">
+          <div ref={skyRef} className="absolute inset-0">
             {/* مهتاب */}
-            <motion.div
-              style={{ scale: moonScale }}
+            <div
+              ref={moonRef}
               className="absolute end-[12%] top-[10%] h-28 w-28 rounded-full bg-gradient-to-br from-white/90 to-teal-100/40 blur-[2px]"
               aria-hidden="true"
             />
             <div className="absolute end-[10%] top-[8%] h-44 w-44 rounded-full bg-white/10 blur-3xl" aria-hidden="true" />
             {/* ستاره‌ها */}
-            <motion.div style={{ opacity: starsOpacity }} className="absolute inset-0" aria-hidden="true">
+            <div ref={starsRef} className="absolute inset-0" aria-hidden="true">
               {STARS.map(([x, y], i) => (
                 <span
                   key={i}
@@ -160,14 +174,14 @@ export function LocationCinema() {
                   }}
                 />
               ))}
-            </motion.div>
+            </div>
             {/* افق شهر در دوردست */}
             <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-[#0d3a4a] to-transparent" aria-hidden="true" />
             <div className="absolute inset-x-0 bottom-[28%] mx-auto h-px w-3/4 bg-gradient-to-r from-transparent via-teal-300/40 to-transparent" aria-hidden="true" />
-          </motion.div>
+          </div>
 
           {/* ابرهای عبوری — جلوی قاب (لایهٔ جلو) */}
-          <motion.div style={{ y: cloudsY }} className="pointer-events-none absolute inset-0" aria-hidden="true">
+          <div ref={cloudsRef} className="pointer-events-none absolute inset-0 will-change-transform" aria-hidden="true">
             {[
               { top: "18%", w: 340, h: 90, dur: 24, op: 0.5, delay: "0s" },
               { top: "38%", w: 260, h: 70, dur: 31, op: 0.4, delay: "-9s" },
@@ -189,19 +203,14 @@ export function LocationCinema() {
                 }}
               />
             ))}
-          </motion.div>
+          </div>
 
           {/* ─── صحنهٔ ۲ و ۳: نقشهٔ ایران + زوم + پین ─── */}
-          <motion.div
-            className="absolute inset-0 flex items-center justify-center"
-            style={{
-              opacity: mapOpacity,
-              scale: mapScale,
-              rotateX: mapRotateX,
-              y: mapY,
-              transformOrigin: `${ORIGIN_X} ${ORIGIN_Y}`,
-              transformPerspective: 1200,
-            }}
+          <div
+            ref={mapRef}
+            data-cinema-hide
+            className="absolute inset-0 flex items-center justify-center will-change-transform"
+            style={{ transformOrigin: `${ORIGIN_X} ${ORIGIN_Y}` }}
           >
             <svg
               viewBox="0 0 800 730"
@@ -232,18 +241,19 @@ export function LocationCinema() {
               <path d={IRAN_PATH} fill="url(#iranFill)" stroke="url(#iranStroke)" strokeWidth="3.5" strokeLinejoin="round" filter="url(#softGlow)" />
 
               {/* مسیر جاری‌شونده تا کلینیک — مثل مسیریابی زنده */}
-              <motion.path
+              <path
+                ref={routeRef}
                 d={ROUTE_LINE}
                 fill="none"
                 stroke="#fbbf24"
                 strokeWidth="3"
                 strokeLinecap="round"
                 className="route-dash"
-                style={{ opacity: routeOpacity }}
+                data-cinema-hide
               />
 
               {/* شهرها */}
-              <motion.g style={{ opacity: citiesFade }}>
+              <g ref={citiesRef} data-cinema-hide>
                 {CITIES.map((c) => (
                   <g key={c.name}>
                     <circle cx={c.x} cy={c.y} r="5" fill="#67e8f9" opacity="0.85" />
@@ -261,7 +271,7 @@ export function LocationCinema() {
                     </text>
                   </g>
                 ))}
-              </motion.g>
+              </g>
 
               {/* هالهٔ مقصد */}
               <circle cx={CLINIC_X} cy={CLINIC_Y} r="26" fill="#fbbf24" opacity="0.15" />
@@ -269,15 +279,13 @@ export function LocationCinema() {
             </svg>
 
             {/* پین کلینیک — داخل همان باکس transform تا با زوم هم‌مقیاس بماند */}
-            <motion.div
+            <div
+              ref={pinRef}
+              data-cinema-hide
               className="absolute"
               style={{
                 left: `${((CLINIC_X / 800) * 100).toFixed(2)}%`,
                 top: `${((CLINIC_Y / 730) * 100).toFixed(2)}%`,
-                opacity: pinOpacity,
-                y: pinY,
-                scale: pinScale,
-                x: "-50%",
                 marginTop: "-14px",
               }}
             >
@@ -291,36 +299,40 @@ export function LocationCinema() {
                   کلینیک دکتر مینا مازندرانی
                 </span>
               </div>
-            </motion.div>
-          </motion.div>
+            </div>
+          </div>
 
           {/* تیره‌سازی تدریجی نقشه برای خوانایی کارت نهایی */}
-          <motion.div style={{ opacity: dimOpacity }} className="absolute inset-0 bg-teal-950/80" aria-hidden="true" />
+          <div ref={dimRef} data-cinema-hide className="absolute inset-0 bg-teal-950/80" aria-hidden="true" />
 
           {/* ─── زیرنویس‌های سینمایی ─── */}
-          <motion.p
-            style={{ opacity: cap1Opacity, y: cap1Y }}
-            className="absolute inset-x-6 top-[14%] text-center text-lg font-extrabold text-teal-100/90 md:text-2xl"
+          <p
+            ref={cap1Ref}
+            data-cinema-hide
+            className="absolute inset-x-6 top-[14%] text-center text-lg font-extrabold text-teal-100/90 will-change-transform md:text-2xl"
           >
             از دلِ آسمان، بر فراز ایران…
-          </motion.p>
-          <motion.p
-            style={{ opacity: cap2Opacity }}
+          </p>
+          <p
+            ref={cap2Ref}
+            data-cinema-hide
             className="absolute inset-x-6 top-[12%] text-center text-lg font-extrabold text-teal-100 md:text-2xl"
           >
             تهران، منطقهٔ ۲۲، شهرک چیتگر
-          </motion.p>
-          <motion.p
-            style={{ opacity: cap3Opacity }}
+          </p>
+          <p
+            ref={cap3Ref}
+            data-cinema-hide
             className="absolute inset-x-6 top-[10%] text-center text-lg font-extrabold text-amber-200 md:text-2xl"
           >
             این‌جا لبخند شما متولد می‌شود
-          </motion.p>
+          </p>
 
           {/* ─── صحنهٔ ۴: کارت آدرس و اقدام ─── */}
-          <motion.div
-            style={{ opacity: cardOpacity, y: cardY }}
-            className="absolute inset-x-4 bottom-6 mx-auto max-w-2xl md:bottom-10"
+          <div
+            ref={cardRef}
+            data-cinema-hide
+            className="absolute inset-x-4 bottom-6 mx-auto max-w-2xl will-change-transform md:bottom-10"
           >
             <div className="glass-card rounded-[2rem] p-6 md:p-8">
               <div className="flex items-center gap-3">
@@ -372,18 +384,19 @@ export function LocationCinema() {
                 </a>
               </div>
             </div>
-          </motion.div>
+          </div>
 
           {/* راهنمای اسکرول — فقط اوایل صحنه */}
-          <motion.div
-            style={{ opacity: cap1Opacity }}
+          <div
+            ref={guideRef}
+            data-cinema-hide
             className="absolute inset-x-0 bottom-8 flex justify-center"
             aria-hidden="true"
           >
             <span className="animate-float rounded-full bg-white/10 px-4 py-2 text-xs font-bold text-white/80 backdrop-blur">
               برای فرود در کلینیک، اسکرول کنید
             </span>
-          </motion.div>
+          </div>
         </div>
       </div>
     </section>

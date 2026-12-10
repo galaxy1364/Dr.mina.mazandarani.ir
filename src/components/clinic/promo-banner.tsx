@@ -1,6 +1,5 @@
 "use client";
 
-import { motion } from "framer-motion";
 import { useCallback, useState } from "react";
 import {
   BellRing,
@@ -120,15 +119,13 @@ export function PromoBanner() {
               <div className="glow-border relative overflow-hidden rounded-[2rem] bg-gradient-to-bl from-teal-600 via-teal-700 to-violet-800 p-8 text-white md:p-10">
                 <div className="dot-pattern absolute inset-0 opacity-15" aria-hidden="true" />
                 {/* نشان درصد — چرخش آرام */}
-                <motion.div
-                  animate={{ rotate: [0, 6, 0, -6, 0] }}
-                  transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }}
-                  className="absolute end-6 top-6 flex h-24 w-24 flex-col items-center justify-center rounded-full bg-gradient-to-br from-amber-300 to-amber-500 shadow-2xl shadow-amber-900/40 md:h-28 md:w-28"
+                <div
+                  className="badge-sway absolute end-6 top-6 flex h-24 w-24 flex-col items-center justify-center rounded-full bg-gradient-to-br from-amber-300 to-amber-500 shadow-2xl shadow-amber-900/40 md:h-28 md:w-28"
                   aria-hidden="true"
                 >
                   <span className="text-3xl font-black text-white drop-shadow md:text-4xl">۱۵٪</span>
                   <span className="text-[10px] font-black text-amber-50">تخفیف</span>
-                </motion.div>
+                </div>
 
                 <p className="flex items-center gap-2 text-sm font-bold text-teal-100">
                   <Gift className="h-4 w-4" /> هدیهٔ نصب اپلیکیشن کلینیک
@@ -220,10 +217,8 @@ export function PromoBanner() {
               </form>
 
               {result && (
-                <motion.div
-                  initial={{ opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  className="mt-5 rounded-2xl border border-teal-100 bg-teal-50/50 p-4"
+                <div
+                  className="pop-in mt-5 rounded-2xl border border-teal-100 bg-teal-50/50 p-4"
                 >
                   {result.ok ? (
                     <>
@@ -288,7 +283,7 @@ export function PromoBanner() {
                       {result.error ?? "کد یافت نشد."}
                     </p>
                   )}
-                </motion.div>
+                </div>
               )}
 
               <div className="mt-6 rounded-2xl bg-gradient-to-l from-teal-50 to-violet-50 p-4 text-[12px] leading-6 text-muted-foreground">

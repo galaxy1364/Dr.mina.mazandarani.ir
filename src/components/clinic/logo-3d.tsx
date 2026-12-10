@@ -1,7 +1,7 @@
 "use client";
 
 import { useId } from "react";
-import { useReducedMotion } from "framer-motion";
+import { usePrefersReducedMotion } from "@/lib/anim";
 
 /**
  * لوگوی «دندانِ شفق» — نسخهٔ متحرک درون‌خطی برای هدر، فوتر و پاپ‌آپ.
@@ -28,7 +28,7 @@ export function Logo3D({ className = "h-12 w-12", title = "لوگوی کلینی
   const toothClip = `tc-${uid}`;
   const arcId = `arc-${uid}`;
 
-  const reduce = useReducedMotion();
+  const reduce = usePrefersReducedMotion();
   const arcPath = "M84 258 A 172 56 0 0 0 428 258";
 
   return (

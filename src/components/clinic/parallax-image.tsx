@@ -1,15 +1,15 @@
 "use client";
 
 import Image from "next/image";
-import { motion, useScroll, useTransform, useReducedMotion } from "framer-motion";
-import { useRef } from "react";
+import { useEffect, useRef } from "react";
 import { cn } from "@/lib/utils";
+import { elementProgress } from "@/lib/anim";
 
 /**
- * تصویر پارالاکس سه‌بعدی — استاندارد سایت‌های مدرن:
- * تصویر داخل قاب با اسکرول کاربر با عمق واقعی جابه‌جا می‌شود (تفاوت سرعت لایه‌ها = حس عمق ۳D)،
- * در حالت idle زوم نرم Ken Burns دارد و در hover با translateZ جلو می‌آید.
- * فقط transform (بدون re-layout) و با احترام کامل به prefers-reduced-motion.
+ * تصویر پارالاکس سه‌بعدی — نسخهٔ سبک WEB-PERF-002:
+ * همان رفتار قبلی (جابه‌جایی ±amplitude٪ با اسکرول + scale پایه + Ken Burns idle)،
+ * با یک rAF سبک به‌جای framer-motion؛ فقط transform، بدون re-layout،
+ * و در reduced-motion کاملاً ایستا.
  */
 export function ParallaxImage({
   src,
@@ -39,17 +39,39 @@ export function ParallaxImage({
   kenburns?: boolean;
   baseScale?: number;
 }) {
-  const ref = useRef<HTMLDivElement>(null);
-  const reduce = useReducedMotion();
-  const { scrollYProgress } = useScroll({
-    target: ref,
-    offset: ["start end", "end start"],
-  });
-  const y = useTransform(scrollYProgress, [0, 1], [`-${amplitude}%`, `${amplitude}%`]);
+  const hostRef = useRef<HTMLDivElement>(null);
+  const layerRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const host = hostRef.current;
+    const layer = layerRef.current;
+    if (!host || !layer) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      layer.style.transform = `scale(${baseScale})`;
+      return;
+    }
+    let raf = 0;
+    const update = () => {
+      raf = 0;
+      const p = elementProgress(host, window.innerHeight);
+      layer.style.transform = `translateY(${((p * 2 - 1) * amplitude).toFixed(2)}%) scale(${baseScale})`;
+    };
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      if (raf) cancelAnimationFrame(raf);
+    };
+  }, [amplitude, baseScale]);
 
   return (
-    <div ref={ref} className={cn("relative overflow-hidden", className)}>
-      <motion.div style={reduce ? undefined : { y, scale: baseScale }} className="h-full w-full">
+    <div ref={hostRef} className={cn("relative overflow-hidden", className)}>
+      <div ref={layerRef} className="h-full w-full will-change-transform">
         <Image
           src={src}
           alt={alt}
@@ -57,9 +79,9 @@ export function ParallaxImage({
           height={height}
           sizes={sizes}
           priority={priority}
-          className={cn("h-full w-full object-cover", !reduce && kenburns && "animate-kenburns", imgClassName)}
+          className={cn("h-full w-full object-cover", !kenburns ? "" : "animate-kenburns", imgClassName)}
         />
-      </motion.div>
+      </div>
     </div>
   );
 }

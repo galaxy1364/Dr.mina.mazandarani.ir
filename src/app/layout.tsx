@@ -1,5 +1,4 @@
 import type { Metadata, Viewport } from "next";
-import localFont from "next/font/local";
 import "./globals.css";
 import { Toaster } from "@/components/ui/sonner";
 import { Analytics } from "@/components/clinic/analytics";
@@ -10,22 +9,6 @@ import {
   VIDEOS,
   faqs,
 } from "@/lib/clinic";
-
-/**
- * فونت وزیرمتن سلف‌هاست — بدون هیچ درخواست به fonts.googleapis.com
- * (گوگل فونت برای کاربران ایرانی تحریم/کند است؛ فونت از دامنهٔ خودمان سرو میشود)
- * فایل متغیر [wght] پوشش کامل وزن‌های ۱۰۰ تا ۹۰۰ را می‌دهد؛ fallback سیستمی
- * فقط برای لحظهٔ بارگذاری اولیه است تا پرش چیدمان (CLS) صفر بماند.
- */
-const vazir = localFont({
-  src: "./fonts/Vazirmatn[wght].woff2",
-  weight: "100 900",
-  display: "swap",
-  variable: "--font-vazir",
-  preload: true,
-  fallback: ["Tahoma", "Segoe UI", "Arial", "sans-serif"],
-  adjustFontFallback: false,
-});
 
 const SITE = CLINIC.siteUrl;
 const OG_IMAGE = "/images/og-cover.jpg";
@@ -391,8 +374,15 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="fa" dir="rtl" suppressHydrationWarning className={vazir.variable}>
+    <html lang="fa" dir="rtl" suppressHydrationWarning >
       <head>
+        {/* گیت «JS فعال است» — کلاس‌های ورود سه‌بعدی (.rv) فقط با JS مخفی می‌شوند؛
+            بدون اسکریپت/خزنده/NoScript محتوا کاملاً نمایان می‌ماند (SEO + a11y) */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `document.documentElement.classList.add("js")`,
+          }}
+        />
         {allJsonLd.map((schema, i) => (
           <script
             key={i}

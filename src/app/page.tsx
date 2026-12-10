@@ -16,15 +16,13 @@ import { Faq } from "@/components/clinic/faq";
 import { LocationCinema } from "@/components/clinic/location-cinema";
 import { Contact } from "@/components/clinic/contact";
 import { Footer } from "@/components/clinic/footer";
+import { LazyOverlays } from "@/components/clinic/lazy-overlays";
 import { FloatingActions } from "@/components/clinic/floating-actions";
-import { AdminPanel } from "@/components/clinic/admin-panel";
 import { ScrollProgress } from "@/components/clinic/scroll-progress";
-import { PwaInstall } from "@/components/clinic/pwa-install";
-import { MotionProvider } from "@/components/clinic/motion-provider";
+
 
 export default function Home() {
   return (
-    <MotionProvider>
       <div className="flex min-h-screen flex-col">
         <ScrollProgress />
         <Header />
@@ -48,11 +46,9 @@ export default function Home() {
         </main>
         <Footer />
         <FloatingActions />
-        <AdminPanel />
-        <PwaInstall />
+        <LazyOverlays />
         {/* فضای نوار CTA چسبان موبایل (در دسکتاپ حذف می‌شود) */}
         <div className="h-16 shrink-0 lg:hidden" aria-hidden="true" />
       </div>
-    </MotionProvider>
   );
 }
