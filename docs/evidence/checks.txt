@@ -1,0 +1,16 @@
+# QA checks — 2026-12-10T13:15:00.654Z
+PASS  WEB-RTL-001  html lang="fa" dir="rtl"
+PASS  WEB-CLINICAL-002  شماره‌های موبایل در HTML اصلی: 09105306142
+PASS  WEB-CLINICAL-003  لینک tel: با قالب E.164
+PASS  WEB-LAW-001  نام‌های جعلی قدیمی: یافت نشد (PASS)
+PASS  WEB-E2E-001  نشانه‌های ناقص در متن قابل مشاهده: یافت نشد
+PASS  WEB-MEDIA-001  امبد رسمی ریلز + هندل پیج در HTML
+PASS  WEB-MEDIA-002  عکس‌های واقعی پیج در گالری
+PASS  WEB-SEO-001  6 بلوک JSON-LD — همه معتبر
+PASS  WEB-SEO-002  aggregateRating=4.6/37 (منبع: گوگل‌مپ تأییدشده)
+PASS  WEB-SEO-003  FAQPage schema موجود
+PASS  WEB-SEO-004  نام + alternateName صدف (آرایه)
+PASS  WEB-SEO-005  sitemap: 29 URL — خدمات و مقالات کامل
+PASS  WEB-SEO-006  robots.txt با اشاره به sitemap
+PASS  WEB-SEO-007  dateModified مقاله = 2026-12-10T09:00:00+03:30 (خودکار از build)
+PASS  WEB-LAW-002  ادعای اقساط ناسازگار: یافت نشد

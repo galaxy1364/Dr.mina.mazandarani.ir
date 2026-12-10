@@ -14,6 +14,7 @@ import { cn } from "@/lib/utils";
 
 const categories = [
   { key: "all", label: "همه موارد" },
+  { key: "real", label: "عکس واقعی پیج" },
   { key: "ba", label: "قبل و بعد" },
   { key: "doctor", label: "درمان توسط دکتر" },
   { key: "smile", label: "طراحی لبخند" },
@@ -54,6 +55,19 @@ const baPairs: BaPair[] = [
     before: "/images/ba-3-before.webp",
     after: "/images/ba-3-after.webp",
   },
+];
+
+/**
+ * عکس‌های واقعی خودِ کلینیک — منتشرشده در پیج رسمی اینستاگرام @dental.dr.mazandarani
+ * (مالکیت هر پست با متا‌تگ رسمی اینستاگرام راستی‌آزمایی شده؛ دی ۱۴۰۴).
+ * این تصاویر رسانهٔ اصلی کلینیک هستند (نه تولید هوش مصنوعی)؛ روی بعضی تصاویر
+ * واترمارک لابراتوار همکار کلینیک دیده می‌شود — پستِ اصلی از خودِ پیج کلینیک است.
+ */
+const realItems: { src: string; alt: string; caption: string; category: "real" }[] = [
+  { src: "/images/instagram/ig-composite-result.jpg", alt: "نمونهٔ واقعی کامپوزیت دندان — عکس منتشرشده در پیج اینستاگرام کلینیک", caption: "کامپوزیت حرفه‌ای — نمونهٔ واقعی پیج", category: "real" },
+  { src: "/images/instagram/ig-laminate-beforeafter.jpg", alt: "نمونهٔ واقعی لمینت سرامیکی لابراتواری — عکس منتشرشده در پیج اینستاگرام کلینیک", caption: "لمینت سرامیکی لابراتواری — نمونهٔ واقعی پیج", category: "real" },
+  { src: "/images/instagram/ig-clinical-photo.jpg", alt: "عکس کلینیکی واقعی از معاینهٔ دندان — ریلز پیج اینستاگرام کلینیک", caption: "عکس کلینیکی واقعی — ریلز پیج", category: "real" },
+  { src: "/images/instagram/ig-services-flyer.jpg", alt: "اعلامیهٔ رسمی خدمات کلینیک از پیج اینستاگرام — ایمپلنت، ارتودنسی و لمینت با پرداخت اقساطی", caption: "اعلامیهٔ رسمی خدمات پیج — ایمپلنت، ارتودنسی، لمینت", category: "real" },
 ];
 
 /** عکس‌های واقعی‌گرایانهٔ خودِ دکتر مازندرانی در حال درمان (هم‌چهر با تصویر رسمی ایشان) */
@@ -179,21 +193,23 @@ function BeforeAfterSlider({ pair }: { pair: BaPair }) {
 export function Gallery() {
   const [active, setActive] = useState<CategoryKey>("all");
   const [activePair, setActivePair] = useState(0);
-  const visible =
+  const visible: { src: string; alt: string; caption: string; category: Exclude<CategoryKey, "all" | "ba" | "instagram"> }[] =
     active === "all"
-      ? galleryItems
+      ? [...realItems, ...galleryItems]
       : active === "ba" || active === "instagram"
         ? []
-        : galleryItems.filter((g) => g.category === active);
+        : active === "real"
+          ? realItems
+          : galleryItems.filter((g) => g.category === active);
 
   return (
     <section id="gallery" className="py-20 md:py-28">
       <div className="mx-auto max-w-7xl px-4 md:px-6">
         <SectionHeading
           eyebrow="گالری درمان"
-          title="خودِ دکتر مازندرانی"
-          highlight="در حال درمان"
-          description="تصاویر واقعی‌گرایانهٔ لحظه‌های درمان توسط دکتر مینا مازندرانی و نمونهٔ لبخندهای خلق‌شده در این کلینیک؛ دستگیرهٔ وسط تصویر را بکشید و تفاوت قبل و بعد را زنده مقایسه کنید."
+          title="عکس‌های واقعی"
+          highlight="از پیج خودمان"
+          description="عکس‌های واقعی درمان‌ها و نمونه‌کارها مستقیم از پیج رسمی اینستاگرام کلینیک (@dental.dr.mazandarani) — و در کنارشان تصاویر واقعی‌گرایانهٔ لحظه‌های درمان توسط دکتر مینا مازندرانی. دستگیرهٔ وسط تصویر قبل و بعد را زنده مقایسه کنید."
         />
 
         {/* قبل/بعد واقعی با تب‌های انتخاب نمونه */}
@@ -308,7 +324,13 @@ export function Gallery() {
                     <figcaption className="absolute inset-x-4 bottom-4 flex items-center justify-between text-white">
                       <span className="text-sm font-extrabold">{item.caption}</span>
                       <span className="rounded-full bg-white/20 px-3 py-1 text-[11px] font-bold backdrop-blur">
-                        {item.category === "doctor" ? "درمان توسط دکتر" : item.category === "smile" ? "طراحی لبخند" : "محیط کلینیک"}
+                        {item.category === "real"
+                          ? "عکس واقعی پیج"
+                          : item.category === "doctor"
+                            ? "درمان توسط دکتر"
+                            : item.category === "smile"
+                              ? "طراحی لبخند"
+                              : "محیط کلینیک"}
                       </span>
                     </figcaption>
                   </div>

@@ -1,0 +1,54 @@
+# REGRESSION_REGISTRY — دفتر ثبت ایرادات و شواهد (MD-WEB-029)
+
+> هر ردیف: شناسه مستقل + صفحه/کامپوننت + شرح + شدت + علت ریشه‌ای + اصلاح + فایل + معیار پذیرش + تست + نتیجه.
+> وضعیت‌ها: PASS / FAIL / BLOCKED / NOT RUN / PARTIAL — بدون گزارش تست ساختگی؛ شواهد واقعی در `docs/evidence/`.
+
+## Critical
+
+| شناسه | محل | شرح | شدت | علت ریشه‌ای | اصلاح | فایل | معیار پذیرش | تست | نتیجه |
+|---|---|---|---|---|---|---|---|---|---|
+| WEB-LAW-001 | `testimonials.tsx` | ۶ نظر جعلی با نام‌های ساختگی (سارا محمدی، علی رضایی…) و ریسک حقوقی/SEO | Critical | محتوای اولیهٔ ساختگی | حذف کامل؛ ارجاع به پروفایل تأییدشدهٔ گوگل‌مپ (۴٫۶/۳۷) و پذیرش۲۴ + بنر شفافیت | `testimonials.tsx` (کامیت cd6c3de) | هیچ نام/متن نظر ساختگی در HTML نباشد | `qa-md-web-001` → WEB-LAW-001 + بررسی بصری | **PASS** |
+| WEB-MEDIA-001 | `clinic.ts` instagramPosts | نمایش ۷ پست/ریلز با امبد رسمی — نیازمند اثبات مالکیت | Critical (اعتماد) | خطر نمایش رسانهٔ پیج دیگر | راستی‌آزمایی مالکیت همهٔ پست‌ها با متاتگ رسمی og اینستاگرام | `docs/evidence/ig-ownership.txt` | هر ۷ پست متعلق به `dental.dr.mazandarani` | curl با UA ربات + استخراج og:description | **PASS** (۷/۷ متعلق به پیج کلینیک) |
+| WEB-CLINICAL-002 | کل سایت | شمارهٔ تماس باید یکتا باشد (09105306142) | Critical | خطای تایپ/کپی | منبع یگانهٔ `CLINIC.phone`؛ اسکن خودکار | `clinic.ts` | فقط و فقط یک شمارهٔ موبایل در HTML | `qa-md-web-001` → WEB-CLINICAL-002 | **PASS** |
+
+## High
+
+| شناسه | محل | شرح | شدت | علت ریشه‌ای | اصلاح | فایل | معیار پذیرش | تست | نتیجه |
+|---|---|---|---|---|---|---|---|---|---|
+| WEB-LAW-002 | `clinic.ts` + `gallery.tsx` | کپشن اعلامیهٔ خدمات «اقساط ۲۴ ماههٔ بدون سود» مغایر تصویر واقعی (۳۶ ماهه) و سیاست سایت (تا ۱۸ ماه) | High | حدس کپشن‌نویس بدون منبع | حذف ادعای عددی از کپشن/alt/برچسب؛ متن خنثی «اعلامیهٔ رسمی خدمات پیج» | `clinic.ts`، `gallery.tsx` | هیچ ادعای عددی اقساط بدون منبع در HTML | `qa-md-web-001` → WEB-LAW-002 | **PASS** |
+| WEB-MEDIA-002 | `gallery.tsx` | افزودن دستهٔ «عکس واقعی پیج» به گالری | High | — | ۴ تصویر واقعی دانلودشده از پست‌های مالکیت‌تأییدشده + ثبت این‌که واترمارک بعضی تصاویر لابراتوار همکار است | `gallery.tsx` | تصاویر واقعی + برچسب منبع درست | Read تصویری ۴ فایل + `file` JPEG + مقایسهٔ ابعاد پست | **PASS** |
+| WEB-LAW-003 | گالری قبل/بعد | تصاویر قبل/بعد تولید هوش مصنوعی نباید «واقعی» معرفی شوند | High | — | برچسب شفاف دائمی زیر اسلایدر: «نمونه‌سازی واقع‌گرایانه با هوش مصنوعی بر اساس پروتکل درمانی کلینیک» | `gallery.tsx` | برچسب در متن قابل مشاهده | `qa-md-web-001` → WEB-E2E-001 + Read کد | **PASS** |
+| WEB-DOMAIN-001 | DNS | دامنهٔ هدف `drmina-dental.ir` متصل نیست | High | تنظیم DNS در اختیار مالک است | — | — | رکورد A/CNAME + SSL سبز روی دامنهٔ اصلی | curl دامنهٔ اصلی | **BLOCKED** (نیاز مالک) |
+| WEB-SEC-001 | `/api/admin/*`، کل سایت | امنیت تولید: rate limit، CSP، MFA ادمین، پنتست | High | فاز بعدی | فعلاً: احراز هدر `x-admin-key` + fail-closed + عدم انتشار رمزها در repo | `api/admin/appointments/route.ts` | اجرای پنتست واقعی | — | **PARTIAL** |
+| WEB-PERF-001 | کل سایت | اندازه‌گیری واقعی Lighthouse/CWV (LCP≤2.5s, INP≤200ms, CLS≤0.1) | High | نیازمند اجرا روی استقرار | — | — | گزارش Lighthouse ثبت‌شده | — | **NOT RUN** |
+| WEB-A11Y-001 | کل سایت | آزمون آزمایشگاهی کنتراست (WCAG 2.2 AA) و Screen Reader واقعی | High | نیازمند اجرا/دستگاه | — | — | گزارش کنتراست + تست VoiceOver/TalkBack | — | **NOT RUN** |
+| WEB-TEST-001 | کل سایت | آزمون دستگاه واقعی iOS/Android + ۴ مرورگر در عرض‌های 320 تا 1920 | High | نیازمند دستگاه فیزیکی | — | — | ماتریس امضا‌شدهٔ دستگاه‌ها | — | **NOT RUN** |
+
+## Medium
+
+| شناسه | محل | شرح | شدت | علت ریشه‌ای | اصلاح | فایل | معیار پذیرش | تست | نتیجه |
+|---|---|---|---|---|---|---|---|---|---|
+| WEB-SEO-001 | `layout.tsx` و صفحات | ۶ بلوک JSON-LD باید معتبر باشند | Medium | — | اعتبارسنجی پارس JSON | `layout.tsx` | ۶/۶ بلوک معتبر | `qa-md-web-001` → WEB-SEO-001 | **PASS** |
+| WEB-SEO-002 | schema | aggregateRating باید با منبع واقعی گوگل‌مپ برابر باشد | Medium | — | منبع یگانهٔ `CLINIC.reviews` (۴٫۶/۳۷) | `clinic.ts`، `layout.tsx` | ۴٫۶/۳۷ در UI و schema یکسان | `qa-md-web-001` → WEB-SEO-002 | **PASS** |
+| WEB-SEO-003 | صفحات خدمات/مقاله | FAQPage/Article schema | Medium | — | تولید خودکار از داده | `service-pages.ts`، صفحات | بلوک‌های schema موجود | `qa-md-web-001` → WEB-SEO-003 | **PASS** |
+| WEB-SEO-004 | schema | alternateName «صدف» برای یافتن‌شدن با نام قدیمی | Medium | — | آرایهٔ aliases در schema | `clinic.ts`، `layout.tsx` | «صدف» در alternateName | `qa-md-web-001` → WEB-SEO-004 | **PASS** |
+| WEB-SEO-005 | sitemap | پوشش کامل URLها | Medium | — | sitemap داینامیک: ۲۹ URL شامل ۸ خدمات + ۱۸ مقاله | `sitemap.ts` | شمول همهٔ خدمات/مقالات | `qa-md-web-001` → WEB-SEO-005 | **PASS** |
+| WEB-SEO-007 | مقالات | dateModified دستی و کهنه | Medium | — | محاسبهٔ خودکار در build (`content-date.ts`) | `content-date.ts` | dateModified = تاریخ build | `qa-md-web-001` → WEB-SEO-007 | **PASS** |
+| WEB-SEO-006 | robots | robots بدون sitemap | Low→Medium | — | robots.ts با خط Sitemap | `robots.ts` | وجود Sitemap | `qa-md-web-001` → WEB-SEO-006 | **PASS** |
+| WEB-UI-002 | هدر/فوتر/پاپ‌آپ | لوگوی تک‌رنگ ساده | Medium | — | لوگوی «دندانِ شفق» چندرنگ متحرک + نسخهٔ ایستا `public/logo.svg` + گارد reduced-motion | `logo-3d.tsx` | حضور در هدر/فوتر با انیمیشن نرم | build + بازبینی کد | **PASS** |
+| WEB-VIDEO-001 | `video-showcase.tsx` | ویدیوی معرفی، نمونهٔ گرافیکی placeholder است | Medium | فایل ویدیوی واقعی کلینیک موجود نیست | نشان صادقانهٔ «نسخهٔ پیش‌نمایش» + امبد ریلزهای واقعی پیج در همان بخش | `video-showcase.tsx` | برچسب preview + رسانهٔ واقعی در کنار آن | بازبینی کد | **PASS** (تا رسیدن ویدیوی اصلی) — سپس BLOCKED برای ویدیوی واقعی |
+| WEB-ANALYTICS-001 | `analytics.tsx` | GA4 نصب اما بدون شناسه | Medium | نیاز به حساب مالک | کامپوننت شرطی با env، بدون ID کاملاً خاموش | `analytics.tsx` | فعال‌سازی با env | — | **BLOCKED** (نیاز مالک: `NEXT_PUBLIC_GA_MEASUREMENT_ID`) |
+| WEB-SMS-001 | `sms.ts` | پیامک یادآوری/تأیید غیرفعال | Medium | بدون کلید کاوه‌نگار | fail-closed — بدون کلید خطا نمی‌دهد | `sms.ts` | ارسال واقعی SMS | — | **BLOCKED** (نیاز مالک: `KAVENEGAR_API_KEY`) |
+| WEB-E2E-002 | کل سایت | Visual/Regression خودکار مرورگری | Medium | این چرخه اجرا نشد | اسکریپت QA HTTP آماده شد | `scripts/qa-md-web-001.mjs` | اجرای agent-browser/Lighthouse | — | **NOT RUN** |
+
+## Low
+
+| شناسه | محل | شرح | شدت | علت ریشه‌ای | اصلاح | فایل | معیار پذیرش | تست | نتیجه |
+|---|---|---|---|---|---|---|---|---|---|
+| WEB-UI-003 | `public/images/insta-1..3.webp` | سه فایل تصویر بدون مصرف در کد | Low | بازماندهٔ نسخهٔ قبلی | حذف در پاک‌سازی بعدی (بدون رگرسیون) | — | صفر ارجاع | rg | **NOT RUN** (پاک‌سازی بعدی) |
+
+## قواعد حفاظت رگرسیون
+
+- هر تغییر قبل از انتشار باید `bun run build` + `bun scripts/qa-md-web-001.mjs` را پاس کند (شواهد در `docs/evidence/`).
+- هیچ تست ساختگی گزارش نمی‌شود؛ هر PASS به فایل شواهد واقعی ارجاع دارد.
+- قابلیت‌های سالم قبلی (نوبت‌دهی، ردیابی، پنل منشی، push، کد تخفیف، PWA) حفظ شده‌اند — مسیرهای API در `routes.txt` همگی ۲۰۰/۳۰۸ مورد انتظار.

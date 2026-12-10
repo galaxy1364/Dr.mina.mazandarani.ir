@@ -10,11 +10,14 @@ import { CLINIC } from "@/lib/clinic";
  * با نام کاربری و تاریخ واقعی). اسکریپت embed.js یک‌بار و بعد از تعامل کاربر بارگذاری می‌شود
  * (عملکرد صفحهٔ اصلی را خراب نمی‌کند) و فقط با reduced-motion قبل از تعامل خاموش است.
  *
+ * reelsOnly: فقط ریلزها را نشان می‌دهد (برای بخش «ویدیوهای واقعی» صفحهٔ اصلی).
  * برای افزودن پست: در src/lib/clinic.ts آرایهٔ instagramPosts را با شناسهٔ پست‌ها پر کنید؛
  * شناسه از انتهای لینک اشتراک‌گذاری پست/ریلز می‌آید (instagram.com/p/CODE یا /reel/CODE).
  */
-export function InstagramEmbed() {
-  const posts = CLINIC.instagramPosts ?? [];
+export function InstagramEmbed({ reelsOnly = false }: { reelsOnly?: boolean }) {
+  const posts = (CLINIC.instagramPosts ?? []).filter(
+    (p) => (reelsOnly ? p.type === "reel" : true)
+  );
   const wrapperRef = useRef<HTMLDivElement>(null);
   const [activated, setActivated] = useState(false);
   const [inView, setInView] = useState(false);
@@ -75,7 +78,10 @@ export function InstagramEmbed() {
   }
 
   return (
-    <div ref={wrapperRef} className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+    <div
+      ref={wrapperRef}
+      className={reelsOnly ? "mt-8 grid gap-5 sm:grid-cols-2" : "mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3"}
+    >
       {posts.map((post) => (
         <figure
           key={post.id}

@@ -1,6 +1,7 @@
 import { Reveal } from "./reveal";
 import { SectionHeading } from "./section-heading";
 import { VIDEOS } from "@/lib/clinic";
+import { InstagramEmbed } from "./instagram-embed";
 
 const VIDEO = VIDEOS[0];
 
@@ -37,10 +38,10 @@ export function VideoShowcase() {
 
       <div className="mx-auto max-w-6xl px-4">
         <SectionHeading
-          eyebrow="تور مجازی"
-          title="یک نگاه،"
-          highlight="کل کلینیک را ببینید"
-          description="پیش از مراجعه، ویدیوی معرفی کلینیک را ببینید: محیط درمان، تجهیزات و فضای آرامش‌بخش کلینیک. ویدیوی اصلی کلینیک در حال آماده‌سازی است و پس از آماده‌شدن همین‌جا پخش می‌شود."
+          eyebrow="ویدیوهای واقعی"
+          title="فیلم‌های خودِ کلینیک،"
+          highlight="مستقیم از پیج اینستاگرام"
+          description="ویدیوهای واقعی کلینیک در پیج رسمی اینستاگرام (@dental.dr.mazandarani) منتشر می‌شود و همین‌جا با امبد رسمی پخش می‌شود — بدون واسطه و بدون ویرایش. تور ویدیویی اختصاصی کلینیک هم در حال آماده‌سازی است و پس از آماده‌شدن در همین بخش اضافه می‌شود."
         />
 
         <Reveal>
@@ -74,6 +75,18 @@ export function VideoShowcase() {
               </div>
             </div>
           </div>
+        </Reveal>
+
+        {/* ویدیوهای واقعی پیج اینستاگرام — امبد رسمی ریلزها */}
+        <Reveal delay={0.1} className="mt-10">
+          <div className="mb-5 flex items-center justify-center gap-3">
+            <span className="h-px w-10 bg-gradient-to-l from-transparent to-purple-400" />
+            <h3 className="text-center text-lg font-black text-foreground">
+              ویدیوهای واقعی پیج اینستاگرام کلینیک
+            </h3>
+            <span className="h-px w-10 bg-gradient-to-r from-transparent to-purple-400" />
+          </div>
+          <InstagramEmbed reelsOnly />
         </Reveal>
 
         {/* نقاط قوت پخش + CTA */}

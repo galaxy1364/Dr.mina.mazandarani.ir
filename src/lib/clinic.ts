@@ -25,14 +25,19 @@ export const CLINIC = {
   instagram: "https://www.instagram.com/dental.dr.mazandarani",
   instagramHandle: "dental.dr.mazandarani",
   /**
-   * شناسهٔ پست‌ها/ریلزهای پیج اینستاگرام که با «امبد رسمی» روی سایت نمایش داده می‌شوند.
-   * راهنما: در اپ اینستاگرام پست یا ریلز موردنظر را باز کنید → ⋯ → «کپی لینک»؛
-   * کد انتهای لینک همان id است (مثل instagram.com/p/CxYz123AbCd/ → type:"p" , id:"CxYz123AbCd").
-   * برای ریلز type را "reel" بگذارید. caption اختیاری است (زیرنویس روی سایت).
+   * پست‌ها و ریلزهای واقعی پیج @dental.dr.mazandarani (تأییدشده — هر id با امبد رسمی
+   * اینستاگرام چک شده و مالکیت پیج کلینیک تأیید شده است؛ دی ۱۴۰۴).
+   * راهنمای افزودن پست جدید: در اپ اینستاگرام پست یا ریلز را باز کنید → ⋯ → «کپی لینک»؛
+   * کد انتهای لینک همان id است. برای ریلز type را "reel" بگذارید.
    */
   instagramPosts: [
-    // { type: "p", id: "XXXXXXXXX", caption: "نمونهٔ توضیح" },
-    // { type: "reel", id: "XXXXXXXXX", caption: "…" },
+    { type: "reel", id: "DGeBd9Rsgts", caption: "خدمات فوق‌تخصصی کلینیک — ریلز رسمی پیج اینستاگرام" },
+    { type: "p", id: "ChMelgRsn5t", caption: "کامپوزیت حرفه‌ای و درجه‌یک — نمونهٔ واقعی منتشرشده در پیج" },
+    { type: "p", id: "CLEV9AHj-eD", caption: "لمینت سرامیکی لابراتواری — انتخاب رنگ به سلیقهٔ مراجعه‌کننده" },
+    { type: "p", id: "C58JdZAiwz7", caption: "اعلامیهٔ رسمی خدمات پیج — ایمپلنت، ارتودنسی و لمینت" },
+    { type: "p", id: "CdEfAJ-sQDo", caption: "نمونه کارهای دندانپزشکی — پیج رسمی کلینیک" },
+    { type: "p", id: "Cf8ot5NqnUo", caption: "کامپوزیت فوق‌حرفه‌ای توسط متخصص زیبایی" },
+    { type: "reel", id: "DE5ddOwsBSd", caption: "ریلز رسمی پیج اینستاگرام کلینیک" },
   ] as { type: "p" | "reel"; id: string; caption?: string }[],
   /**
    * آدرس رسمی — دقیقاً همان که در لینک Google Maps ارسال‌شده ثبت شده است:
