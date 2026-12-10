@@ -8,6 +8,7 @@ import { SectionHeading } from "./section-heading";
 import { Reveal } from "./reveal";
 import { Tilt3D } from "./tilt";
 import { ParallaxImage } from "./parallax-image";
+import { InstagramEmbed } from "./instagram-embed";
 import { CLINIC } from "@/lib/clinic";
 import { cn } from "@/lib/utils";
 
@@ -73,14 +74,9 @@ const galleryItems: { src: string; alt: string; caption: string; category: Exclu
 ];
 
 /**
- * پیش‌نمایش محتوای اینستاگرام — اولی عکس واقعی پذیرش کلینیک است؛
- * باقی با کپشن صادقانه «پیش‌نمایش محتوای شبکهٔ اجتماعی» برچسب می‌خورند.
+ * تب «اینستاگرام» از امبد رسمی پست‌های واقعی پیج کلینیک استفاده می‌کند
+ * (کامپوننت InstagramEmbed) — رسانهٔ واقعی، بدون دانلود و بدون خلاف قوانین.
  */
-const instagramPosts = [
-  { src: "/images/clinic-reception-real.webp", caption: "عکس واقعی پذیرش کلینیک — تابلوی رسمی دکتر مازندرانی و دکتر تالی" },
-  { src: "/images/dr-kids.webp", caption: "پیش‌نمایش محتوای شبکهٔ اجتماعی — دندانپزشکی کودکان بی‌ترس" },
-  { src: "/images/smile-1.webp", caption: "پیش‌نمایش محتوای شبکهٔ اجتماعی — نمونهٔ طراحی لبخند" },
-];
 
 function BeforeAfterSlider({ pair }: { pair: BaPair }) {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -281,48 +277,10 @@ export function Gallery() {
           </p>
         )}
 
-        {/* بخش اینستاگرام */}
+        {/* بخش اینستاگرام — امبد رسمی پست‌های واقعی یا لینک پیج */}
         {active === "instagram" && (
           <Reveal className="mt-10">
-            <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-              {instagramPosts.map((post, i) => (
-                <figure key={post.src} className="overflow-hidden rounded-3xl bg-white shadow-lg ring-1 ring-teal-100">
-                  <Tilt3D intensity={6}>
-                    <div className="relative aspect-square overflow-hidden rounded-3xl">
-                      <ParallaxImage
-                        src={post.src}
-                        alt={post.caption}
-                        width={1024}
-                        height={1024}
-                        sizes="(max-width: 768px) 100vw, 420px"
-                        amplitude={6}
-                        kenburns
-                        className="h-full w-full"
-                      />
-                    </div>
-                  </Tilt3D>
-                  <figcaption className="p-4">
-                    <p className="text-[13px] font-bold leading-6 text-foreground">{post.caption}</p>
-                    <p className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-secondary px-3 py-1 text-[11px] font-bold text-secondary-foreground">
-                      <Instagram className="h-3.5 w-3.5" />
-                      پیش‌نمایش محتوای شبکهٔ اجتماعی
-                    </p>
-                  </figcaption>
-                </figure>
-              ))}
-            </div>
-            <div className="mt-6 text-center">
-              <a
-                href={CLINIC.instagram || undefined}
-                aria-disabled={!CLINIC.instagram}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-full bg-gradient-to-l from-purple-600 via-pink-500 to-amber-500 px-6 py-3 text-sm font-black text-white shadow-lg shadow-pink-600/25 transition-all hover:-translate-y-0.5"
-              >
-                <Instagram className="h-5 w-5" />
-                {CLINIC.instagram ? `دنبال کنید: @${CLINIC.instagram}` : "صفحهٔ اینستاگرام کلینیک (به‌زودی با آیدی رسمی)"}
-              </a>
-            </div>
+            <InstagramEmbed />
           </Reveal>
         )}
 

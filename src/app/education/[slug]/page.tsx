@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 import { articles } from "@/lib/articles";
 import { CLINIC, toFaDigits } from "@/lib/clinic";
+import { contentUpdatedIso } from "@/lib/content-date";
 import { Header } from "@/components/clinic/header";
 import { Footer } from "@/components/clinic/footer";
 import { Reveal } from "@/components/clinic/reveal";
@@ -87,7 +88,8 @@ function articleSchema(id: string, title: string, excerpt: string, image: string
     description: excerpt,
     image: `${SITE}${image}`,
     datePublished: "2026-11-22T09:00:00+03:30",
-    dateModified: "2026-12-06T09:00:00+03:30",
+    /** خودکار: تاریخ آخرین build/انتشار محتوا — همیشه واقعی */
+    dateModified: contentUpdatedIso(9),
     inLanguage: "fa-IR",
     author: {
       "@type": "Person",

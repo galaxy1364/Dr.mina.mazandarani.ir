@@ -25,6 +25,16 @@ export const CLINIC = {
   instagram: "https://www.instagram.com/dental.dr.mazandarani",
   instagramHandle: "dental.dr.mazandarani",
   /**
+   * شناسهٔ پست‌ها/ریلزهای پیج اینستاگرام که با «امبد رسمی» روی سایت نمایش داده می‌شوند.
+   * راهنما: در اپ اینستاگرام پست یا ریلز موردنظر را باز کنید → ⋯ → «کپی لینک»؛
+   * کد انتهای لینک همان id است (مثل instagram.com/p/CxYz123AbCd/ → type:"p" , id:"CxYz123AbCd").
+   * برای ریلز type را "reel" بگذارید. caption اختیاری است (زیرنویس روی سایت).
+   */
+  instagramPosts: [
+    // { type: "p", id: "XXXXXXXXX", caption: "نمونهٔ توضیح" },
+    // { type: "reel", id: "XXXXXXXXX", caption: "…" },
+  ] as { type: "p" | "reel"; id: string; caption?: string }[],
+  /**
    * آدرس رسمی — دقیقاً همان که در لینک Google Maps ارسال‌شده ثبت شده است:
    * «دندانپزشکی تخصصی صدف، District 22, Tehran, Tehran Province, Iran»
    * (استخراج‌شده از خود لینک maps.app.goo.gl/iW52c733hRMEUu568)

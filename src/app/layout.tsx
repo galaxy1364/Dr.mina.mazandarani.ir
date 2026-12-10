@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
 import { Toaster } from "@/components/ui/sonner";
+import { Analytics } from "@/components/clinic/analytics";
 import {
   CLINIC,
   OPENING_HOURS_SPEC,
@@ -401,6 +402,8 @@ export default function RootLayout({
         ))}
       </head>
       <body className="antialiased bg-background text-foreground font-sans">
+        {/* GA4 — فقط با NEXT_PUBLIC_GA_MEASUREMENT_ID در env فعال می‌شود */}
+        <Analytics />
         {/* لینک پرش — استاندارد دسترس‌پذیری برای صفحه‌خوان‌ها و ناوبری کیبورد */}
         <a
           href="#main-content"
